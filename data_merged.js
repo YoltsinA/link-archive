@@ -3921,7 +3921,8 @@ const linksData = [
     "date": "2026-12-18",
     "summary": "",
     "tags": [
-      "기사"
+      "기사",
+      "리모노프"
     ]
   },
   {
@@ -4776,6 +4777,450 @@ const linksData = [
     "summary": "",
     "tags": [
       "기사"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "ВТОРОЕ ПРИШЕСТВИЕ БЕСОВ ИЗ ШИЗОИДНОГО ПОДПОЛЬЯ",
+    "url": "https://flb.ru/6/4305.html",
+    "date": "2026-12-19",
+    "summary": "작성자: ЧЕЛНОКОВ АЛЕКСЕЙ\n날짜: 2020/12/21",
+    "tags": [
+      "기사"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "«Я приду, но только с Дугиным»: как Сергей Курехин стал ведущим лучшей радиопередачи 1990-х",
+    "url": "https://knife.media/radio-kuryokhin/",
+    "date": "2026-12-19",
+    "summary": "작성자: Довлетбий Тхагапсо\n날짜: 5 декабря 2020",
+    "tags": [
+      "기사",
+      "쿠료힌",
+      "두긴"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Юрий Мамлеев. Шатуны // Мамлеев Ю. В. Собрание сочинений.",
+    "url": "https://rvb.ru/20vek/mamleev/01prose/1novels/1shatuny/01.htm",
+    "date": "2026-12-19",
+    "summary": "",
+    "tags": [
+      "책·논문",
+      "마믈레예프"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Что выгодно \"Менатепу\", то выгодно России",
+    "url": "https://www.compromat.ru/page_20055.htm",
+    "date": "2026-12-19",
+    "summary": "작성자: © \"Столица\", №16 (126)\n날짜: 1993",
+    "tags": [
+      "기사"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "\"Менатеп\" был создан на партийные деньги, а крышу ему предоставил Квантришвили",
+    "url": "https://www.compromat.ru/page_9957.htm",
+    "date": "2026-12-19",
+    "summary": "작성자: © Из \"Базы данных СБ Группы \"Мост\"\n날짜: 1997",
+    "tags": [
+      "기사",
+      "크반트리시빌리"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Сергей Курехин и пределы романтизма - 2",
+    "url": "https://proza.ru/2008/07/15/283",
+    "date": "2026-12-19",
+    "summary": "작성자: Петр Лебедев\n날짜: 2008",
+    "tags": [
+      "게시물",
+      "쿠료힌"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "«Возможно, я самый серьезный человек в мире — после Ленина»",
+    "url": "https://daily.afisha.ru/archive/volna/archive/kuryokhin_usa/",
+    "date": "2026-12-19",
+    "summary": "작성자: Александр Кушнир\n날짜: 22 июня 2012",
+    "tags": [
+      "기사",
+      "쿠료힌"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Сергей Курехин: «Все, что я говорю, — чистая правда»",
+    "url": "https://www.colta.ru/articles/music_modern/17133-sergey-kurehin-vse-chto-ya-govoryu-chistaya-pravda",
+    "date": "2026-12-19",
+    "summary": "작성자: Андрей Бухарин, Татьяна Байдакова\n날짜: 23 ЯНВАРЯ 2018",
+    "tags": [
+      "기사",
+      "쿠료힌"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Путем немыслимой свободы",
+    "url": "https://www.colta.ru/articles/society/11639-putem-nemyslimoy-svobody",
+    "date": "2026-12-19",
+    "summary": "작성자: Денис Куренов\n날짜: 5 ИЮЛЯ 2016",
+    "tags": [
+      "기사"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Алексей Юрчак. Критическая эстетика в период распада империи: «метод Пригова» и «метод Курехина»",
+    "url": "https://syg.ma/@daria-pasichnik/alieksiei-iurchak-kritichieskaia-estietika-v-pieriod-raspada-impierii-mietod-prighova-i-mietod-kuriekhina",
+    "date": "2026-12-19",
+    "summary": "작성자: Daria Pasichnik\n날짜: 2015/09/08",
+    "tags": [
+      "책·논문",
+      "유르착",
+      "프리고프",
+      "쿠료힌"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Сергей КУРЁХИН: «Национал-большевизм – это свежий ветер и подвижничество»",
+    "url": "https://jvania.ru/sergej-kuryohin-naczional-bolshevizm-eto-svezhij-veter-i-podvizhnichestvo/",
+    "date": "2026-12-19",
+    "summary": "작성자: Дмитрий Жвания\n날짜: 05/1995",
+    "tags": [
+      "기사",
+      "쿠료힌"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Курехин. Шкипер о Капитане. Отрывок из книги",
+    "url": "https://snob.ru/selected/entry/54272/",
+    "date": "2026-12-19",
+    "summary": "작성자: Александр Кан\n날짜: 02/11/2012",
+    "tags": [
+      "기사",
+      "쿠료힌",
+      "알렉산드르 칸"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "КНИГА МЁРТВЫХ 2. Двадцать восьмой текст (вторая часть)",
+    "url": "https://ed-limonov.livejournal.com/350587.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Эдуард Лимонов\n날짜: 11th-Jun-2010",
+    "tags": [
+      "책·논문",
+      "리모노프"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Дело Летова",
+    "url": "https://grob-hroniki.org/article/1996/art_1996-03-xxb.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Дмитрий Невелев\n날짜: 1996.03.xx",
+    "tags": [
+      "기사",
+      "예고르 레토프"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "ПО БЕЛОМУ СВЕТУ В МЫШЕЛОВКУ",
+    "url": "https://cyberleninka.ru/article/n/po-belomu-svetu-v-myshelovku-drugie-pyat-zavetnyh-obrazov-simvolov-sibirskogo-ekzistentsialnogo-panka",
+    "date": "2026-12-19",
+    "summary": "작성자: Д. О. СТУПНИКОВ\n날짜: 2021",
+    "tags": [
+      "책·논문"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "из воспоминаний о Янке. Леонид Федоров (АУКЦЫОН)",
+    "url": "https://pasha-popolam.livejournal.com/391317.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Леонид Федоров\n날짜: 1998/06/05",
+    "tags": [
+      "게시물",
+      "얀카 댜길레바",
+      "레오니트 표도로프"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Курт и Контрас",
+    "url": "https://ru-grob.livejournal.com/490523.html",
+    "date": "2026-12-19",
+    "summary": "작성자: С.С. и Д.Роттен\n날짜: 1992",
+    "tags": [
+      "게시물"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Ярослав Могутин: \"Я всё тот же шестнадцатилетний подросток\"",
+    "url": "https://www.svoboda.org/a/30513769.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Дмитрий Волчек\n날짜: 31 марта 2020",
+    "tags": [
+      "기사",
+      "모구틴"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Месть дамского портного",
+    "url": "https://www.svoboda.org/a/27407752.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Максим Кантор\n날짜: 05 декабря 2015",
+    "tags": [
+      "기사",
+      "막심 칸토르"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Гранаты на вас не жалко",
+    "url": "https://seance.ru/articles/granaty-ne-zhalko/",
+    "date": "2026-12-19",
+    "summary": "작성자: Михаил Трофименков\n날짜: 25/05/2016",
+    "tags": [
+      "기사"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Как я была нацболом",
+    "url": "https://www.kp.ru/daily/22591/18951/",
+    "date": "2026-12-19",
+    "summary": "날짜: 17 июля 2002",
+    "tags": [
+      "기사"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Яшин попросил прокуратуру проверить Суркова на причастность к \"поганой пленочке\"",
+    "url": "https://m.lenta.ru/news/2010/04/26/yashin/",
+    "date": "2026-12-19",
+    "summary": "날짜: 26 апреля 2010",
+    "tags": [
+      "기사",
+      "수르코프",
+      "일리야 야신"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Good bye, golden boy. Первые мысли об уходе Суркова",
+    "url": "https://surkov.info/statya-dugina-o-surkove/",
+    "date": "2026-12-19",
+    "summary": "작성자: Александр Дугин\n날짜: 5th Январь 2012",
+    "tags": [
+      "기사",
+      "수르코프",
+      "두긴"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Владислав Сурков объявил о формировании в России двухпартийной системы: прогнозы и последствия",
+    "url": "https://www.yabloko.ru/Publ/2006/2006_08/060818_svob_reznik.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Виктор Резунков\n날짜: 16 августа 2006",
+    "tags": [
+      "기사",
+      "수르코프"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Они все еще и поэты",
+    "url": "https://www.svoboda.org/amp/oni-vse-esche-i-poety/32614453.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Елена Рыковцева\n날짜: 28 сентября 2023",
+    "tags": [
+      "기사"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "ПАРАДИГМА СВАСТИКИ",
+    "url": "https://grob-hroniki.org/article/2001/art_2001-04-xxa.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Сергей Жариков\n날짜: апрель 2001",
+    "tags": [
+      "기사",
+      "자리코프"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Интервью: «Путин укрепляет государство, а не себя»",
+    "url": "https://surkov.info/intervyu-putin-ukreplyaet-gosudarstvo-a-ne-sebya/#more-383",
+    "date": "2026-12-19",
+    "summary": "작성자: Елена ОВЧАРЕНКО\n날짜: 29th Сентябрь 2004",
+    "tags": [
+      "기사",
+      "수르코프",
+      "푸틴"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "МАНИФЕСТ \"НОВЫХ МАГОВ\"",
+    "url": "http://old.guelman.ru/slava/manifest/istochniki/kur-dug.htm",
+    "date": "2026-12-19",
+    "summary": "작성자: Дугин & Курехин",
+    "tags": [
+      "책·논문",
+      "두긴",
+      "쿠료힌"
+    ]
+  },
+  {
+    "category": "영어",
+    "title": "A U.S. Play Depicted Khodorkovsky’s Rise, Fall, And Clash With Putin. The Tycoon’s Wife Has Sued For Libel.",
+    "url": "https://www.rferl.org/a/a-u-s-play-depicted-khodorkovsky-s-rise-fall-and-clash-with-putin-the-tycoon-s-wife-has-sued-for-libel-/30307540.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Mike Eckel\n날짜: December 04, 2019",
+    "tags": [
+      "기사",
+      "호도르콥스키",
+      "푸틴"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Гражданин кантона Ури",
+    "url": "https://www.compromat.ru/page_24835.htm",
+    "date": "2026-12-19",
+    "summary": "작성자: Елена Трегубова\n날짜: 2003",
+    "tags": [
+      "기사",
+      "트레구보바"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "\"Его посадили...\"",
+    "url": "https://www.compromat.ru/page_24837.htm",
+    "date": "2026-12-19",
+    "summary": "작성자: Елена Трегубова\n날짜: 2003",
+    "tags": [
+      "기사",
+      "트레구보바"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "«Кто-то мне на ногу давил, а другой половиной лица улыбался Путину». Шевчук о разговоре с Путиным в 2010 году",
+    "url": "https://tvrain.tv/teleshow/notes/shevchuk_rasskazal_o_razgovore_s_putinym-452252/",
+    "date": "2026-12-19",
+    "summary": "날짜: 07.12.2017",
+    "tags": [
+      "기사",
+      "셰프추크",
+      "푸틴"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "«Впечатление, что Шевчук вывел из себя Путина»",
+    "url": "https://www.forbes.ru/ekonomika/vlast/50459-vpechatlenie-chto-shevchuk-vyvel-iz-sebya-putina",
+    "date": "2026-12-19",
+    "summary": "작성자: Ольга Романова\n날짜: 31 мая 2010",
+    "tags": [
+      "기사",
+      "셰프추크",
+      "푸틴"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Голубое братство НБП",
+    "url": "https://web.archive.org/web/20240523083517/https://www.compromat.ru/page_10697.htm",
+    "date": "2026-12-19",
+    "summary": "날짜: 08.07.2002",
+    "tags": [
+      "기사"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "ПЛАНЕТА НЕЗАСНУВШИХ МЕДВЕДЕЙ. Беседа с Юрием Мамлеевым в связи с французским изданием романа «Шатуны»",
+    "url": "http://radashkevich.info/publicistika/publicistika_205.html",
+    "date": "2026-12-19",
+    "summary": "작성자: АЛЕКСАНДР РАДАШКЕВИЧ\n날짜: 5 сентября 1986",
+    "tags": [
+      "기사",
+      "마믈레예프"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Россия: сверхнесовпадение",
+    "url": "https://www.colta.ru/articles/society/4222-rossiya-sverhnesovpadenie",
+    "date": "2026-12-19",
+    "summary": "작성자: Михаил Куртов\n날짜: 12 АВГУСТА 2014",
+    "tags": [
+      "기사"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "ДОЛГОЕ ГОСУДАРСТВО ПУТИНА",
+    "url": "https://www.ng.ru/ideas/2019-02-11/5_7503_surkov.html",
+    "date": "2026-12-19",
+    "summary": "작성자: Владислав Сурков\n날짜: 11.02.2019",
+    "tags": [
+      "기사",
+      "수르코프",
+      "푸틴"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Борис Гребенщиков рассказал правду о встрече рок-музыкантов с Сурковым",
+    "url": "https://newdaynews.ru/center/23121.html",
+    "date": "2026-12-19",
+    "summary": "날짜: 15 апреля 2005",
+    "tags": [
+      "기사",
+      "그레벤시코프",
+      "수르코프"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "ЧЕЛОВЕК КОРОТКОЙ ВОЛИ",
+    "url": "https://zavtra.ru/blogs/2002-05-2141",
+    "date": "2026-12-19",
+    "summary": "작성자: Эдуард Лимонов\n날짜: 21 мая 2002",
+    "tags": [
+      "기사",
+      "리모노프"
+    ]
+  },
+  {
+    "category": "러시아어",
+    "title": "Людмила НАРУСОВА: «Это мое политическое завещание»",
+    "url": "https://novayagazeta.ru/articles/2012/11/08/52265-lyudmila-narusova-171-eto-moe-politicheskoe-zaveschanie-187",
+    "date": "2026-12-19",
+    "summary": "작성자: Елена Масюк\n날짜: 9 ноября 2012",
+    "tags": [
+      "기사",
+      "나루소바"
     ]
   }
 ];
