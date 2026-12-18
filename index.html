@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>링크 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Noto Sans: 라틴·키릴(우크라이나어 포함) / Noto Sans KR: 한글·일본어 가나 / Noto Sans SC: 간체 한자 -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #111111;
+    font-family: 'Noto Sans', 'Noto Sans KR', 'Noto Sans SC', sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 80px; display: flex; flex-direction: column; gap: 28px; }
+
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; border-bottom: 2px solid #111111; }
+  h1 { margin: 0 0 14px; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  .site-nav { display: flex; gap: 4px; }
+  .site-nav a { display: inline-flex; align-items: center; height: 44px; padding: 0 14px; font-size: 15px; color: #555555; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .site-nav a:hover { color: #111111; }
+  .site-nav a[aria-current="page"] { color: #111111; font-weight: 700; border-bottom-color: #111111; }
+  .view { display: flex; flex-direction: column; gap: 28px; }
+  .total { margin: 0; font-size: 14px; color: #555555; }
+
+  /* 소개 탭 */
+  .about { display: flex; flex-direction: column; gap: 32px; font-size: 15px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+  .about h2 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+  .about p { margin: 0; }
+  .about ul { margin: 0; padding-left: 20px; }
+  .about a { color: #1d4ed8; }
+
+  .controls { display: flex; flex-direction: column; gap: 14px; }
+  #q {
+    width: 100%; height: 44px; padding: 0 14px;
+    font: inherit; font-size: 15px; color: #111111;
+    border: 1px solid #bbbbbb; border-radius: 6px; background: #ffffff;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    height: 44px; padding: 0 14px;
+    font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer;
+    border: 1px solid #bbbbbb; border-radius: 6px; background: #ffffff; color: #111111;
+  }
+  .btn[aria-pressed="true"], .btn[aria-expanded="true"] { border-color: #111111; background: #111111; color: #ffffff; }
+  .btn .count { opacity: 0.7; }
+  .actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .summary-btn, .archive-btn { font-size: 13px; }
+  a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  a.btn:hover { border-color: #111111; color: #111111; }
+
+  /* 접속이 안 되는 링크 */
+  .row.dead .title, .row.dead .url { color: #8a8a8a; text-decoration: line-through; }
+  .dead-label { align-self: flex-start; font-size: 12px; line-height: 1; padding: 5px 8px; border-radius: 4px; background: #fde8e8; color: #9b1c1c; }
+  .row.dead .archive-btn { border-color: #9b1c1c; color: #9b1c1c; }
+
+  .result { margin: 0 0 4px; font-size: 13px; color: #555555; }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  .row { padding: 20px 0; border-bottom: 1px solid #e3e3e3; display: flex; flex-direction: column; gap: 8px; }
+  .row:last-child { border-bottom: none; }
+  .row-main { display: flex; align-items: flex-start; gap: 16px; }
+  .info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .cat { font-size: 12px; color: #666666; }
+  .title { font-size: 17px; font-weight: 500; line-height: 1.5; color: #111111; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
+  .title:hover { text-decoration: underline; }
+  .url { font-size: 13px; line-height: 1.6; color: #1d4ed8; text-decoration: none; word-break: break-all; }
+  .url:hover { color: #1e3a8a; text-decoration: underline; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+  .tag { font: inherit; font-size: 12px; line-height: 1; min-height: 30px; padding: 6px 10px; border: 1px solid #cfcfcf; border-radius: 4px; background: #ffffff; color: #333333; cursor: pointer; }
+  .tag:hover { border-color: #111111; }
+  .tag[aria-pressed="true"] { border-color: #111111; background: #111111; color: #ffffff; }
+  .tag .count { opacity: 0.6; margin-left: 3px; }
+  .tag.top { font-weight: 700; }
+  .tag-more { align-self: flex-start; }
+
+  /* 태그 목록 */
+  .tag-toggle { align-self: flex-start; }
+  .tag-panel { display: flex; flex-direction: column; gap: 18px; padding: 18px; border: 1px solid #e3e3e3; border-radius: 6px; }
+  .tag-group h3 { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: #555555; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-filter { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .tag-filter strong { font-weight: 500; }
+  .summary {
+    margin-top: 4px; padding: 14px 16px; background: #f4f4f4; border-radius: 6px;
+    font-size: 14px; line-height: 1.7; color: #222222; white-space: pre-line;
+  }
+  .summary.empty { color: #555555; }
+  .empty-msg { margin: 24px 0 0; font-size: 14px; color: #555555; }
+
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>링크 아카이브</h1>
+    <nav class="site-nav" aria-label="메뉴">
+      <a href="#links" id="nav-links">링크</a>
+      <a href="#about" id="nav-about">소개</a>
+    </nav>
+  </header>
+
+  <!-- ===== 링크 탭 ===== -->
+  <section class="view" id="view-links">
+  <p class="total" id="total"></p>
+  <div class="controls">
+    <input id="q" type="search" placeholder="제목·주소·태그 검색" aria-label="제목·주소·태그 검색" autocomplete="off">
+    <nav class="tabs" id="tabs" aria-label="카테고리"></nav>
+    <button type="button" class="btn tag-toggle" id="tag-toggle" aria-expanded="false" aria-controls="tag-panel">태그 목록</button>
+    <div class="tag-panel" id="tag-panel" hidden></div>
+    <p class="tag-filter" id="tag-filter" hidden><span>태그: <strong id="tag-filter-name"></strong></span><button type="button" class="btn" id="tag-clear">태그 해제</button></p>
+  </div>
+
+  <main>
+    <p class="result" id="result"></p>
+    <ul class="list" id="list"></ul>
+    <p class="empty-msg" id="empty" hidden>검색 결과가 없습니다.</p>
+  </main>
+  </section>
+
+  <!-- ===== 소개 탭: [ ] 안의 내용을 직접 바꿔 적으세요 ===== -->
+  <section class="view about" id="view-about" hidden>
+    <div>
+      <h2>사이트의 목적</h2>
+      <p>해당 사이트는 소유자의 관심사에 따른 정보 수집과, 정보의 공유/배포를 위해 제작되었습니다.</p>
+    </div>
+    <div>
+      <h2>설명</h2>
+      <p>주인장의 덕질, 그러니까 주로 루소필적인 내용이 담긴 아티클들이 있음.</p>
+    </div>
+    <div>
+      <h2>이용 안내</h2>
+      <ul>
+        <li>링크는 사이트 언어에 따라 한국어/영어/러시아어/그외로 나누어져 있습니다.</li>
+        <li>회색 취소선과 '접속 불가' 표시가 있는 링크는 기존 페이지가 사라진 링크입니다.</li>
+        <li>'아카이브' 버튼을 누르면 인터넷 아카이브(web.archive.org)에 저장된 사본을 볼 수 있습니다. 저장된 사본이 없는 페이지도 있습니다. (ㅠㅠ)</li>
+        <li>저장된 사본이 없는 페이지 중, 소유하고 계신 게 있다면 아래 연락처로 제보해 주세요.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>연락처</h2>
+      <ul>
+        <!-- 예: <li>이메일: <a href="mailto:주소@도메인">주소@도메인</a></li> -->
+        <li>이메일: <a href="mailto:han.nicholas@gmail.com">han.nicholas@gmail.com</a></li>
+        <!-- 다른 연락처가 있으면 아래처럼 한 줄씩 추가하세요 -->
+        <!-- <li>X(트위터): <a href="https://x.com/아이디" target="_blank" rel="noopener">@아이디</a></li> -->
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- 링크 데이터: 이 HTML과 같은 폴더에 둡니다 -->
+<script src="data_merged.js"></script>
+<script>
+(function () {
+  var links = (typeof linksData !== 'undefined' && Array.isArray(linksData)) ? linksData : [];
+  var ALL = '전체';
+  // true: 모든 링크에 '아카이브' 버튼 / false: 접속 불가(dead) 링크에만
+  var ARCHIVE_FOR_ALL = true;
+  var ARCHIVE_HOSTS = ['web.archive.org', 'archive.is', 'archive.md', 'archive.ph', 'archive.li', 'archive.today'];
+  var TRACKING = /^(utm_|fbclid$|gclid$|twclid$|yclid$|amp_|_js_v$|usqp$|aoh$|referrer$|ampshare$|csi$|_gsa$|gad_|wprov$)/;
+
+  function isArchive(u) {
+    try { var h = new URL(u).hostname; return ARCHIVE_HOSTS.some(function (a) { return h === a || h.endsWith('.' + a); }); }
+    catch (e) { return false; }
+  }
+  // 아카이브에서 찾을 주소: AMP 캐시는 원래 기사 주소로, 추적용 파라미터와 #은 제거
+  function originalUrl(u) {
+    try {
+      var x = new URL(u);
+      if (x.hostname.endsWith('cdn.ampproject.org')) {
+        var share = new URLSearchParams(x.hash.slice(1)).get('ampshare') || x.searchParams.get('ampshare');
+        if (share) { x = new URL(share); }
+        else {
+          var m = x.pathname.match(/^\/[a-z]\/(s\/)?(.+)$/);
+          if (m) x = new URL((m[1] ? 'https://' : 'http://') + m[2] + x.search);
+        }
+      }
+      Array.from(x.searchParams.keys()).forEach(function (k) { if (TRACKING.test(k)) x.searchParams.delete(k); });
+      x.hash = '';
+      return x.toString();
+    } catch (e) { return u; }
+  }
+  function archiveUrl(u) { return 'https://web.archive.org/web/' + originalUrl(u); }
+  var state = { q: '', cat: ALL, tag: null };
+  // 형식 태그: 태그 목록에서 따로 묶어 보여 줌 (나머지는 인물 태그)
+  var FORMAT_TAGS = ['기사', '책·논문', '게시물', '영상·음악', '사이트'];
+  var tagButtons = {};   // 태그 이름 → 그 태그를 가리키는 모든 버튼
+  function tagButton(tag, label) {
+    var b = el('button', 'tag', label);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function (e) { setTag(tag, e.currentTarget.closest('.row') !== null); });
+    (tagButtons[tag] = tagButtons[tag] || []).push(b);
+    return b;
+  }
+  function setTag(tag, fromRow) {
+    state.tag = (state.tag === tag) ? null : tag;
+    render();
+    if (fromRow && state.tag) $('tag-filter').scrollIntoView({ block: 'center' });
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // 상단 탭(링크 / 소개): 주소 끝의 #about 으로 전환
+  function showView() {
+    var about = location.hash === '#about';
+    $('view-links').hidden = about;
+    $('view-about').hidden = !about;
+    $('nav-links').setAttribute('aria-current', about ? 'false' : 'page');
+    $('nav-about').setAttribute('aria-current', about ? 'page' : 'false');
+  }
+  window.addEventListener('hashchange', showView);
+  showView();
+
+  if (!links.length) {
+    $('total').textContent = 'data_merged.js를 불러오지 못했습니다. 이 HTML과 같은 폴더에 있는지 확인하세요.';
+    return;
+  }
+
+  $('total').textContent = '총 ' + links.length + '개 링크';
+
+  // 카테고리: 데이터에 나오는 순서대로, 개수 포함
+  var counts = {};
+  var order = [];
+  links.forEach(function (l) {
+    var c = l.category || '미분류';
+    if (!(c in counts)) { counts[c] = 0; order.push(c); }
+    counts[c]++;
+  });
+
+  // 카테고리 버튼 순서: 아래 목록을 먼저, 나머지는 데이터에 나오는 순서대로
+  var PREFERRED = ['한국어', '영어', '러시아어', '그외'];
+  order.sort(function (a, b) {
+    var ia = PREFERRED.indexOf(a), ib = PREFERRED.indexOf(b);
+    if (ia === -1) ia = PREFERRED.length;
+    if (ib === -1) ib = PREFERRED.length;
+    return ia - ib;
+  });
+
+  var tabs = [ALL].concat(order).map(function (c) {
+    var b = el('button', 'btn');
+    b.type = 'button';
+    b.appendChild(document.createTextNode(c + ' '));
+    b.appendChild(el('span', 'count', String(c === ALL ? links.length : counts[c])));
+    b.addEventListener('click', function () { state.cat = c; render(); });
+    $('tabs').appendChild(b);
+    return { cat: c, btn: b };
+  });
+
+  // 링크 행은 한 번만 만들고, 필터는 보이기/숨기기로 처리
+  var rows = links.map(function (l) {
+    var tags = Array.isArray(l.tags) ? l.tags : [];
+    var isDead = !!l.dead;
+    var li = el('li', isDead ? 'row dead' : 'row');
+    var main = el('div', 'row-main');
+    var info = el('div', 'info');
+
+    info.appendChild(el('span', 'cat', l.category || '미분류'));
+    if (isDead) info.appendChild(el('span', 'dead-label', '접속 불가'));
+
+    var t = el('a', 'title', l.title || l.url);
+    t.href = l.url; t.target = '_blank'; t.rel = 'noopener noreferrer';
+    info.appendChild(t);
+
+    var u = el('a', 'url', l.url);
+    u.href = l.url; u.target = '_blank'; u.rel = 'noopener noreferrer';
+    info.appendChild(u);
+
+    if (tags.length) {
+      var tw = el('div', 'tags');
+      tags.forEach(function (tag) { tw.appendChild(tagButton(tag, '#' + tag)); });
+      info.appendChild(tw);
+    }
+
+    var btn = el('button', 'btn summary-btn', '요약/설명');
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+
+    var hasSummary = !!(l.summary && String(l.summary).trim());
+    var sum = el('div', 'summary' + (hasSummary ? '' : ' empty'), hasSummary ? l.summary : '요약이 없습니다.');
+    sum.hidden = true;
+
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sum.hidden = !open;
+    });
+
+    var actions = el('div', 'actions');
+    actions.appendChild(btn);
+    if (!isArchive(l.url) && (ARCHIVE_FOR_ALL || isDead)) {
+      var arc = el('a', 'btn archive-btn', '아카이브');
+      arc.href = archiveUrl(l.url);
+      arc.target = '_blank'; arc.rel = 'noopener noreferrer';
+      arc.title = '인터넷 아카이브(web.archive.org)에 저장된 최신 사본 열기';
+      actions.appendChild(arc);
+    }
+
+    main.appendChild(info);
+    main.appendChild(actions);
+    li.appendChild(main);
+    li.appendChild(sum);
+    $('list').appendChild(li);
+
+    return {
+      li: li,
+      cat: l.category || '미분류',
+      tags: tags,
+      text: [l.title, l.url, tags.join(' ')].join(' ').toLowerCase()
+    };
+  });
+
+  // 태그 전체 목록 만들기 (개수 포함, 가나다순)
+  var tagCount = {};
+  rows.forEach(function (r) { r.tags.forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
+  var allTags = Object.keys(tagCount).sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+  var TOP_N = 5;        // 굵게 표시할 상위 인물 수
+  var MORE_MAX = 3;     // 이 개수 이하로 나온 인물은 "태그 더보기"에 넣음
+  function makeCloud(list, topSet) {
+    var cloud = el('div', 'tag-cloud');
+    list.forEach(function (t) {
+      var b = tagButton(t, '#' + t);
+      if (topSet && topSet[t]) b.classList.add('top');
+      b.appendChild(el('span', 'count', String(tagCount[t])));
+      cloud.appendChild(b);
+    });
+    return cloud;
+  }
+  var formats = allTags.filter(function (t) { return FORMAT_TAGS.indexOf(t) !== -1; })
+    .sort(function (a, b) { return FORMAT_TAGS.indexOf(a) - FORMAT_TAGS.indexOf(b); });
+  // 인물: 많이 나온 순, 같으면 가나다순
+  var people = allTags.filter(function (t) { return FORMAT_TAGS.indexOf(t) === -1; })
+    .sort(function (a, b) { return (tagCount[b] - tagCount[a]) || a.localeCompare(b, 'ko'); });
+  if (formats.length) {
+    var fBox = el('div', 'tag-group');
+    fBox.appendChild(el('h3', null, '형식 (' + formats.length + ')'));
+    fBox.appendChild(makeCloud(formats));
+    $('tag-panel').appendChild(fBox);
+  }
+  if (people.length) {
+    var top = {};
+    people.slice(0, TOP_N).forEach(function (t) { top[t] = true; });
+    var main = people.filter(function (t) { return tagCount[t] > MORE_MAX; });
+    var rest = people.filter(function (t) { return tagCount[t] <= MORE_MAX; });
+    var pBox = el('div', 'tag-group');
+    pBox.appendChild(el('h3', null, '인물 (' + people.length + ')'));
+    if (main.length) pBox.appendChild(makeCloud(main, top));
+    if (rest.length) {
+      var restCloud = makeCloud(rest, top);
+      restCloud.id = 'tag-rest';
+      restCloud.hidden = true;
+      restCloud.style.marginTop = '6px';
+      var more = el('button', 'btn tag-more', '태그 더보기 (' + rest.length + ')');
+      more.type = 'button';
+      more.setAttribute('aria-expanded', 'false');
+      more.setAttribute('aria-controls', 'tag-rest');
+      more.style.marginTop = '10px';
+      more.addEventListener('click', function () {
+        var open = restCloud.hidden;
+        restCloud.hidden = !open;
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+        more.textContent = open ? '태그 접기' : '태그 더보기 (' + rest.length + ')';
+      });
+      pBox.appendChild(restCloud);
+      pBox.appendChild(more);
+    }
+    $('tag-panel').appendChild(pBox);
+  }
+  if (!allTags.length) $('tag-toggle').hidden = true;
+  $('tag-toggle').addEventListener('click', function () {
+    var open = $('tag-toggle').getAttribute('aria-expanded') !== 'true';
+    $('tag-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('tag-panel').hidden = !open;
+  });
+  $('tag-clear').addEventListener('click', function () { state.tag = null; render(); });
+
+  function render() {
+    var needle = state.q.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (r) {
+      var ok = (state.cat === ALL || r.cat === state.cat)
+        && (!needle || r.text.indexOf(needle) !== -1)
+        && (!state.tag || r.tags.indexOf(state.tag) !== -1);
+      r.li.hidden = !ok;
+      if (ok) shown++;
+    });
+    tabs.forEach(function (t) { t.btn.setAttribute('aria-pressed', t.cat === state.cat ? 'true' : 'false'); });
+    Object.keys(tagButtons).forEach(function (t) {
+      tagButtons[t].forEach(function (b) { b.setAttribute('aria-pressed', t === state.tag ? 'true' : 'false'); });
+    });
+    $('tag-filter').hidden = !state.tag;
+    $('tag-filter-name').textContent = state.tag ? '#' + state.tag : '';
+    $('result').textContent = shown + '개 표시';
+    $('empty').hidden = shown !== 0;
+  }
+
+
+  var timer;
+  $('q').addEventListener('input', function (e) {
+    clearTimeout(timer);
+    var v = e.target.value;
+    timer = setTimeout(function () { state.q = v; render(); }, 120);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
