@@ -20,13 +20,14 @@
   .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 80px; display: flex; flex-direction: column; gap: 28px; }
 
   header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; border-bottom: 2px solid #111111; }
-  h1 { margin: 0 0 14px; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
   .site-nav { display: flex; gap: 4px; }
   .site-nav a { display: inline-flex; align-items: center; height: 44px; padding: 0 14px; font-size: 15px; color: #555555; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -2px; }
   .site-nav a:hover { color: #111111; }
   .site-nav a[aria-current="page"] { color: #111111; font-weight: 700; border-bottom-color: #111111; }
   .view { display: flex; flex-direction: column; gap: 28px; }
-  .total { margin: 0; font-size: 14px; color: #555555; }
+  .total { margin: 0; font-size: 13px; color: #666666; }
 
   /* 소개 탭 */
   .about { display: flex; flex-direction: column; gap: 32px; font-size: 15px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
@@ -42,6 +43,7 @@
     border: 1px solid #bbbbbb; border-radius: 6px; background: #ffffff;
   }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tabs .tag-toggle { margin-left: auto; }   /* 태그 목록 버튼: 카테고리 줄의 오른쪽 끝 */
   .btn {
     height: 44px; padding: 0 14px;
     font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer;
@@ -56,7 +58,7 @@
 
   /* 접속이 안 되는 링크 */
   .row.dead .title, .row.dead .url { color: #8a8a8a; text-decoration: line-through; }
-  .dead-label { align-self: flex-start; font-size: 12px; line-height: 1; padding: 5px 8px; border-radius: 4px; background: #fde8e8; color: #9b1c1c; }
+  .dead-label { font-size: 12px; line-height: 1; padding: 5px 8px; border-radius: 4px; background: #fde8e8; color: #9b1c1c; }
   .row.dead .archive-btn { border-color: #9b1c1c; color: #9b1c1c; }
 
   .result { margin: 0 0 4px; font-size: 13px; color: #555555; }
@@ -65,6 +67,7 @@
   .row:last-child { border-bottom: none; }
   .row-main { display: flex; align-items: flex-start; gap: 16px; }
   .info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .cat { font-size: 12px; color: #666666; }
   .title { font-size: 17px; font-weight: 500; line-height: 1.5; color: #111111; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
   .title:hover { text-decoration: underline; }
@@ -79,7 +82,6 @@
   .tag-more { align-self: flex-start; }
 
   /* 태그 목록 */
-  .tag-toggle { align-self: flex-start; }
   .tag-panel { display: flex; flex-direction: column; gap: 18px; padding: 18px; border: 1px solid #e3e3e3; border-radius: 6px; }
   .tag-group h3 { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: #555555; }
   .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -93,12 +95,38 @@
   .empty-msg { margin: 24px 0 0; font-size: 14px; color: #555555; }
 
   input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+
+  /* 모바일: 여백·행간·글씨 크기 줄이기 */
+  @media (max-width: 600px) {
+    .wrap { padding: 28px 16px 56px; gap: 20px; }
+    .view { gap: 20px; }
+    h1 { font-size: 24px; }
+    .brand { padding-bottom: 10px; }
+    .controls { gap: 10px; }
+    .tabs { gap: 6px; }
+    .btn { height: 38px; padding: 0 11px; font-size: 13px; }
+    .row { padding: 14px 0; gap: 6px; }
+    .row-main { gap: 12px; }
+    .info { gap: 4px; }
+    .title { font-size: 15px; line-height: 1.4; }
+    .url { font-size: 12px; line-height: 1.45; }
+    .tags { gap: 5px; }
+    .tag { min-height: 26px; padding: 5px 8px; font-size: 11.5px; }
+    .actions { gap: 6px; }
+    .summary-btn, .archive-btn { font-size: 12px; }
+    .summary { padding: 12px 14px; font-size: 13px; line-height: 1.6; }
+    .tag-panel { padding: 14px; gap: 14px; }
+    .about { font-size: 14px; line-height: 1.7; gap: 24px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>링크 아카이브</h1>
+    <div class="brand">
+      <h1>링크 아카이브</h1>
+      <p class="total" id="total"></p>
+    </div>
     <nav class="site-nav" aria-label="메뉴">
       <a href="#links" id="nav-links">링크</a>
       <a href="#about" id="nav-about">소개</a>
@@ -107,11 +135,12 @@
 
   <!-- ===== 링크 탭 ===== -->
   <section class="view" id="view-links">
-  <p class="total" id="total"></p>
   <div class="controls">
     <input id="q" type="search" placeholder="제목·주소·태그 검색" aria-label="제목·주소·태그 검색" autocomplete="off">
-    <nav class="tabs" id="tabs" aria-label="카테고리"></nav>
-    <button type="button" class="btn tag-toggle" id="tag-toggle" aria-expanded="false" aria-controls="tag-panel">태그 목록</button>
+    <div class="tabs" id="tabs" role="group" aria-label="카테고리">
+      <!-- 카테고리 버튼은 스크립트가 이 앞에 채워 넣음 -->
+      <button type="button" class="btn tag-toggle" id="tag-toggle" aria-expanded="false" aria-controls="tag-panel">태그 목록</button>
+    </div>
     <div class="tag-panel" id="tag-panel" hidden></div>
     <p class="tag-filter" id="tag-filter" hidden><span>태그: <strong id="tag-filter-name"></strong></span><button type="button" class="btn" id="tag-clear">태그 해제</button></p>
   </div>
@@ -255,7 +284,7 @@
     b.appendChild(document.createTextNode(c + ' '));
     b.appendChild(el('span', 'count', String(c === ALL ? links.length : counts[c])));
     b.addEventListener('click', function () { state.cat = c; render(); });
-    $('tabs').appendChild(b);
+    $('tabs').insertBefore(b, $('tag-toggle'));
     return { cat: c, btn: b };
   });
 
@@ -267,8 +296,10 @@
     var main = el('div', 'row-main');
     var info = el('div', 'info');
 
-    info.appendChild(el('span', 'cat', l.category || '미분류'));
-    if (isDead) info.appendChild(el('span', 'dead-label', '접속 불가'));
+    var meta = el('div', 'meta');
+    meta.appendChild(el('span', 'cat', l.category || '미분류'));
+    if (isDead) meta.appendChild(el('span', 'dead-label', '접속 불가'));
+    info.appendChild(meta);
 
     var t = el('a', 'title', l.title || l.url);
     t.href = l.url; t.target = '_blank'; t.rel = 'noopener noreferrer';
