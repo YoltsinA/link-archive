@@ -34,6 +34,28 @@
   .about h2 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
   .about p { margin: 0; }
   .about ul { margin: 0; padding-left: 20px; }
+  .about h3 { margin: 14px 0 4px; font-size: 15px; font-weight: 700; color: #333333; }
+  .about h2 + h3 { margin-top: 0; }
+
+  /* 목록 위 줄: 개수 + 모두 펼치기·섞기 */
+  .list-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 4px; }
+  .list-bar .result { margin: 0; }
+  .list-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* 덜 중요한 보조 버튼: 작고 연하게 */
+  .btn.small { height: 30px; padding: 0 10px; font-size: 12px; color: #6b6b6b; border-color: #dddddd; background: #fafafa; }
+  .btn.small:hover { color: #222222; border-color: #999999; }
+  .btn.small[aria-pressed="true"] { color: #333333; border-color: #bbbbbb; background: #eeeeee; }
+
+  /* 인물 찾기 */
+  .tag-finder { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .tag-q { width: 100%; height: 40px; padding: 0 12px; font: inherit; font-size: 14px; color: #111111;
+           border: 1px solid #bbbbbb; border-radius: 6px; background: #ffffff; }
+  .initials { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ini { min-width: 34px; height: 32px; padding: 0 6px; font: inherit; font-size: 13px; cursor: pointer;
+         border: 1px solid #cfcfcf; border-radius: 4px; background: #ffffff; color: #333333; }
+  .ini:hover { border-color: #111111; }
+  .ini[aria-pressed="true"] { border-color: #111111; background: #111111; color: #ffffff; }
+  .tag-nomatch { margin: 0; font-size: 13px; color: #666666; }
   .about a { color: #1d4ed8; }
 
   .controls { display: flex; flex-direction: column; gap: 14px; }
@@ -60,6 +82,26 @@
   .row.dead .title, .row.dead .url { color: #8a8a8a; text-decoration: line-through; }
   .dead-label { font-size: 12px; line-height: 1; padding: 5px 8px; border-radius: 4px; background: #fde8e8; color: #9b1c1c; }
   .row.dead .archive-btn { border-color: #9b1c1c; color: #9b1c1c; }
+  .row.dead .archive-btn[aria-expanded="true"] { background: #9b1c1c; color: #ffffff; }
+
+  /* 사본 보기 메뉴 */
+  .copy-wrap { position: relative; display: flex; flex-direction: column; }
+  .copy-menu {
+    position: absolute; right: 0; top: calc(100% + 4px); z-index: 20;
+    width: max-content; max-width: min(300px, calc(100vw - 32px));
+    display: flex; flex-direction: column; padding: 6px;
+    background: #ffffff; border: 1px solid #bbbbbb; border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+  .copy-menu a {
+    display: flex; flex-direction: column; gap: 2px; padding: 9px 10px; border-radius: 4px;
+    color: #111111; text-decoration: none; font-size: 14px; line-height: 1.35;
+  }
+  .copy-menu a:hover, .copy-menu a:focus-visible { background: #f1f1f1; }
+  .copy-menu a small { font-size: 12px; color: #666666; }
+  .copy-menu .used span { font-weight: 700; }
+  .copy-menu .note { margin: 4px 10px 4px; font-size: 12px; line-height: 1.5; color: #666666; }
+  .copy-menu hr { width: 100%; margin: 4px 0; border: none; border-top: 1px solid #e3e3e3; }
 
   .result { margin: 0 0 4px; font-size: 13px; color: #555555; }
   ul.list { list-style: none; margin: 0; padding: 0; }
@@ -68,11 +110,18 @@
   .row-main { display: flex; align-items: flex-start; gap: 16px; }
   .info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .cat { font-size: 12px; color: #666666; }
+  .cat, .date { font-size: 12px; color: #666666; }
+  .date::before { content: "·"; margin-right: 8px; color: #999999; }
   .title { font-size: 17px; font-weight: 500; line-height: 1.5; color: #111111; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
   .title:hover { text-decoration: underline; }
   .url { font-size: 13px; line-height: 1.6; color: #1d4ed8; text-decoration: none; word-break: break-all; }
   .url:hover { color: #1e3a8a; text-decoration: underline; }
+  .url-line { font-size: 13px; line-height: 1.6; word-break: break-all; }
+  .url-more {
+    font: inherit; font-size: inherit; line-height: inherit; color: #666666;
+    background: none; border: none; padding: 0 2px; margin-left: 2px; cursor: pointer; white-space: nowrap;
+  }
+  .url-more:hover { color: #111111; text-decoration: underline; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
   .tag { font: inherit; font-size: 12px; line-height: 1; min-height: 30px; padding: 6px 10px; border: 1px solid #cfcfcf; border-radius: 4px; background: #ffffff; color: #333333; cursor: pointer; }
   .tag:hover { border-color: #111111; }
@@ -109,7 +158,7 @@
     .row-main { gap: 12px; }
     .info { gap: 4px; }
     .title { font-size: 15px; line-height: 1.4; }
-    .url { font-size: 12px; line-height: 1.45; }
+    .url, .url-line { font-size: 12px; line-height: 1.45; }
     .tags { gap: 5px; }
     .tag { min-height: 26px; padding: 5px 8px; font-size: 11.5px; }
     .actions { gap: 6px; }
@@ -117,6 +166,8 @@
     .summary { padding: 12px 14px; font-size: 13px; line-height: 1.6; }
     .tag-panel { padding: 14px; gap: 14px; }
     .about { font-size: 14px; line-height: 1.7; gap: 24px; }
+    .btn.small { height: 28px; padding: 0 8px; font-size: 11.5px; }
+    .ini { min-width: 30px; height: 30px; font-size: 12px; }
   }
 </style>
 </head>
@@ -146,7 +197,14 @@
   </div>
 
   <main>
-    <p class="result" id="result"></p>
+    <div class="list-bar">
+      <p class="result" id="result"></p>
+      <div class="list-actions">
+        <button type="button" class="btn small" id="expand-all">요약 모두 펼치기</button>
+        <button type="button" class="btn small" id="shuffle">순서 섞기 🔀</button>
+        <button type="button" class="btn small" id="unshuffle" hidden>원래 순서로</button>
+      </div>
+    </div>
     <ul class="list" id="list"></ul>
     <p class="empty-msg" id="empty" hidden>검색 결과가 없습니다.</p>
   </main>
@@ -167,11 +225,28 @@
     </div>
     <div>
       <h2>이용 안내</h2>
+      <h3>찾기</h3>
       <ul>
-        <li>링크는 사이트 언어에 따라 한국어/영어/러시아어/그외로 나누어져 있습니다.</li>
-        <li>회색 취소선과 '접속 불가' 표시가 있는 링크는 기존 페이지가 사라진 링크입니다.</li>
-        <li>'아카이브' 버튼을 누르면 인터넷 아카이브(web.archive.org)에 저장된 사본을 볼 수 있습니다. 저장된 사본이 없는 페이지도 있습니다. (ㅠㅠ)</li>
-        <li>저장된 사본이 없는 페이지 중, 소유하고 계신 게 있다면 아래 연락처로 제보해 주세요.</li>
+        <li>링크는 사이트 언어에 따라 러시아어 / 영어 / 한국어 / 그외로 나뉘어 있습니다. 위쪽 버튼으로 고를 수 있고, 옆의 숫자는 링크 개수입니다.</li>
+        <li>검색창에는 제목, 주소, 태그 중 아무거나 입력하면 됩니다.</li>
+        <li>'태그 목록'을 누르면 형식 태그(기사·사이트·게시물·책·논문·영상·음악)와 인물 태그가 나옵니다. 인물은 많이 나온 순서이고, 굵은 글씨는 가장 자주 나오는 인물입니다. 세 번 이하로 나온 인물은 '태그 더보기'를 누르면 보입니다.</li>
+        <li>인물이 많으니 '인물 찾기' 칸에 이름 일부나 초성(예: ㅅㄹㅋ → 수르코프)을 입력하거나, 그 아래 ㄱ~ㅎ 버튼을 눌러 첫 글자로 좁혀 보세요.</li>
+        <li>태그를 누르면 그 태그가 붙은 링크만 보입니다. 각 링크 아래의 태그를 눌러도 되고, '태그 해제'를 누르거나 같은 태그를 다시 누르면 풀립니다. 언어·검색·태그는 함께 걸 수 있습니다.</li>
+      </ul>
+      <h3>링크 보기</h3>
+      <ul>
+        <li>제목 위의 날짜는 원래 글이 게시된 날입니다. 게시일을 모르는 링크는 날짜가 없습니다.</li>
+        <li>주소가 길면 앞부분만 보입니다. 끝의 '(...)'를 누르면 전체 주소가 보입니다.</li>
+        <li>'요약'을 누르면 그 링크의 요약이 펼쳐집니다. 목록 위의 '요약 모두 펼치기'를 누르면 보이는 링크의 요약이 한꺼번에 펼쳐지고, 다시 누르면 모두 접힙니다.</li>
+        <li>요약 대부분은 AI가 원문을 읽고 쓴 것입니다. 틀린 곳이 있을 수 있으니, 중요한 내용은 원문으로 확인해 주세요.</li>
+        <li>'순서 섞기 🔀'를 누르면 링크 순서가 무작위로 바뀝니다. 뭘 읽을지 모를 때 써 보세요. '원래 순서로'를 누르면 돌아옵니다.</li>
+      </ul>
+      <h3>사라진 페이지</h3>
+      <ul>
+        <li>회색 취소선과 '접속 불가' 표시가 있는 링크는 원래 페이지가 사라진 링크입니다.</li>
+        <li>'사본 보기 ↗'를 누르면 인터넷 아카이브(web.archive.org), archive.today, Ghostarchive 중 골라서 저장된 사본을 볼 수 있습니다. 요약을 원래 페이지가 아닌 사본에서 읽은 링크는 그 사본이 맨 위에 '요약에 쓴 사본'으로 나옵니다.</li>
+        <li>링크 자체가 이미 아카이브 사본인 경우에는 다른 아카이브에 저장된 사본을 찾아볼 수 있습니다.</li>
+        <li>저장된 사본이 없는 페이지도 있습니다. (ㅠㅠ) 그런 페이지를 갖고 계신다면 아래 연락처로 제보해 주세요.</li>
       </ul>
     </div>
     <div>
@@ -218,7 +293,88 @@
       return x.toString();
     } catch (e) { return u; }
   }
-  function archiveUrl(u) { return 'https://web.archive.org/web/' + originalUrl(u); }
+  // 게시일: "YYYY-MM-DD" / "YYYY-MM" / "YYYY" 형식일 때만 "2020.12.21"처럼 표시
+  function formatDate(d) {
+    var m = String(d || '').trim().match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/);
+    if (!m || (m[3] && !m[2])) return '';
+    return [m[1], m[2], m[3]].filter(Boolean).join('.');
+  }
+  // 주소가 이 글자 수보다 길면 앞부분만 보이고 "(...)"를 누르면 전체가 보임
+  var URL_MAX = 70;
+  // 링크 자체가 아카이브 사본이면 그 안의 원래 주소를 꺼냄 (못 찾으면 null)
+  function originalOfArchive(u) {
+    var m = String(u).match(/^https?:\/\/[^\/]+\/(?:.*?\/)?(https?:\/\/.+?)\*?$/);
+    if (!m) {   // archive.is/www.example.com 같은 꼴
+      var d = String(u).match(/^https?:\/\/[^\/]+\/((?:[\w-]+\.)+[a-z]{2,}(?:\/.*)?)$/i);
+      if (!d) return null;
+      m = [null, 'http://' + d[1]];
+    }
+    return originalUrl(m[1].replace(/^(https?:\/\/[^\/]+):\d+/, '$1'));
+  }
+  function ymd(d) { return String(d || '').replace(/-/g, '.'); }
+
+  // 사본 보기 메뉴: 한 번에 하나만 열림, 바깥을 누르거나 Esc로 닫힘
+  var openMenu = null;
+  function closeMenu(focusBack) {
+    if (!openMenu) return;
+    openMenu.menu.hidden = true;
+    openMenu.btn.setAttribute('aria-expanded', 'false');
+    if (focusBack) openMenu.btn.focus();
+    openMenu = null;
+  }
+  document.addEventListener('click', function (e) {
+    if (openMenu && !openMenu.wrap.contains(e.target)) closeMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu(true);
+  });
+  var menuSeq = 0;
+  function copyMenu(l, orig, linkIsCopy) {
+    var wrap = el('div', 'copy-wrap');
+    var btn = el('button', 'btn archive-btn', '사본 보기 ↗');
+    btn.type = 'button';
+    btn.title = '인터넷 아카이브 등에 저장된 사본 고르기';
+    var menu = el('div', 'copy-menu');
+    menu.id = 'copy-menu-' + (++menuSeq);
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', menu.id);
+
+    function item(label, sub, href, cls) {
+      var a = el('a', cls || null);
+      a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.appendChild(el('span', null, label + ' ↗'));
+      if (sub) a.appendChild(el('small', null, sub));
+      a.addEventListener('click', function () { closeMenu(false); });
+      menu.appendChild(a);
+    }
+    if (linkIsCopy) menu.appendChild(el('p', 'note', '이 링크는 이미 아카이브 사본입니다. 다른 곳에 저장된 사본:'));
+    if (l.archive_date && !linkIsCopy) {
+      item('요약에 쓴 사본', '인터넷 아카이브 · ' + ymd(l.archive_date) + ' 저장',
+           'https://web.archive.org/web/' + String(l.archive_date).replace(/-/g, '') + '/' + orig, 'used');
+      menu.appendChild(el('hr'));
+    }
+    item('인터넷 아카이브 · 최신 사본', 'web.archive.org', 'https://web.archive.org/web/' + orig);
+    item('인터넷 아카이브 · 날짜별 목록', 'web.archive.org', 'https://web.archive.org/web/*/' + orig);
+    item('archive.today', 'archive.ph', 'https://archive.ph/newest/' + orig);
+    item('Ghostarchive', 'ghostarchive.org', 'https://ghostarchive.org/search?term=' + encodeURIComponent(orig));
+    menu.appendChild(el('p', 'note', '저장된 사본이 없으면 해당 사이트에서 "없음"으로 나옵니다.'));
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var wasOpen = openMenu && openMenu.menu === menu;
+      closeMenu(false);
+      if (wasOpen) return;
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      openMenu = { wrap: wrap, menu: menu, btn: btn };
+      var first = menu.querySelector('a');
+      if (first) first.focus();
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    return wrap;
+  }
   var state = { q: '', cat: ALL, tag: null };
   // 형식 태그: 태그 목록에서 따로 묶어 보여 줌 (나머지는 인물 태그)
   var FORMAT_TAGS = ['기사', '책·논문', '게시물', '영상·음악', '사이트'];
@@ -273,7 +429,7 @@
   });
 
   // 카테고리 버튼 순서: 아래 목록을 먼저, 나머지는 데이터에 나오는 순서대로
-  var PREFERRED = ['한국어', '영어', '러시아어', '그외'];
+  var PREFERRED = ['러시아어', '영어', '한국어', '그외'];
   order.sort(function (a, b) {
     var ia = PREFERRED.indexOf(a), ib = PREFERRED.indexOf(b);
     if (ia === -1) ia = PREFERRED.length;
@@ -301,6 +457,12 @@
 
     var meta = el('div', 'meta');
     meta.appendChild(el('span', 'cat', l.category || '미분류'));
+    var shownDate = formatDate(l.date);
+    if (shownDate) {
+      var dt = el('time', 'date', shownDate);
+      dt.setAttribute('datetime', String(l.date).trim());
+      meta.appendChild(dt);
+    }
     if (isDead) meta.appendChild(el('span', 'dead-label', '접속 불가'));
     info.appendChild(meta);
 
@@ -310,7 +472,28 @@
 
     var u = el('a', 'url', l.url);
     u.href = l.url; u.target = '_blank'; u.rel = 'noopener noreferrer';
-    info.appendChild(u);
+    if (String(l.url).length > URL_MAX) {
+      var full = String(l.url), short = full.slice(0, URL_MAX);
+      u.textContent = short;
+      u.title = full;
+      var line = el('div', 'url-line');
+      var more = el('button', 'url-more', '(...)');
+      more.type = 'button';
+      more.setAttribute('aria-expanded', 'false');
+      more.setAttribute('aria-label', '주소 전체 보기');
+      more.addEventListener('click', function () {
+        var open = more.getAttribute('aria-expanded') !== 'true';
+        u.textContent = open ? full : short;
+        more.textContent = open ? '(접기)' : '(...)';
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+        more.setAttribute('aria-label', open ? '주소 접기' : '주소 전체 보기');
+      });
+      line.appendChild(u);
+      line.appendChild(more);
+      info.appendChild(line);
+    } else {
+      info.appendChild(u);
+    }
 
     if (tags.length) {
       var tw = el('div', 'tags');
@@ -318,7 +501,7 @@
       info.appendChild(tw);
     }
 
-    var btn = el('button', 'btn summary-btn', '요약/설명');
+    var btn = el('button', 'btn summary-btn', '요약');
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'false');
 
@@ -330,16 +513,15 @@
       var open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       sum.hidden = !open;
+      syncExpandAll();
     });
 
     var actions = el('div', 'actions');
     actions.appendChild(btn);
-    if (!isArchive(l.url) && (ARCHIVE_FOR_ALL || isDead)) {
-      var arc = el('a', 'btn archive-btn', '아카이브');
-      arc.href = archiveUrl(l.url);
-      arc.target = '_blank'; arc.rel = 'noopener noreferrer';
-      arc.title = '인터넷 아카이브(web.archive.org)에 저장된 최신 사본 열기';
-      actions.appendChild(arc);
+    var linkIsCopy = isArchive(l.url);
+    var orig = linkIsCopy ? originalOfArchive(l.url) : originalUrl(l.url);
+    if (orig && (ARCHIVE_FOR_ALL || isDead)) {
+      actions.appendChild(copyMenu(l, orig, linkIsCopy));
     }
 
     main.appendChild(info);
@@ -350,11 +532,40 @@
 
     return {
       li: li,
+      btn: btn,
+      sum: sum,
       cat: l.category || '미분류',
       tags: tags,
       text: [l.title, l.url, tags.join(' ')].join(' ').toLowerCase()
     };
   });
+
+  // 초성 계산 (ㄲ→ㄱ처럼 된소리는 예사소리로 묶음)
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  var BASE = { 'ㄲ': 'ㄱ', 'ㄸ': 'ㄷ', 'ㅃ': 'ㅂ', 'ㅆ': 'ㅅ', 'ㅉ': 'ㅈ' };
+  var INITIALS = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  function choOf(ch) {
+    var c = ch.charCodeAt(0) - 0xAC00;
+    return (c >= 0 && c < 11172) ? CHO[Math.floor(c / 588)] : null;
+  }
+  function initialOf(t) { var c = choOf(t.charAt(0)); return c ? (BASE[c] || c) : null; }
+  // q의 각 글자가 이름의 연속된 글자와 같거나, 자음 하나면 그 글자의 초성과 같으면 일치
+  function nameMatches(t, q) {
+    var s = t.replace(/\s+/g, '').toLowerCase();
+    if (s.indexOf(q) !== -1) return true;
+    for (var i = 0; i + q.length <= s.length; i++) {
+      var ok = true;
+      for (var j = 0; j < q.length; j++) {
+        var a = s.charAt(i + j), b = q.charAt(j);
+        if (a === b) continue;
+        var c = choOf(a);
+        if (c && (c === b || BASE[c] === b)) continue;
+        ok = false; break;
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
 
   // 태그 전체 목록 만들기 (개수 포함, 가나다순)
   var tagCount = {};
@@ -366,6 +577,7 @@
     var cloud = el('div', 'tag-cloud');
     list.forEach(function (t) {
       var b = tagButton(t, '#' + t);
+      b.dataset.tag = t;
       if (topSet && topSet[t]) b.classList.add('top');
       b.appendChild(el('span', 'count', String(tagCount[t])));
       cloud.appendChild(b);
@@ -390,13 +602,16 @@
     var rest = people.filter(function (t) { return tagCount[t] <= MORE_MAX; });
     var pBox = el('div', 'tag-group');
     pBox.appendChild(el('h3', null, '인물 (' + people.length + ')'));
+    var finder = buildFinder();
+    pBox.appendChild(finder);
     if (main.length) pBox.appendChild(makeCloud(main, top));
+    var restCloud = null, more = null;
     if (rest.length) {
-      var restCloud = makeCloud(rest, top);
+      restCloud = makeCloud(rest, top);
       restCloud.id = 'tag-rest';
       restCloud.hidden = true;
       restCloud.style.marginTop = '6px';
-      var more = el('button', 'btn tag-more', '태그 더보기 (' + rest.length + ')');
+      more = el('button', 'btn tag-more', '태그 더보기 (' + rest.length + ')');
       more.type = 'button';
       more.setAttribute('aria-expanded', 'false');
       more.setAttribute('aria-controls', 'tag-rest');
@@ -410,8 +625,63 @@
       pBox.appendChild(restCloud);
       pBox.appendChild(more);
     }
+    var noMatch = el('p', 'tag-nomatch', '찾는 인물이 없습니다.');
+    noMatch.hidden = true;
+    pBox.appendChild(noMatch);
     $('tag-panel').appendChild(pBox);
+
+    // ── 인물 찾기: 이름 일부·초성 입력, 또는 ㄱ~ㅎ 버튼 ──
+    var peopleBtns = Array.from(pBox.querySelectorAll('.tag[data-tag]'));
+    var finderState = { q: '', ini: null };
+    function buildFinder() {
+      var box = el('div', 'tag-finder');
+      var q = el('input', 'tag-q');
+      q.type = 'search';
+      q.placeholder = '인물 찾기 (이름 일부 또는 초성, 예: ㅅㄹㅋ)';
+      q.setAttribute('aria-label', '인물 태그 찾기');
+      q.autocomplete = 'off';
+      q.addEventListener('input', function () { finderState.q = q.value; applyFinder(); });
+      box.appendChild(q);
+      var bar = el('div', 'initials');
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', '첫 글자로 찾기');
+      var present = {};
+      people.forEach(function (t) { var i = initialOf(t); if (i) present[i] = true; });
+      INITIALS.forEach(function (i) {
+        if (!present[i]) return;
+        var b = el('button', 'ini', i);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          finderState.ini = (finderState.ini === i) ? null : i;
+          Array.from(bar.children).forEach(function (x) {
+            x.setAttribute('aria-pressed', x.textContent === finderState.ini ? 'true' : 'false');
+          });
+          applyFinder();
+        });
+        bar.appendChild(b);
+      });
+      box.appendChild(bar);
+      return box;
+    }
+    function applyFinder() {
+      var q = finderState.q.replace(/\s+/g, '').toLowerCase();
+      var active = !!(q || finderState.ini);
+      var shownTags = 0;
+      peopleBtns.forEach(function (b) {
+        var t = b.dataset.tag;
+        var ok = (!finderState.ini || initialOf(t) === finderState.ini) && (!q || nameMatches(t, q));
+        b.hidden = !ok;
+        if (ok) shownTags++;
+      });
+      if (restCloud) {
+        if (active) { restCloud.hidden = false; more.hidden = true; }
+        else { restCloud.hidden = more.getAttribute('aria-expanded') !== 'true'; more.hidden = false; }
+      }
+      noMatch.hidden = !active || shownTags > 0;
+    }
   }
+
   if (!allTags.length) $('tag-toggle').hidden = true;
   $('tag-toggle').addEventListener('click', function () {
     var open = $('tag-toggle').getAttribute('aria-expanded') !== 'true';
@@ -438,8 +708,50 @@
     $('tag-filter-name').textContent = state.tag ? '#' + state.tag : '';
     $('result').textContent = shown + '개 표시';
     $('empty').hidden = shown !== 0;
+    syncExpandAll();
   }
 
+
+  // ── 요약 모두 펼치기/접기: 지금 보이는 링크 기준 ──
+  function visibleRows() { return rows.filter(function (r) { return !r.li.hidden; }); }
+  function setOpen(r, open) {
+    r.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    r.sum.hidden = !open;
+  }
+  function syncExpandAll() {
+    var vis = visibleRows();
+    var allOpen = vis.length > 0 && vis.every(function (r) { return r.btn.getAttribute('aria-expanded') === 'true'; });
+    $('expand-all').textContent = allOpen ? '요약 모두 접기' : '요약 모두 펼치기';
+    $('expand-all').setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+  }
+  $('expand-all').addEventListener('click', function () {
+    var vis = visibleRows();
+    var open = !vis.every(function (r) { return r.btn.getAttribute('aria-expanded') === 'true'; });
+    vis.forEach(function (r) { setOpen(r, open); });
+    syncExpandAll();
+  });
+
+  // ── 순서 섞기 / 원래 순서로 ──
+  function placeRows(order) {
+    var frag = document.createDocumentFragment();
+    order.forEach(function (r) { frag.appendChild(r.li); });
+    $('list').appendChild(frag);
+  }
+  $('shuffle').addEventListener('click', function () {
+    var a = rows.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    placeRows(a);
+    $('unshuffle').hidden = false;
+    $('shuffle').textContent = '다시 섞기 🔀';
+  });
+  $('unshuffle').addEventListener('click', function () {
+    placeRows(rows);
+    $('unshuffle').hidden = true;
+    $('shuffle').textContent = '순서 섞기 🔀';
+  });
 
   var timer;
   $('q').addEventListener('input', function (e) {
