@@ -7,6 +7,7 @@
  *   date: "YYYY-MM-DD",   // 게시일. 연·월만 알면 "YYYY-MM", 연도만 알면 "YYYY", 모르면 ""
  *   summary: "아카이빙한 이유나 핵심 요약",
  *   tags: ["태그1", "태그2"],
+ *   topics: ["polnow"],   // 선택: topics.js에 있는 주제 id (여러 개면 쉼표로)
  *   dead: true,   // 선택: 접속이 안 되는 링크에만 적기
  *   archive_date: "YYYY-MM-DD"   // 자동: 요약할 때 읽은 웹 아카이브 사본의 저장일
  * },
@@ -24,7 +25,10 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -38,7 +42,10 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -54,7 +61,10 @@ const linksData = [
       "네차예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -68,7 +78,10 @@ const linksData = [
       "드미트리 비코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -82,7 +95,10 @@ const linksData = [
       "스비리덴코"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -96,7 +112,10 @@ const linksData = [
       "드미트리 비코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -110,7 +129,10 @@ const linksData = [
       "베네딕토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -123,7 +145,10 @@ const linksData = [
       "펠레빈"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -137,7 +162,11 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -151,7 +180,10 @@ const linksData = [
       "포나센코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -165,7 +197,11 @@ const linksData = [
       "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -176,7 +212,10 @@ const linksData = [
     "tags": [
       "게시물"
     ],
-    "dead": true
+    "dead": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -188,6 +227,9 @@ const linksData = [
       "기사",
       "메드베데프",
       "쿠드린"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -201,7 +243,10 @@ const linksData = [
       "기사"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -215,7 +260,10 @@ const linksData = [
       "나이나 옐치나"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -228,7 +276,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -244,16 +295,10 @@ const linksData = [
       "잭슨 힝클"
     ],
     "summary_ai": true,
-    "tags_ai": true
-  },
-  {
-    "category": "러시아어",
-    "title": "Центр «Досье»",
-    "url": "https://dossier.center/",
-    "date": "2022-07-05",
-    "summary": "",
-    "tags": [
-      "사이트"
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "world"
     ]
   },
   {
@@ -266,7 +311,10 @@ const linksData = [
       "기사",
       "지리놉스키"
     ],
-    "dead": true
+    "dead": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "영어",
@@ -277,6 +325,9 @@ const linksData = [
     "tags": [
       "기사",
       "펠레빈"
+    ],
+    "topics": [
+      "art_post"
     ]
   },
   {
@@ -290,7 +341,11 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "net"
+    ]
   },
   {
     "category": "영어",
@@ -303,7 +358,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -314,6 +372,9 @@ const linksData = [
     "tags": [
       "기사",
       "데리파스카"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -342,7 +403,10 @@ const linksData = [
       "알바츠"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -358,7 +422,10 @@ const linksData = [
       "넴초프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -371,7 +438,10 @@ const linksData = [
       "그로모프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -383,10 +453,15 @@ const linksData = [
       "기사",
       "볼로신",
       "베레좁스키",
-      "푸틴"
+      "푸틴",
+      "아브라모비치",
+      "구신스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -402,7 +477,10 @@ const linksData = [
       "세친"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -412,10 +490,14 @@ const linksData = [
     "summary": "알렉산드르 볼로신은 1990년대 말부터 2003년까지 러시아 대통령실(행정실) 수장을 지낸 인물로, 이 글은 그를 두고 \"크렘린의 수수께끼 같은 인물\"이라고 짚는 칼럼이다. 글쓴이는 볼로신이 철도 기관차 차량기지 근무에서 대외무역 아카데미를 거쳐 행정실 요직에 오른 이력의 공백을 지적하며, 그가 베레좁스키의 추천으로 들어가 옐친 측근 그룹과 가까워졌다고 설명한다. 그는 옐친의 건강 악화와 정치적 약화 속에서 행정실에 권력을 집중시켜 이후 푸틴 시기에 이어지는 행정 수직 체계의 토대를 닦은 인물로 평가된다. 글은 그의 권력이 지나치게 커지면서 결국 해임됐지만, 위기 상황에서 필요한 '관리자'였다는 점에서 그를 이례적인 존재로 묘사한다.",
     "tags": [
       "기사",
-      "볼로신"
+      "볼로신",
+      "옐친"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -438,7 +520,11 @@ const linksData = [
       "스탈린"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -450,11 +536,13 @@ const linksData = [
       "기사",
       "호도르콥스키",
       "푸틴",
-      "민킨",
-      "겐셔"
+      "민킨"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -467,7 +555,10 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -480,7 +571,10 @@ const linksData = [
       "소로킨"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -490,11 +584,13 @@ const linksData = [
     "summary": "프로하노프의 장편소설 『증기선 「이오시프 브로드스키」』를 소개하는 출판사 페이지다. 이 작품은 대통령 선거를 앞둔 러시아 권력 엘리트를 풍자적 가명으로 그린 정치 소설로, 대통령 행정실장이 대통령의 3선 포기와 쿠데타 음모 속에서 결혼식이 열리는 유람선에 타고 있는 인물들을 중심으로 이야기가 전개된다. 출판 당시 서평과 행사 기록들은 이 작품을 현실 정치를 비튼 ‘대통령 연작’의 연장선이자 2008년 선거를 다룬 작품으로 소개하며, 작가 자신의 과장된 문체와 초현실적 장면들을 특징으로 꼽는다. 다만 이 페이지는 2006년 전후의 발간 소식과 평론들을 모은 자료로, 게시일 표기(2022년 5월)와 본문 속 날짜가 서로 다르다는 점을 함께 고려해야 한다.",
     "tags": [
       "책·논문",
-      "프로하노프",
-      "푸틴"
+      "프로하노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -504,13 +600,13 @@ const linksData = [
     "summary": "아나톨리 추바이스의 인용문을 모은 기사로, 1990년대 민영화 과정, 러시아 정치, 기업과 나노기술 사업, 본인의 삶에 대한 발언들을 담고 있습니다. 추바이스는 1990년대 초 민영화가 공산주의를 막기 위한 것이었고, 당시 국가와 법질서가 부실해 소유권을 가까운 사람들에게 넘길 수밖에 없었다고 말합니다. 그는 러시아 정치와 대통령들에 대해 평가하고, 자신이 이끄는 나노기술 국영기업 로스나노의 운영 방식을 설명합니다. 또 도스토옙스키에 대한 비판적 견해와 은퇴 후 삶에 대한 바람도 함께 실려 있습니다. 이 글은 2013년 6월 16일 추바이스의 58번째 생일을 맞아 실린 것으로, 발언의 맥락이 짧게 발췌되어 있다는 점을 감안해야 합니다.",
     "tags": [
       "기사",
-      "추바이스",
-      "푸틴",
-      "옐친",
-      "고르바초프"
+      "추바이스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "그외",
@@ -524,7 +620,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -534,12 +633,13 @@ const linksData = [
     "summary": "1992년 상트페테르부르크 시청이 세운 시립 카지노의 수익 구조를 다룬 라디오 자유유럽 기사입니다. 당시 부시장이던 푸틴이 카지노 사업 통제를 맡았고, 수익을 빈곤층 지원에 쓰겠다는 명분이 내걸렸습니다. 기사는 카지노 설립에 관여한 일본 기업 다이나(Dyna)와 조직범죄 연루 의혹, 시 소유 회사의 실제 역할을 자료와 인터뷰를 바탕으로 짚습니다. 그 결과 명목상의 공공 목적과 달리 수익이 조직범죄 쪽으로 흘러갔을 가능성이 제기됩니다.",
     "tags": [
       "기사",
-      "푸틴",
-      "쿠료힌",
-      "말로페예프"
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -553,7 +653,10 @@ const linksData = [
       "지코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -569,7 +672,10 @@ const linksData = [
       "유마셰프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -582,7 +688,10 @@ const linksData = [
       "젤렌스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -598,7 +707,11 @@ const linksData = [
       "젤렌스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "queer",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -610,11 +723,13 @@ const linksData = [
       "기사",
       "벨콥스키",
       "푸틴",
-      "옐친",
-      "아벤"
+      "옐친"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -623,7 +738,11 @@ const linksData = [
     "date": "2024-04-05",
     "summary": "",
     "tags": [
-      "기사"
+      "기사",
+      "리모노프"
+    ],
+    "topics": [
+      "limonov"
     ]
   },
   {
@@ -637,10 +756,14 @@ const linksData = [
       "스카츠코",
       "잘루즈니",
       "젤렌스키",
-      "페도로프"
+      "페도로프",
+      "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -654,7 +777,10 @@ const linksData = [
       "두다예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -674,10 +800,14 @@ const linksData = [
     "date": "2023-06-22",
     "summary": "이 글은 러시아 정치 관련 팬픽 사이트에 올라온 창작 소설입니다. 실존 우크라이나 인사를 모델로 한 두 남성 인물의 사랑과 전쟁 속 이별을 그립니다. 한 인물이 전선 너머로 떠나며 사랑하는 이에게 목걸이를 맡기고, 그 뒤 포로가 되어 소식이 끊기자 다른 인물이 그를 구하려고 위험한 작전에 나서는 과정이 이어집니다. 전장의 공포와 기다림, 상실감이 감정적인 문체로 묘사되며, 실제 사건을 다룬 기록이 아니라 허구의 로맨스 서사입니다.",
     "tags": [
-      "기사"
+      "게시물"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "queer",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -689,11 +819,13 @@ const linksData = [
       "기사",
       "수르코프",
       "푸틴",
-      "메드베데프",
-      "옐친"
+      "메드베데프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -707,7 +839,10 @@ const linksData = [
       "메드베데프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -719,7 +854,10 @@ const linksData = [
       "사이트"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -733,7 +871,10 @@ const linksData = [
       "시누로프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -745,11 +886,13 @@ const linksData = [
       "기사",
       "메드베데프",
       "푸틴",
-      "나발니",
       "토니 핼핀"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -758,12 +901,15 @@ const linksData = [
     "date": "2022-11-16",
     "summary": "이 글은 전 크렘린 이데올로그 수르코프가 「노바야 가제타」에 쓴 칼럼 속 '깊은 민중(глубинный народ)' 개념을 분석하는 블로그 글입니다. 필자는 이 개념을 권력에 순응하고 내적 중심이 없으며, 폭력과 위계에 익숙한 사람들을 가리키는 것으로 보고, 19~20세기 러시아 농촌의 역사와 크라스노다르 쿠셰프스카야 사건 같은 사례를 들어 설명합니다. 또한 공식 통계에 잡히지 않는 비공식 경제 인구와 전쟁 여론 조사 결과를 함께 언급하며, 그런 사회적 기반이 푸틴 체제를 떠받치는 구조를 설명합니다. 글의 후반부에서는 러시아군의 전투 능력과 핵전력 문제를 비판적으로 다루며 이 '깊은 민중'이 곧 현재 러시아군의 모습과 겹친다고 주장합니다.",
     "tags": [
-      "기사",
+      "게시물",
       "수르코프",
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -777,7 +923,10 @@ const linksData = [
       "넴초프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -787,10 +936,15 @@ const linksData = [
     "summary": "전 크렘린 내부정치 블록을 이끄는 세르게이 키리옌코가 전쟁 기간 동안 푸틴에게 더 가까이 다가가 권한을 넓혔다는 내용의 「메두자」 기사입니다. 기사는 키리옌코가 자칭 DNR·LNR과 점령된 헤르손·자포리자 지역을 관리하게 되었고, 그의 부하들이 전쟁 이후 러시아의 '이미지'를 준비하는 임무를 맡았다고 전합니다. 익명의 소식통들은 이 이미지의 바탕으로 '자유 대륙'이라는 구상이 거론된다고 말합니다. 또 기사는 돈바스 병합을 위한 주민투표 준비, 지역 간 '후원' 프로젝트, 그리고 키리옌코가 푸틴의 후계자가 되려 한다는 관측도 다룹니다. 다만 이 내용은 기사 본문의 익명 취재원 진술에 근거한 것이며, 기사 작성 시점에 크렘린 측은 답변하지 않았습니다.",
     "tags": [
       "기사",
-      "키리옌코"
+      "키리옌코",
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -804,7 +958,11 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -820,7 +978,10 @@ const linksData = [
       "베레좁스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -835,7 +996,11 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -848,7 +1013,10 @@ const linksData = [
       "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -858,6 +1026,9 @@ const linksData = [
     "summary": "",
     "tags": [
       "기사"
+    ],
+    "topics": [
+      "pol90"
     ]
   },
   {
@@ -871,6 +1042,9 @@ const linksData = [
       "옐친",
       "고르바초프",
       "나자르바예프"
+    ],
+    "topics": [
+      "pol90"
     ]
   },
   {
@@ -882,10 +1056,15 @@ const linksData = [
     "tags": [
       "기사",
       "수르코프",
-      "코자크"
+      "코자크",
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -897,6 +1076,9 @@ const linksData = [
       "기사",
       "수르코프",
       "볼로신"
+    ],
+    "topics": [
+      "surkov"
     ]
   },
   {
@@ -912,7 +1094,10 @@ const linksData = [
       "베레좁스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -923,26 +1108,30 @@ const linksData = [
     "tags": [
       "기사",
       "솔다토프",
-      "키릴"
+      "키릴 총대주교"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
     "title": "«Две-три недели максимум – и война закончится». Арестович объяснил те свои слова | Наша Ніва",
-    "url": "https://nashaniva-com.cdn.ampproject.org/v/s/nashaniva.com/?amp_gsa=1&_js_v=a9&c=amp&i=345688&lang=ru&usqp=mq331AQIUAKwASCAAgM%3D#amp_tf=%EC%B6%9C%EC%B2%98%3A%20%251%24s&aoh=17311351264033&csi=1&referrer=https%3A%2F%2Fwww.google.com&ampshare=https%3A%2F%2Fnashaniva.com%2Fru%2F345688",
+    "url": "https://nashaniva.com/amp/ru/345688",
     "date": "2024-06-25",
     "summary": "2022년 초 우크라이나 대통령실 전 고문 알렉세이 아레스토비치가 유튜브 인터뷰에서 자신의 발언을 해명한 기사입니다. 그는 개전 초 \"두세 주면 전쟁이 끝난다\"고 했던 말이 이스탄불 협상 일정에 근거한 것이었다고 설명합니다. 또 러시아가 3월에 이미 전쟁이 실수였다는 것을 알고 있었다고 주장하며, 휴전은 러시아 쪽이 먼저 제안해야 하고 프랑스·중국·미국 등의 중재가 필요하다고 말합니다. 아울러 2005년 두긴과의 만남과 우크라이나 정보기관 근무 경험, 해외 거주 중인 아내와의 관계도 언급합니다.",
     "tags": [
       "기사",
       "아레스토비치",
-      "두긴",
-      "푸틴",
-      "옐친"
+      "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -955,7 +1144,10 @@ const linksData = [
       "아레스토비치"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -965,10 +1157,15 @@ const linksData = [
     "summary": "이 페이지는 비탈리 테를레츠키가 글과 그림을 맡은 그래픽 노블 「옐친의 다리 추락」의 디지털 판을 소개하는 상품 안내입니다. 다루는 사건은 1989년 9월 28일 보리스 옐친에게 일어난 일로, 옐친이 다리에서 떨어졌다고 알려진 사건입니다. 이 일은 소련 최고회의 회의에서 길게 논의되었고 중앙 텔레비전으로 중계되었으며 중앙 언론에도 실렸는데, 소련 최고 국가기관에서 이런 공개 논의가 열린 것은 전례가 없던 일이라고 소개합니다. 실제로 무슨 일이 있었는지는 끝내 밝혀지지 않았다고 하며, 책은 위키백과 항목을 바탕으로 한 그래픽 형식의 조사 작업을 표방합니다. 전자책은 152쪽, 145×210mm 판형의 흑백이고 표지 그림은 카챠가 그렸으며, 아직 올라온 후기는 없습니다.",
     "tags": [
       "사이트",
-      "옐친"
+      "옐친",
+      "테를레츠키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -982,7 +1179,10 @@ const linksData = [
       "갈콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -994,11 +1194,14 @@ const linksData = [
     "tags": [
       "사이트",
       "스트렐코프",
-      "푸틴",
-      "고르바초프"
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -1011,7 +1214,10 @@ const linksData = [
       "지리놉스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -1023,7 +1229,10 @@ const linksData = [
       "영상·음악"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -1032,10 +1241,15 @@ const linksData = [
     "date": "",
     "summary": "이 페이지는 러시아 음악가 한스 지베르스(Ганс Зиверс)가 1981~84년에 만든 노래들을 1986년 아마추어 장비로 녹음한 앨범 소개 페이지입니다. 모스크바 1970년대 말~80년대 초 지하 예술계를 돌아보는 자료로 엮였으며, 관련 평론과 함께 소개되어 있습니다. 본문에는 \"아스타롯\", \"안나벨\", \"레스보스 섬\", \"나르키소스\" 등 21곡의 가사가 실려 있습니다. 가사는 악마적 이미지, 신화와 연금술 상징, 기괴하고 도발적인 성적 묘사가 뒤섞인 것이 특징입니다.",
     "tags": [
-      "기사"
+      "영상·음악",
+      "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -1049,7 +1263,10 @@ const linksData = [
       "옥시미론"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -1072,7 +1289,10 @@ const linksData = [
       "지리놉스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1086,7 +1306,11 @@ const linksData = [
       "지리놉스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -1099,10 +1323,14 @@ const linksData = [
       "수르코프",
       "푸틴",
       "메드베데프",
-      "파블롭스키"
+      "파블롭스키",
+      "호도르콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -1113,11 +1341,13 @@ const linksData = [
     "tags": [
       "책·논문",
       "옐친",
-      "레닌",
       "예린"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1130,7 +1360,10 @@ const linksData = [
       "프릴레핀"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -1141,10 +1374,15 @@ const linksData = [
     "tags": [
       "기사",
       "수르코프",
-      "프릴레핀"
+      "프릴레핀",
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -1158,7 +1396,10 @@ const linksData = [
       "호도르콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -1167,10 +1408,13 @@ const linksData = [
     "date": "",
     "summary": "이 페이지는 2000년대 초 러시아 극우·신비주의 계열 저자가 쓴 책의 발췌문으로, 여성 중심의 고대 사회(모계제, 아마존 신화)와 이를 되살리려는 비밀 여성 조직이 있다는 주장을 다룹니다. 글은 스위스 학자 바호펜의 모권론과 독일 학자 허트의 주장을 빌려, 모권이 한때 보편적이었고 그 뒤 가부장제가 들어서며 쇠퇴했다고 설명합니다. 또한 그 과정에서 허트가 모권을 고귀한 아리안 문명과 연결 지었다고 소개하며, 여기에 인종주의적 색채를 더합니다. 나아가 페미니즘과 여성 비밀결사가 고대 여성 질서의 회복을 노린다는 음모론적 추측을 펼치고, 러시아 민속 의례인 '뻐꾸기 장례식'과 중세 유니콘 상징을 이 주장의 근거로 끌어옵니다. 근거가 된 역사적 자료가 제시되지 않은 채 추측이 이어지므로, 역사적 사실이 아니라 음모론적 세계관을 담은 글로 보는 것이 적절합니다.",
     "tags": [
-      "기사"
+      "책·논문"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -1181,6 +1425,9 @@ const linksData = [
     "tags": [
       "게시물",
       "두긴"
+    ],
+    "topics": [
+      "dugin"
     ]
   },
   {
@@ -1191,6 +1438,9 @@ const linksData = [
     "summary": "",
     "tags": [
       "사이트"
+    ],
+    "topics": [
+      "limonov"
     ]
   },
   {
@@ -1205,7 +1455,11 @@ const linksData = [
       "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -1218,7 +1472,10 @@ const linksData = [
       "아레스토비치"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -1232,7 +1489,10 @@ const linksData = [
       "소브순"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -1243,12 +1503,14 @@ const linksData = [
     "summary": "알렉세이 아레스토비치는 1975년생으로, 전쟁 전에는 연기자, 정보 분야 종사자, 심리학 교육을 거친 인물이다. 이 글은 우크라이나 방송사 베스티(Vesti)가 2022년 3월에 게재한 프로필로, 그가 우크라이나 정부의 공식 대변인 중 한 명이 된 배경을 소개한다. 그는 키이우와 오데사에서 학업을 마쳤고, 연기 활동 뒤 1994년부터 2005년까지 정보 기관에서 일했다고 적혀 있다. 정치 활동으로는 2005년 극우 성향 정당 '형제단'에 들어가 부당수를 지낸 일, 2014년 이후 민간 예비대 프로그램과 민스크 협상 대표단 참여가 소개된다. 2022년 초에는 대통령실 고문직과 협상 대표단 대변인직을 그만두었다고 하며, 글은 전쟁 발발 이후 그가 공식 대변인이 되었다는 사실로 마무리된다.",
     "tags": [
       "기사",
-      "아레스토비치",
-      "두긴"
+      "아레스토비치"
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -1261,7 +1523,10 @@ const linksData = [
       "아레스토비치"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "영어",
@@ -1276,7 +1541,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -1287,12 +1555,13 @@ const linksData = [
     "tags": [
       "기사",
       "프리고진",
-      "푸틴",
-      "옐친",
-      "나발니"
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -1305,7 +1574,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -1314,11 +1586,14 @@ const linksData = [
     "date": "",
     "summary": "이 글은 페트르 이 마제파(Петр и Мазепа) 블로그에 실린 칼럼으로, 블라디슬라프 수르코프가 학술지 『세계 정치의 러시아』에 발표한 글을 비판적으로 해부한다. 글쓴이는 수르코프의 글이 흔히 보이는 러시아식 낙관적 과시 대신 \"우리는 서구에도 동구에도 뿌리내리지 못한 혼혈 국가\"라는 자기 설명에 머물러 있다고 본다. 그러면서 이를 2014년 이후 실패한 대외 정책, 즉 크림과 돈바스, 시리아에서의 실패를 미리 계획된 운명처럼 포장하려는 시도로 읽는다. 결국 이 글은 미래 전망이 아니라 패배를 설명하는 변명에 가깝다는 것이 칼럼의 핵심 주장이다.",
     "tags": [
-      "기사",
+      "게시물",
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -1334,7 +1609,10 @@ const linksData = [
       "소콜로프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -1349,7 +1627,11 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -1364,7 +1646,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -1378,7 +1663,11 @@ const linksData = [
       "메드베데프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -1392,6 +1681,9 @@ const linksData = [
       "코르자코프",
       "하스불라토프",
       "루츠코이"
+    ],
+    "topics": [
+      "pol90"
     ]
   },
   {
@@ -1404,11 +1696,13 @@ const linksData = [
       "기사",
       "넴초프",
       "옐친",
-      "유마셰바",
-      "베레좁스키"
+      "유마셰바"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1423,7 +1717,10 @@ const linksData = [
       "유마셰바"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1437,11 +1734,15 @@ const linksData = [
       "옐친",
       "유마셰프",
       "베레좁스키",
-      "코로티치"
+      "코로티치",
+      "푸틴"
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1454,7 +1755,11 @@ const linksData = [
       "모구틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -1464,12 +1769,13 @@ const linksData = [
     "summary": "러시아 독립 매체 «메두자»와 «시스테마»가 공동으로 낸 기획 기사로, 러시아 반체제 진영을 재정적으로 돕는 사업가들의 사례와 그들이 이런 지원을 하는 이유를 추적합니다. 프라하의 '새로운 자리' 클럽과 서적 모임, 체스 팀 후원 등 사업가 유리 타타르스키의 활동이 중심 사례로 소개됩니다. 타타르스키는 옴스크에서 사업을 하다 2000년대 후반 유죄 판결을 받은 인물로, 본인은 이를 기업 사냥(레이더 공격)이라고 주장합니다. 기사는 이런 후원이 반전 운동을 지탱하는 동시에, 후원자 본인의 체류 자격 문제 같은 사적 이해관계와 얽혀 있다는 점도 함께 다룹니다.",
     "tags": [
       "기사",
-      "타타르스키",
-      "두긴",
-      "나발니"
+      "타타르스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -1483,7 +1789,10 @@ const linksData = [
       "제굴료프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -1496,6 +1805,9 @@ const linksData = [
       "세친",
       "나비울리나",
       "울류카예프"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -1507,11 +1819,13 @@ const linksData = [
     "tags": [
       "기사",
       "수르코프",
-      "푸틴",
-      "옐친"
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -1527,7 +1841,10 @@ const linksData = [
       "페트라치코바"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -1542,7 +1859,11 @@ const linksData = [
       "쇼이구"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -1563,6 +1884,9 @@ const linksData = [
     "tags": [
       "책·논문",
       "벨로우소프"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -1579,7 +1903,10 @@ const linksData = [
       "블로츠키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1594,7 +1921,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "그외",
@@ -1614,13 +1944,13 @@ const linksData = [
     "summary": "이 글은 러시아 언론인 Ekaterina Kuzmina 식의 회고 성격을 가진 필자의 칼럼으로, 1990년대 '모스크바 언론인 헌장(Московская Хартия журналистов)' 모임과 그 구성원들의 변화를 되짚습니다. 필자는 푸틴 시기에 옛 동료들이 자기검열이나 권력과의 타협, 이직과 침묵으로 흩어진 모습을 씁니다. 2003년 4월 한 차례 모임이 열렸으나 옛 멤버 대부분이 참석하지 않았고, 그 자리는 한 동료의 장례를 기리는 자리였습니다. 글은 소련 시절 반체제 경험을 동경하던 시절과 지금의 자신을 대비하며, 권력이 만들어 내는 공포와 생존의 대가를 성찰하는 내용으로 끝맺습니다.",
     "tags": [
       "기사",
-      "슬로님",
-      "고리모프",
-      "골드파르브",
       "리트비넨코"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1636,7 +1966,11 @@ const linksData = [
       "오흘로비스틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -1651,7 +1985,11 @@ const linksData = [
       "파블롭스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -1665,7 +2003,11 @@ const linksData = [
       "코노넨코"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -1679,7 +2021,10 @@ const linksData = [
       "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -1688,12 +2033,13 @@ const linksData = [
     "date": "",
     "summary": "이 페이지는 1990년 12월 26일 소련 인민대표대회가 채택한 결의안 제1866-I호의 원문이다. 소련 최고 소비에트 의원들이 개인 명의로 사임을 신청한 데 따라, 그 의원들의 최고 소비에트 자격을 해제하는 내용을 담고 있다. 본문은 사임을 승인할 의원들의 명단을 소속 선거구와 직책과 함께 나열하며, 소련 최고 소비에트 의원 중 소련 공화국별로 묶어 적고 있다. 명단에는 러시아 공화국과 우크라이나 공화국 대표들이 포함되어 있다. 본문이 중간에 끊겨 있어 나머지 공화국 명단은 확인할 수 없다.",
     "tags": [
-      "기사",
-      "옐친",
-      "레닌"
+      "책·논문"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1703,11 +2049,13 @@ const linksData = [
     "summary": "2000년 푸틴 대통령이 국가두마에 제출한 연방 법안 패키지와, 이 법에 대한 야블로코 당 두마 의원단의 입장을 정리한 2003년 10월 보고 페이지입니다. 법안의 핵심은 지역 지도자의 해임 또는 면직을 허용해 연방 권력이 지역 기관에 직접 개입할 수 있도록 한 것입니다. 지역 입법기관이나 고위 공직자가 법을 어기고 법원 판결을 따르지 않을 때 대통령이 이를 취할 수 있게 했습니다. 야블로코 의원단은 1993년 헌법에 연방 개입 제도가 빠져 있었던 것을 바로잡을 필요가 있다며 법안 지지를 결정했습니다. 다만 자의적 해임을 막기 위해 절차를 엄격히 하고 연방 대법원의 역할을 강화하는 수정안을 냈으며, 그중 일부가 반영되었습니다. 예컨대 형사 사건 기소만으로는 직무 정지가 되지 않고 중대범죄 혐의가 제기된 뒤에만 가능하도록 했고, 해임된 지도자가 대법원에 이의를 제기할 권리를 확보했습니다. 페이지에는 삼독회 표결 결과도 실려 있으며, 찬성은 대부분 정파에서 높은 비율로 나타났습니다.",
     "tags": [
       "책·논문",
-      "푸틴",
-      "야블로코"
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -1721,7 +2069,11 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -1736,7 +2088,10 @@ const linksData = [
       "유마셰프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1751,7 +2106,11 @@ const linksData = [
       "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -1762,6 +2121,9 @@ const linksData = [
     "tags": [
       "책·논문",
       "프릴레핀"
+    ],
+    "topics": [
+      "art_post"
     ]
   },
   {
@@ -1778,7 +2140,11 @@ const linksData = [
       "마믈레예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -1788,13 +2154,13 @@ const linksData = [
     "summary": "알렉산드르 두긴의 1962년 출생부터 2000년대 중반까지의 경력과 활동을 정리한 인물 소개 페이지입니다. 그는 1980~90년대에 민족주의 단체와 신우파 계열 출판을 이끌었고, 이후 '에라지야' 운동과 국제에라지야운동을 조직했습니다. 본문은 그가 '나치 아넨에르베 문서' 연구와 여러 신문·라디오 프로그램 출연을 통해 활동 기반을 넓힌 과정을 소개합니다. 또한 민족볼셰비키당과의 결별, 정치 단체에서의 권력 다툼, 청년 조직 '에라지야 청년연맹'의 극단적 행동과 '우익 행진'에 대한 비판적 설명을 함께 담고 있습니다.",
     "tags": [
       "기사",
-      "두긴",
-      "리모노프",
-      "예고르 레토프",
-      "호도르콥스키"
+      "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -1805,6 +2171,9 @@ const linksData = [
     "tags": [
       "책·논문",
       "두긴"
+    ],
+    "topics": [
+      "dugin"
     ]
   },
   {
@@ -1815,10 +2184,14 @@ const linksData = [
     "summary": "이 페이지는 러시아 매체 Paideuma.tv의 음악 라디오극 시리즈 \"Finis Mundi\"를 소개하는 글로, 문화·정치·철학 등 다양한 분야의 인물을 다룹니다. 이 가운데 본문은 프랑스 철학자 르네 게농을 중심으로, 현대 세계를 \"어두운 시대\"로 보는 그의 전통주의 사상을 소개합니다. 게농은 현대 문명을 정신이 쇠퇴한 세계로 비판하고, 그 원천을 서양에서 찾으며, 동양의 전통과 이슬람 신비주의에서 대안을 찾았다고 설명합니다. 글은 그의 사상이 아방가르드 예술과 산업음악 등에 영향을 미쳤다고 덧붙이며, 게농의 사상을 전적으로 옹호하는 입장에서 쓰여 있습니다.",
     "tags": [
       "영상·음악",
+      "두긴",
       "게농"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -1828,6 +2201,9 @@ const linksData = [
     "summary": "",
     "tags": [
       "게시물"
+    ],
+    "topics": [
+      "net"
     ]
   },
   {
@@ -1838,6 +2214,9 @@ const linksData = [
     "summary": "",
     "tags": [
       "게시물"
+    ],
+    "topics": [
+      "net"
     ]
   },
   {
@@ -1847,10 +2226,14 @@ const linksData = [
     "date": "",
     "summary": "이 페이지는 러시아 팬픽 사이트 '북 오브 팬픽션(Книга Фанфиков)'에 올라온 작가 Baron_fon_Zell의 작품 목록 페이지입니다. 영국 드라마 〈셜록〉을 바탕으로 한 슬래시(남성 커플) 장르의 글이며, 그레그 레스트레이드와 마이크로프트 홈스가 주요 커플로 나옵니다. 작품은 15페이지, 약 6천 자 분량의 2부작으로 소개되어 있고 현재 상태는 '동결(заморожен)'입니다. 본문에 보이는 발췌 장면은 경찰 상관이 한 신원 확인 요청을 주인공 레스텐코가 받아들이는 대목으로, 사건 현장에 외부인을 들이는 이유를 묻는 내용입니다. 마지막 업데이트는 2021년 12월 5일로 표시되어 있습니다.",
     "tags": [
-      "기사"
+      "게시물"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "queer",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -1860,6 +2243,9 @@ const linksData = [
     "summary": "",
     "tags": [
       "게시물"
+    ],
+    "topics": [
+      "net"
     ]
   },
   {
@@ -1873,7 +2259,11 @@ const linksData = [
       "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -1889,7 +2279,10 @@ const linksData = [
       "우스마노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -1903,7 +2296,10 @@ const linksData = [
       "베레좁스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -1914,12 +2310,13 @@ const linksData = [
     "tags": [
       "게시물",
       "두긴",
-      "리모노프",
-      "쿠료힌",
-      "젤렌스키"
+      "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -1935,7 +2332,12 @@ const linksData = [
       "그레벤시코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "dugin",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -1947,12 +2349,14 @@ const linksData = [
     "tags": [
       "게시물",
       "두긴",
-      "마믈레예프",
-      "레오니트 탈로치킨",
-      "쿠료힌"
+      "마믈레예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -1961,18 +2365,22 @@ const linksData = [
     "date": "",
     "summary": "이 페이지는 러시아 음유 가수 한스 지베르스(Hans Zivers)의 1981~84년 곡을 모은 CD 소개 및 가사 모음입니다. 1986년 아마추어 장비로 녹음된 곡들로, 1970년대 말~80년대 초 모스크바 언더그라운드 음악의 기록으로 소개되어 있습니다. 아스타롯, 아나벨, 소련의 지하실, 레스보스 섬 같은 제목의 곡들이 나열되어 있고, 가사는 신비주의와 기괴한 이미지, 악마적 상징이 어우러진 시적 표현으로 이루어져 있습니다. 페이지에는 관련 평론 목록과 보너스 자료 링크도 함께 실려 있습니다.",
     "tags": [
-      "기사",
+      "영상·음악",
       "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
     "title": "\"Надо выпить и спать\". Что мы узнали из уникальной хроники Манского о восхождении Путина к власти | Настоящее Время",
     "url": "https://www.currenttime.tv/a/29102463.html",
     "date": "2018-03-16",
-    "summary": "2000년 3월 26일 푸틴의 첫 대선 승리 날을 담은 비트 마스키(Виталий Манский) 감독의 희귀 기록영상을 소개하는 『현재 시각(Настоящее Время)』 기사입니다. 영상은 투표 당일 푸틴, 고르바초프, 옐친 가족, 대선 선거대책본부 인사들의 모습을 담고 있습니다. 옐친이 푸틴에게 권력을 넘긴 과정과 출구조사를 기다리는 선거본부 분위기, 승리 직후 \"마시고 자자\"라는 푸틴의 발언이 전해집니다. 기사는 영상에 등장한 인물 가운데 이후 정치적으로 몰락하거나 숨진 이들의 행적도 함께 짚습니다.",
+    "summary": "2000년 3월 26일 푸틴의 첫 대선 승리 날을 담은 비탈리 만스키(Виталий Манский) 감독의 희귀 기록영상을 소개하는 『현재 시각(Настоящее Время)』 기사입니다. 영상은 투표 당일 푸틴, 고르바초프, 옐친 가족, 대선 선거대책본부 인사들의 모습을 담고 있습니다. 옐친이 푸틴에게 권력을 넘긴 과정과 출구조사를 기다리는 선거본부 분위기, 승리 직후 \"마시고 자자\"라는 푸틴의 발언이 전해집니다. 기사는 영상에 등장한 인물 가운데 이후 정치적으로 몰락하거나 숨진 이들의 행적도 함께 짚습니다.",
     "tags": [
       "기사",
       "푸틴",
@@ -1981,7 +2389,10 @@ const linksData = [
       "옐친"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -2005,7 +2416,10 @@ const linksData = [
       "트럼프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -2020,7 +2434,10 @@ const linksData = [
       "사프리킨"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "영어",
@@ -2036,16 +2453,24 @@ const linksData = [
       "프로클로스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
-    "title": "Jenkers",
+    "title": "Пелевина и Касьянов видео без купюр: оригинал видео появился в интернете с интимными сценами",
     "url": "https://jenkers.com/ru#!t=10292909",
     "date": "",
-    "summary": "",
+    "summary": "야당 정치인 미하일 카시야노프와 나탈리야 펠레비나의 사적인 장면이 담긴 영상이 편집 없이 인터넷에 올라왔다는 내용의 페이지입니다. 요약은 제목만 보고 적었습니다.",
     "tags": [
-      "기사"
+      "기사",
+      "카시야노프",
+      "나탈리야 펠레비나"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -2062,16 +2487,9 @@ const linksData = [
       "예세닌"
     ],
     "summary_ai": true,
-    "tags_ai": true
-  },
-  {
-    "category": "러시아어",
-    "title": "Поиск на сайте по фразе «интернационал»",
-    "url": "https://amdm.ru/search/?q=%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB",
-    "date": "",
-    "summary": "",
-    "tags": [
-      "영상·음악"
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -2086,7 +2504,10 @@ const linksData = [
       "레닌"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "영어",
@@ -2101,7 +2522,10 @@ const linksData = [
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -2113,6 +2537,10 @@ const linksData = [
       "게시물",
       "지리놉스키",
       "자리코프"
+    ],
+    "topics": [
+      "pol90",
+      "art_pre"
     ]
   },
   {
@@ -2124,6 +2552,9 @@ const linksData = [
     "tags": [
       "기사",
       "그레벤시코프"
+    ],
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -2140,7 +2571,11 @@ const linksData = [
       "카레르"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -2153,7 +2588,10 @@ const linksData = [
       "쿠료힌"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -2168,7 +2606,10 @@ const linksData = [
       "아나스타샤 쿠료히나"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -2182,7 +2623,10 @@ const linksData = [
       "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -2193,6 +2637,9 @@ const linksData = [
     "tags": [
       "기사",
       "리모노프"
+    ],
+    "topics": [
+      "limonov"
     ]
   },
   {
@@ -2229,7 +2676,10 @@ const linksData = [
       "기사"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "영어",
@@ -2241,11 +2691,14 @@ const linksData = [
       "기사",
       "그레이엄",
       "푸틴",
-      "트럼프",
-      "네벤자"
+      "트럼프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -2260,7 +2713,10 @@ const linksData = [
       "쿵가예바"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -2275,7 +2731,10 @@ const linksData = [
       "주드 로"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -2287,6 +2746,9 @@ const linksData = [
       "기사",
       "푸틴",
       "주드 로"
+    ],
+    "topics": [
+      "art_post"
     ]
   },
   {
@@ -2301,7 +2763,10 @@ const linksData = [
       "스클랴르"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -2327,7 +2792,10 @@ const linksData = [
       "프세볼로트 차플린"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "영어",
@@ -2347,29 +2815,21 @@ const linksData = [
     "title": "Между Бутыркой и Сиблагом. Судьба поэтессы \"графини Нины Похабиас\" | Радио Свобода",
     "url": "https://www.sibreal.org/a/mezhdu-butyrkoy-i-siblagom-sudba-skandalnoy-poetessy-grafini-niny-pohabias-/33340170.html",
     "date": "2026-03-07",
-    "summary": "1920년대 모스크바 문단에서 스캔들로 이름을 날린 시인 닌나 하비아스(Нина Хабиас)의 생애를 다룬 글입니다. 그는 여성의 성적 체험을 솔직하게 쓴 시집으로 \"치마 입은 바르코프\"라는 별명을 얻었고, 이후 대숙청 시기에 체포되어 시베리아 수용소에 보내졌습니다. 글은 그의 본명과 출생 연도조차 확인이 어려운 사정, 백군 정부 치하 옴스크와 이르쿠츠크에서의 활동, 1921년 모스크바에서의 생활 등을 자료에 따라 복원해 가는 과정을 따라갑니다. 무엇보다 역사에서 지워진 한 여성 작가의 이름을 되살리려는 연구자들의 노력을 전하는 글입니다.",
+    "summary": "1920년대 모스크바 문단에서 스캔들로 이름을 날린 시인 니나 하비아스(Нина Хабиас)의 생애를 다룬 글입니다. 그는 여성의 성적 체험을 솔직하게 쓴 시집으로 \"치마 입은 바르코프\"라는 별명을 얻었고, 이후 대숙청 시기에 체포되어 시베리아 수용소에 보내졌습니다. 글은 그의 본명과 출생 연도조차 확인이 어려운 사정, 백군 정부 치하 옴스크와 이르쿠츠크에서의 활동, 1921년 모스크바에서의 생활 등을 자료에 따라 복원해 가는 과정을 따라갑니다. 무엇보다 역사에서 지워진 한 여성 작가의 이름을 되살리려는 연구자들의 노력을 전하는 글입니다.",
     "tags": [
       "기사",
-      "니나 포하비아스"
+      "니나 하비아스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
-    "title": "находил — морфемный разбор (разбор по составу) | ударениеру",
-    "url": "https://udarenieru.ru/index.php?word=on&morph_word=%D0%BD%D0%B0%D1%85%D0%BE%D0%B4%D0%B8%D0%BB",
-    "date": "",
-    "summary": "이 페이지는 러시아어 사이트 udarenieru.ru의 형태소 사전에서 동사 «находил»(찾았다, 발견했다)의 형태소 분석을 보여 주는 항목입니다. 이 단어를 동사 «находить»의 남성 단수 과거형(능동태, 직설법)으로 분석합니다. 어근, 접미사, 영(零)어미, 어간을 각각 구분하고, 어근은 단어의 기본 어휘 의미를 담은 부분이고 형태 형성 접미사는 어휘 의미 없이 문법 형태만 만든다는 식으로 개념을 짧게 풀이합니다. «находить», «находила», «находили», «нахожу» 등 같은 동사에서 나온 다른 활용형으로 이동하는 링크 목록도 함께 제공합니다. 이 사전은 100만 개가 넘는 단어와 그 활용형의 분석을 갖추고 있다고 소개합니다.",
-    "tags": [
-      "사이트"
-    ],
-    "summary_ai": true,
-    "tags_ai": true
-  },
-  {
-    "category": "러시아어",
-    "title": "LEGZO (Легзо Казино) - Регистрация на сайте и Зеркало сайта",
+    "title": "https://www.radiowaking.ru/",
     "url": "https://www.radiowaking.ru/",
     "date": "2009-11-28",
     "summary": "",
@@ -2396,10 +2856,15 @@ const linksData = [
     "date": "",
     "summary": "이 글은 러시아 사상가 알렉산드르 두긴이 1991년에 쓰고 1992년 잡지 『나시 소브레멘니크』에 실은 글로, 독일 법학자 카를 슈미트의 사상에서 러시아가 배울 다섯 가지 교훈을 정리한 것이다. 글은 슈미트가 정치를 법과 경제보다 앞세운 점, 민족을 다른 정치 공동체와 구별되는 단위로 본 점, 그리고 적과 동지를 나누는 구분을 정치의 실존적 바탕으로 본 점을 소개한다. 또한 법 규범이 평상시만 다룬다고 보고 \"예외상태\"에서의 결단을 강조하는 슈미트의 이론을 설명하며, 이것이 보편주의적 이념에 대한 비판으로 제시된다. 다만 글의 논지는 슈미트의 이론을 빌려 민족 정체성과 정치적 결단을 강조하는 민족주의적 관점에 가깝다는 점을 함께 염두에 두고 읽을 필요가 있다.",
     "tags": [
-      "기사"
+      "책·논문",
+      "두긴",
+      "카를 슈미트"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin"
+    ]
   },
   {
     "category": "한국어",
@@ -2423,7 +2888,10 @@ const linksData = [
       "오쇼"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -2436,7 +2904,10 @@ const linksData = [
       "소로킨"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -2449,7 +2920,11 @@ const linksData = [
       "데브랸스카야"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -2462,7 +2937,11 @@ const linksData = [
       "데브랸스카야"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -2476,7 +2955,11 @@ const linksData = [
       "골로빈"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -2489,7 +2972,11 @@ const linksData = [
       "데브랸스카야"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "queer"
+    ]
   },
   {
     "category": "영어",
@@ -2499,10 +2986,15 @@ const linksData = [
     "summary": "1997년 러시아 주간지 『아르구멘티 이 팍티』에 실린 예브게니야 데브랸스카야의 인터뷰입니다. 그는 어린 시절부터 여성에게 끌렸으며 소비에트 시기부터 성소수자 권리를 주장해 온 활동가입니다. 인터뷰에서 데브랸스카야는 여론에 신경 쓰지 않는다고 말하고, 러시아에서 성소수자 권리 운동에 정부 지원이 없어 어렵다고 털어놓습니다. 그는 두 번 결혼했고 아들 둘을 두었으며, 자녀들에게 성적 지향이 별다른 영향을 주지 않았다고 이야기합니다. 글 말미에는 성소수자 청소년의 고민 편지에 대한 조언이 담겨 있으며, 작은 도시에서 자란 이들이 대도시로 떠나는 것이 현실적 선택이라고 말합니다. 해설 부분은 데브랸스카야가 서구식 성소수자 권리를 주장하면서도 러시아 민족주의 입장을 보였던 모순과, 그의 두 번째 남편이 극우 사상가 알렉산드르 두긴이었다는 점을 짚습니다.",
     "tags": [
       "기사",
-      "데브랸스카야"
+      "데브랸스카야",
+      "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "queer"
+    ]
   },
   {
     "category": "영어",
@@ -2516,7 +3008,10 @@ const linksData = [
       "폴 고블"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -2529,16 +3024,23 @@ const linksData = [
       "루치힌"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world"
+    ]
   },
   {
     "category": "러시아어",
     "title": "Лучшие документальные расследования (REN-TV, 2005)… | 4k-video.cc",
     "url": "https://4k-video.ru/fr/id-video/6a7lUM1dAnA/luchshie-dokumentalnye-rassledovaniya-ren-tv-2005-fragment",
     "date": "2023-08-02",
-    "summary": "",
+    "summary": "REN-TV가 2005년에 방영한 다큐멘터리 탐사 프로그램 가운데 호도르콥스키를 다룬 영상이 올라온 페이지입니다. 같은 영상이 유튜브에도 있습니다: https://youtu.be/6a7lUM1dAnA",
     "tags": [
-      "영상·음악"
+      "영상·음악",
+      "호도르콥스키"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -2554,7 +3056,11 @@ const linksData = [
       "하이데거"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -2568,16 +3074,26 @@ const linksData = [
       "나스티야 리소고르"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
     "title": "EMERGENCY EXIT",
     "url": "https://web.archive.org/web/20071020003809/http://www.ee-records.de/booksbody.php?owner=28",
     "date": "",
-    "summary": "",
+    "summary": "에두아르트 리모노프가 엮은 책 『Настя и Наташа』를 소개하는 Emergency Exit 사이트의 페이지입니다. 2003년 세상을 떠난 나탈리야 메드베데바의 마지막 희곡과 나스티야 리소고르의 첫 습작을 한 권에 담았습니다. 리모노프는 두 사람 모두 자신이 사랑한 삶의 동반자였기 때문에 서로 만난 적 없는 두 사람의 글을 한 책으로 묶었다고 밝힙니다.",
     "tags": [
-      "사이트"
+      "사이트",
+      "리모노프",
+      "나탈리야 메드베데바",
+      "나스티야 리소고르"
+    ],
+    "topics": [
+      "limonov",
+      "art_post"
     ]
   },
   {
@@ -2590,21 +3106,28 @@ const linksData = [
       "게시물",
       "리모노프",
       "나스티야 리소고르"
+    ],
+    "topics": [
+      "limonov"
     ]
   },
   {
     "category": "한국어",
-    "title": "한울엠플러스",
+    "title": "러시아는 무엇을 꿈꾸는가: 러시아공산당 당수 쥬가노프 자서전",
     "url": "https://www.hanulmplus.kr/books/view.php?idx=1551",
     "date": "",
     "summary": "이 책은 신생 러시아의 현실과 새로운 세계질서 속 인류문명의 미래, 그리고 러시아의 지위와 역할을 다룬 정치·사회 논설서다. 1부는 러시아의 과거와 전망, 국제정세 속 러시아의 부흥 문제를 살피고, 2부는 겐나지 주가노프가 밝힌 러시아가 원하는 방향, 곧 통치조직 구성과 권력을 인민에게 돌려주자는 주장을 담고 있다. 러시아가 직면한 정치·경제·사회 분야의 갈등을 이해하는 데 도움이 되는 책이다. 저자 김명호는 1960년 경북 안동에서 태어나 건국대학교에서 정치학 박사 학위를 받았고, 1992년 모스크바로 가 모스크바 국립대학교 객원교수로 일했다.",
     "tags": [
       "책·논문",
-      "주가노프",
+      "쥬가노프",
       "김명호"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -2620,14 +3143,17 @@ const linksData = [
       "세르게이 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "영어",
     "title": "eventfnt-asia.dsp-api.moloco.com",
     "url": "https://eventfnt-asia.dsp-api.moloco.com/rtb/click?exchange=APPLOVIN&imp_id=18bdb4a7da9c8473c037112cddbfb337ba5835e3&info=ChBSRuzW5dVDTq33EVojhZLsEL-th8gGGhQIARoQjSYVlcmbQJS8cW4hbE5H-CACKgAyAA&campaign_name=TRz1KzTKXKyxypPH&dcr=",
     "date": "",
-    "summary": "",
+    "summary": "예전에 콘서트 출연진을 안내하던 사이트였던 것으로 보이는 주소입니다. 지금은 접속되지 않습니다.",
     "tags": [
       "사이트"
     ],
@@ -2644,7 +3170,11 @@ const linksData = [
       "모구틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -2657,7 +3187,11 @@ const linksData = [
       "모구틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "queer"
+    ]
   },
   {
     "category": "영어",
@@ -2672,7 +3206,10 @@ const linksData = [
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "queer"
+    ]
   },
   {
     "category": "영어",
@@ -2685,7 +3222,10 @@ const linksData = [
       "브루스 라브루스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "queer"
+    ]
   },
   {
     "category": "영어",
@@ -2698,7 +3238,10 @@ const linksData = [
       "브루스 라브루스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "queer"
+    ]
   },
   {
     "category": "영어",
@@ -2708,11 +3251,13 @@ const linksData = [
     "summary": "Bruce LaBruce의 영화 〈Skin Flick〉(1999)을 토론토 Pleasure Dome 상영회에서 캐나다 초연하는 행사 소개 페이지입니다. 원래 포르노로 기획된 작품이지만 장르의 틀을 벗어나, 게이 주류 문화가 제복·인종·계급에 보이는 페티시를 아이러니하게 비꼬는 도발적인 작품으로 소개됩니다. 상영 앞에는 LA의 드랙 퍼포머 Vaginal Davis의 단편 〈The White to Be Angry〉(1999)가 함께 편성되어 있습니다. 페이지에는 LaBruce와 Vaginal Davis의 이력도 자세히 실려 있는데, 주로 호모코어(Homocore) 같은 실험적인 게이 펑크·영상 활동과 독립 영화 경력을 다룹니다.",
     "tags": [
       "기사",
-      "브루스 라브루스",
-      "바기널 데이비스"
+      "브루스 라브루스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "queer"
+    ]
   },
   {
     "category": "영어",
@@ -2723,6 +3268,9 @@ const linksData = [
     "tags": [
       "영상·음악",
       "브루스 라브루스"
+    ],
+    "topics": [
+      "queer"
     ]
   },
   {
@@ -2730,13 +3278,15 @@ const linksData = [
     "title": "Vimeo On Demand is no longer available on Vimeo",
     "url": "https://vimeo.com/ondemand/skinflick",
     "date": "",
-    "summary": "이 페이지는 동영상 호스팅 서비스 Vimeo의 주문형 영상 판매 기능인 'Vimeo On Demand'가 종료되었음을 알리는 안내 화면입니다. 본문에 따르면 Vimeo On Demand는 영구적으로 중단되어 더 이상 접근할 수 없습니다. 페이지에는 마케팅용 브랜드 영상, 웨비나, 직원 교육용 영상, 구매·구독·강의 수익화 등 Vimeo의 다른 기능 소개가 함께 실려 있습니다. 또한 기존 판매자를 위한 FAQ와 종료 공지에 대한 안내 링크가 제공되어 있습니다.",
+    "summary": "",
     "tags": [
       "영상·음악"
     ],
     "dead": "keep",
-    "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -2747,6 +3297,9 @@ const linksData = [
     "tags": [
       "사이트",
       "에멜리야노프"
+    ],
+    "topics": [
+      "occult"
     ]
   },
   {
@@ -2763,7 +3316,10 @@ const linksData = [
       "포르트노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -2773,6 +3329,9 @@ const linksData = [
     "summary": "",
     "tags": [
       "책·논문"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -2784,6 +3343,9 @@ const linksData = [
     "tags": [
       "기사",
       "티머시 스나이더"
+    ],
+    "topics": [
+      "world"
     ]
   },
   {
@@ -2798,7 +3360,10 @@ const linksData = [
       "세르게예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "한국어",
@@ -2818,6 +3383,9 @@ const linksData = [
     "summary": "",
     "tags": [
       "영상·음악"
+    ],
+    "topics": [
+      "art_post"
     ]
   },
   {
@@ -2832,13 +3400,17 @@ const linksData = [
     ]
   },
   {
-    "category": "러시아어",
-    "title": "Новости — Heretic Camp",
-    "url": "https://heretic.camp/ru/novosti/",
+    "category": "그외",
+    "title": "ВІЙНА: Як ви можете нам допомогти",
+    "url": "https://heretic.camp/uk/vijna-yak-vi-mozhete-nam-dopomogti/",
     "date": "",
-    "summary": "",
+    "summary": "블랙메탈 음악을 소개하는 사이트 Heretic Camp의 우크라이나어 페이지입니다. 이 사이트의 중심 밴드인 러시아·우크라이나 출신 M8L8TH의 구성원들이 우크라이나 전쟁이 시작된 뒤 전선에 합류해 싸우고 있다는 소식과, 이들을 도울 방법을 전합니다.",
     "tags": [
       "사이트"
+    ],
+    "topics": [
+      "war",
+      "art_post"
     ]
   },
   {
@@ -2847,12 +3419,15 @@ const linksData = [
     "url": "https://prawdzinski.livejournal.com/",
     "date": "",
     "archive_date": "2017-12-17",
-    "summary": "이 페이지는 러시아 코스트로마 출신으로 보이는 블로거 프라브진스키의 라이브저널 블로그로, 단편적인 생각과 글을 모아 둔 글 모음입니다. 첫머리에서는 인터넷 때문에 사람들이 자기와 비슷한 의견만 접하고, 다른 쪽의 목소리는 번역기로 익숙한 틀에 끼워 맞춰 이해한 뒤 자기 쪽을 더 좋아하게 된다고 비판합니다. 이어서 도시 계획(2~3층 저층 주거, 도시의 세 구역, 다차와 일회용 포장 쓰레기 문제), 세계 문화에서의 남성성과 여성성, 디자인에서 기호와 무늬의 대비, 청년은 혁신의 생산자가 아니라 소비자라는 주장 같은 짧은 단상들을 나열합니다. 다른 글에서는 코스트로마 사투리가 러시아 상인들의 은어 '페냐'와 갈리치 어부들의 은어에서 왔다고 풀이하고, '필로니치', '파한', '하바치' 같은 오늘날 쓰이는 말의 유래를 소개합니다. 마지막으로 청년 단체 '몰로다야 가르디야'의 웹 사이트 운영자가 쓴 2007년의 장문 글이 실려 있는데, 이 글은 지역 지부 지도자들의 활동이 형식적이고 성과가 없다고 강하게 질책하며 글의 후반부는 끊겨 있습니다.",
+    "summary": "이 페이지는 러시아 코스트로마 출신으로 보이는 블로거 프라브진스키의 라이브저널 블로그로, 단편적인 생각과 글을 모아 둔 글 모음입니다. 첫머리에서는 인터넷 때문에 사람들이 자기와 비슷한 의견만 접하고, 다른 쪽의 목소리는 번역기로 익숙한 틀에 끼워 맞춰 이해한 뒤 자기 쪽을 더 좋아하게 된다고 비판합니다. 이어서 도시 계획(2~3층 저층 주거, 도시의 세 구역, 다차와 일회용 포장 쓰레기 문제), 세계 문화에서의 남성성과 여성성, 디자인에서 기호와 무늬의 대비, 청년은 혁신의 생산자가 아니라 소비자라는 주장 같은 짧은 단상들을 나열합니다. 다른 글에서는 코스트로마 사투리가 러시아 상인들의 은어 '페냐'와 갈리치 어부들의 은어에서 왔다고 풀이하고, '필로니치', '파한', '하바치' 같은 오늘날 쓰이는 말의 유래를 소개합니다. 마지막으로 청년 단체 '몰로다야 가르디야'의 웹 사이트 운영자가 쓴 2007년의 장문 글이 실려 있는데, 이 글은 지역 지부 지도자들의 활동이 형식적이고 성과가 없다고 강하게 질책하며 글의 후반부는 끊겨 있습니다.\n\n통합러시아당 청년 조직 '청년근위대'(МГЕР: Молодая гвардия Единой России) 소속 활동가가 쓰던 블로그로 보입니다.",
     "tags": [
       "게시물"
     ],
+    "tags_ai": true,
     "summary_ai": true,
-    "tags_ai": true
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -2864,6 +3439,10 @@ const linksData = [
       "게시물",
       "수르코프",
       "리모노프"
+    ],
+    "topics": [
+      "surkov",
+      "limonov"
     ]
   },
   {
@@ -2878,7 +3457,12 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "limonov",
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -2893,7 +3477,11 @@ const linksData = [
       "도스토옙스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -2907,7 +3495,12 @@ const linksData = [
       "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "limonov",
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -2916,13 +3509,15 @@ const linksData = [
     "date": "2014-11-14",
     "summary": "이 글은 독립 블로거 올레크 카신(Олег Кашин)이 2014년 11월 자신의 블로그에 올린 글로, 모스크바 라디오 「에호 모스크비」의 편집장 알렉세이 베네딕토프의 행적 열두 가지를 정리한 것입니다. 글은 베네딕토프가 야당에 가까운 자유주의자로 알려져 있으면서도 실제로는 권력에 도움을 준 것으로 의심받아 온 인물이라는 시각에서 쓰였습니다. 2011년 12월 대규모 시위를 볼로트나야 광장으로 옮기는 협상 과정에서 그가 중재자 역할을 했다는 주장, 2011년 올림픽 경기장의 야유 사건을 두고 제기된 해석, 「도시디」 방송 사태와 관련된 의혹, 나발니 인터뷰 등이 사례로 소개됩니다. 다만 이는 주로 소문과 추측, 당사자들의 엇갈린 증언에 기댄 내용이므로 사실로 확정된 것으로 읽어서는 안 됩니다.",
     "tags": [
-      "기사",
+      "게시물",
       "베네딕토프",
-      "카신",
-      "리모노프"
+      "카신"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -2936,7 +3531,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -2946,11 +3544,13 @@ const linksData = [
     "summary": "러시아 신문 「노바야 가제타」가 2012년 3월 20일에 게재한 기사로, 청년 친정부 단체 '나시(Наши)'와 그 수장 바실리 야케멘코를 둘러싼 스캔들을 다룹니다. 기사는 2011년 가을 모스크바 고급 성매매 알선 업자 갈리나 I.의 전화 도청 기록을 바탕으로, 야케멘코로 알려진 인물이 대통령 행정실 고위 관리에게 여성을 소개하는 과정을 추적합니다. 호텔 '나치오날' 객실 비용과 '나시' 관계자들 사이의 이메일 내용이 함께 거론됩니다. 본문에는 미성년 여성을 소개하려는 대화도 포함되어 있어, 기사 자체가 16세 미만 독자에게 부적절하다는 경고가 붙어 있습니다.",
     "tags": [
       "기사",
-      "야케멘코",
-      "푸틴"
+      "야케멘코"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "영어",
@@ -2963,6 +3563,10 @@ const linksData = [
       "푸틴",
       "젤렌스키",
       "트럼프"
+    ],
+    "topics": [
+      "war",
+      "world"
     ]
   },
   {
@@ -2973,14 +3577,17 @@ const linksData = [
     "archive_date": "2026-02-23",
     "summary": "민주연합(DS) 창립 멤버였던 필자가 위키백과의 이 정당 항목에 가짜 정보가 줄마다 박혀 있다고 비판하는 글이다. 그는 DS가 처음부터 자유주의 정당이었던 것이 아니라 마르크스주의자, 트로츠키주의자, 사회민주주의자 등 여러 갈래를 모은 정당이었으며, 자유주의자들이 1991~1993년에 와서 과거를 다시 쓰고 있다고 주장한다. 구체적으로 그리고리안츠는 DS에 가입한 적이 없으므로 창립자가 아니고, 1988년 첫 대회에서 지리놉스키가 중앙집권 구조를 제안했다가 망신당하며 쫓겨났다는 서술도 사실과 다르며 오히려 그는 지도부에 선출되었다고 반박한다. 위키에 적힌 이념 목록과 늑대 상징, 시위 사진 설명도 당시의 DS와 무관하다고 지적하고, 실제 지도부는 노보드보르스카야, 데브랸스카야, 루카쇼프 세 사람이었다고 정리한다. 필자는 이런 식으로 역사가 쓰인다고 씁쓸하게 맺는다.",
     "tags": [
-      "기사",
+      "게시물",
       "그리고리안츠",
       "지리놉스키",
       "노보드보르스카야",
       "데브랸스카야"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -2995,7 +3602,11 @@ const linksData = [
       "사드레예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -3006,6 +3617,9 @@ const linksData = [
     "tags": [
       "게시물",
       "노보드보르스카야"
+    ],
+    "topics": [
+      "pol90"
     ]
   },
   {
@@ -3016,11 +3630,14 @@ const linksData = [
     "archive_date": "2023-03-09",
     "summary": "러시아 채널 '로시야-1'에서 2010년부터 2017년까지 방영된 시사 토크쇼 「포에딘노크(Поединок, 결투)」를 소개하는 위키백과 문서입니다. 진행자는 언론인 블라디미르 솔로비요프이며, 서로 반대되는 견해를 가진 두 명의 유명인이 세 라운드에 걸쳐 토론하고 시청자가 전화와 문자로 승자를 投票하는 방식으로 진행되었습니다. 문서에는 방송 규칙과 역대 출연자 방문 횟수, 개인 대결 기록, 최다 득표 기록, 그리고 방송에 대한 비판과 패러디 방송에 관한 내용이 함께 정리되어 있습니다.",
     "tags": [
-      "기사",
+      "사이트",
       "솔로비요프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3029,11 +3646,13 @@ const linksData = [
     "date": "2017-05-09",
     "summary": "위키백과의 「돈바스 전쟁(2014–2022)」 문서는 2014년 4월 12일 슬라뱐스크 점령으로 시작된 돈바스 무력 충돌을 다룹니다. 이 분쟁은 우크라이나 도네츠크·루한스크 지역에서 러시아 측이 통제한 무장 세력과 우크라이나 군 사이의 전투로, 2022년 2월 러시아의 전면 침공 이전까지 이어졌다고 설명합니다. 문서는 2014~2021년 사이 약 1만 3천여 명이 사망하고 대규모 난민이 발생했다는 유엔 인권 자료를 인용하며, 러시아가 이를 내전이라 부르며 개입을 부인했다는 점도 짚습니다. 또한 2014년 5월 주민투표 이후 '인민공화국' 선포, 민스크 협정, 2015년 2월 재협정과 이후의 동결된 분쟁 상태, 무력 충돌 과정에서 벌어진 납치·고문 등 인권 침해 보고를 정리합니다.",
     "tags": [
-      "기사",
-      "두긴"
+      "사이트"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -3043,12 +3662,13 @@ const linksData = [
     "summary": "러시아 공산당(РКРП-КПСС) 이데올로기위원회가 쓴 분석글로, 오늘날 자칭 '트로츠키주의자'들의 정체를 다룬다. 글은 트로츠키주의를 소비에트 시기부터 쓰여 온 욕설처럼 쓰이는 용어로 보면서도, 그것이 실재하는 혁명 사조로서 소부르주아적 경제 기반을 반영한다고 설명한다. 현대 트로츠키주의 집단으로는 국제사회주의 경향 같은 네오트로츠키주의 계열과 프랑스 사례가 예로 들려지고, 이들의 특징으로 트로츠키 인용, 사회주의 성취 부정(소련을 국가자본주의로 규정), 형식 중심의 시위 활동 등이 제시된다.",
     "tags": [
       "기사",
-      "트로츠키",
-      "프리고진",
-      "스탈린"
+      "트로츠키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3058,13 +3678,16 @@ const linksData = [
     "archive_date": "2026-03-27",
     "summary": "러시아 위대한 백과사전(Большая российская энциклопедия)에 실린 '러시아 노동 전선(РОТ Фронт)' 항목입니다. 2010년 마르크스-레닌주의 성향의 좌파 급진 정당으로 출범해 2012년 이후 1차 서기 빅토르 튤킨이 이끌었고, 노동자 권리 확대와 사회주의 건설을 목표로 삼았습니다. 정당은 2020년 대법원 판결로 등록이 취소되어 이후 공공단체로 활동했으며, 2022년에는 우크라이나 특별군사작전을 둘러싸고 지도부가 분열했습니다. 지도부 일부는 작전을 지지했고, 다른 일부는 이에 반대하며 조직의 정보 자원과 명칭을 이어받았습니다.",
     "tags": [
-      "기사",
+      "사이트",
       "튤킨",
       "우달초프"
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3074,13 +3697,13 @@ const linksData = [
     "summary": "러시아공산당(РКРП-КПСС) 중앙위 정치위원회가 2014년 3월 3일 낸 성명으로, 크림과 우크라이나 사태에 대한 입장을 밝히고 있다. 성명은 러시아 연방평의회가 우크라이나 상황을 이유로 군사력 사용을 승인한 데 주목하면서, 이 조치가 겉으로는 시민 보호를 내세우지만 실제로는 제국주의적 이해관계를 감추는 수단일 수 있다고 비판한다. 또한 소련 해체와 민족 간 분쟁의 원인을 자본주의로 돌리고, 고르바초프 등 소련 해체에 관여한 인물들을 책임 있는 인물로 지목한다. 끝으로 성명은 크림과 우크라이나 주민의 자체 조직화와 자결권을 인정하면서도, 외부 세력과 자본 전반을 경계하고 노동자들이 자본주의에 맞서 단결해야 한다고 촉구한다.",
     "tags": [
       "기사",
-      "고르바초프",
-      "푸틴",
-      "옐친",
-      "크라브추크"
+      "고르바초프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3092,7 +3715,10 @@ const linksData = [
       "기사"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -3102,6 +3728,9 @@ const linksData = [
     "summary": "",
     "tags": [
       "기사"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -3112,13 +3741,13 @@ const linksData = [
     "summary": "이 글은 노바야 가제타에 실린 기사로, 러시아의 국가 선전이 민족주의 세력을 다시 끌어안고 있다는 문제의식을 다룹니다. 1990년대 러시아 민족주의는 권력에 순응하지 않는 급진적 성격을 띠었고, 군주제·종교·소련에 대한 입장도 집단마다 달랐습니다. 당시 일부 민족주의 단체는 서로 연합하기도 했고, 체제 정치인들도 이들에게 접근하며 우호적인 태도를 보였습니다. 정교회 일부 세력도 이들의 반유대주의 담론에 동조했으며, 2010년대 초에는 반유대주의 문헌이 교회 서점에서 유통되기도 했습니다. 기사는 2014년 크림 병합 이후 민족주의 운동이 되살아나면서 내부가 갈라졌다는 점을 짚으며 글을 시작합니다.",
     "tags": [
       "기사",
-      "맥사셰프",
-      "바르카쇼프",
-      "베로프",
-      "나발니"
+      "바르카쇼프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3129,6 +3758,9 @@ const linksData = [
     "tags": [
       "사이트",
       "추바이스"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -3143,7 +3775,11 @@ const linksData = [
       "프로하노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -3158,7 +3794,11 @@ const linksData = [
       "호도르콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -3173,7 +3813,10 @@ const linksData = [
       "메드베데프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3201,7 +3844,10 @@ const linksData = [
     ],
     "dead": "keep",
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3216,7 +3862,10 @@ const linksData = [
       "호도르콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3229,10 +3878,15 @@ const linksData = [
       "파블롭스키",
       "푸가초프",
       "세친",
-      "이바노프"
+      "이바노프",
+      "푸틴",
+      "벨콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3245,7 +3899,10 @@ const linksData = [
       "지리놉스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3258,7 +3915,10 @@ const linksData = [
       "지리놉스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3272,7 +3932,11 @@ const linksData = [
       "벨콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -3286,7 +3950,10 @@ const linksData = [
       "리시코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3298,11 +3965,14 @@ const linksData = [
     "tags": [
       "기사",
       "벨콥스키",
-      "야누코비치",
-      "푸틴"
+      "야누코비치"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -3313,6 +3983,9 @@ const linksData = [
     "tags": [
       "기사",
       "벨콥스키"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -3328,7 +4001,10 @@ const linksData = [
       "베레좁스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -3344,7 +4020,10 @@ const linksData = [
       "프로호로프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3355,10 +4034,14 @@ const linksData = [
     "tags": [
       "기사",
       "프리드만",
-      "넴초프"
+      "넴초프",
+      "피시만"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -3372,7 +4055,11 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -3381,11 +4068,15 @@ const linksData = [
     "date": "2025-09-19",
     "summary": "이 페이지는 코메르산트(Коммерсантъ) 매체가 만든 온라인 도구로, 드미트리 메드베데프의 공식 텔레그램 채널 글 600여 편에서 뽑은 단어를 조합해 형용어구(에피테트)를 무작위로 만들어 주는 생성기를 소개합니다. 메드베데프 전 대통령이자 현 안보회의 부의장의 말투를 흉내 내는 용도로 보입니다. 생성기는 자주 쓰는 표현과 드문 표현, 작가 특유의 표현을 함께 담고 있다고 설명합니다. 한 번에 약 1만 2천 가지 조합 중 하나가 나오며, 마음에 들지 않으면 다시 뽑을 수 있습니다. 이 글은 2025년 9월 19일자로 알려져 있습니다.",
     "tags": [
-      "기사",
+      "사이트",
       "메드베데프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -3394,21 +4085,25 @@ const linksData = [
     "date": "2025-10-01",
     "summary": "러시아 재무부가 2025년 10월 1일 고정 쿠폰 연방국채(OFZ-PD) 입찰 두 건을 진행해 총 2,316.7억 루블을 조달했다는 RBC 인베스트먼트의 기사입니다. OFZ-PD 26250(2037년 6월 만기) 입찰에서 2,110.7억 루블을 발행해 2015년 이후 고정 쿠폰 국채 입찰 중 역대 최대 규모를 기록했고, 가중평균 수익률은 15.18%였습니다. OFZ-PD 26224(2029년 5월 만기)는 206억 루블이 전량 소화되었으며, 가중평균 수익률은 14.62%였습니다. 재무부는 올해 국채 발행 계획을 4.781조 루블에서 6.981조 루블로 늘리는 수정안을 제시했고, 1~3분기에는 분기별 계획을 모두 초과 달성했다고 전합니다. 기사는 재무부가 연내 변동금리채 발행 가능성을 열어 두고 있으며, 다음 입찰이 10월 8일로 예정되어 있다는 점도 짚습니다.",
     "tags": [
-      "기사",
-      "나우모프",
-      "푸틴"
+      "기사"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
     "title": "Гражданство Израиля - адвокатская коллегия \"Эли Гервиц\".",
     "url": "https://aliya.zakon.co.il/?utm_source=google&utm_medium=cpc&utm_campaign=d&utm_content=730761098784&utm_term=&utm_campaign=%D0%9A%D0%9C%D0%A1%20%D0%B1%D0%B0%D0%BD%D0%BD%D0%B5%D1%80%D1%8B%20%D0%93%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D1%81%D1%82%D0%B2%D0%BE&utm_source=google&utm_medium=cpc&utm_content=Ad%20group%201&utm_term=&gad_source=2&gad_campaignid=22133021978&gclid=CjwKCAjwi4PHBhA-EiwAnjTHuTTWDXUEtzm_9hIAGXbhEJI6a92x5W4jETcVDUiezN0bU0FDBGF1VBoCnDgQAvD_BwE",
     "date": "",
-    "summary": "",
+    "summary": "이스라엘 국적 취득을 돕는 법률 사무소의 러시아어 사이트입니다. 러시아인들이 이스라엘 국적을 얼마나 원하는지 알아보다가 찾은 링크입니다.",
     "tags": [
       "사이트"
+    ],
+    "topics": [
+      "world"
     ]
   },
   {
@@ -3433,7 +4128,10 @@ const linksData = [
       "네브즐린"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -3448,7 +4146,11 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "net"
+    ]
   },
   {
     "category": "영어",
@@ -3471,6 +4173,10 @@ const linksData = [
     "tags": [
       "사이트",
       "쿠르기냔"
+    ],
+    "topics": [
+      "polnow",
+      "net"
     ]
   },
   {
@@ -3488,7 +4194,10 @@ const linksData = [
       "라지홉스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -3504,7 +4213,10 @@ const linksData = [
       "푸시코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -3520,7 +4232,10 @@ const linksData = [
       "프로셀코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -3533,7 +4248,10 @@ const linksData = [
       "우달초프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -3547,7 +4265,11 @@ const linksData = [
       "바실리 쿠지민"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -3560,7 +4282,10 @@ const linksData = [
       "시비료프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -3587,6 +4312,9 @@ const linksData = [
       "영상·음악",
       "두긴",
       "닉 랜드"
+    ],
+    "topics": [
+      "dugin"
     ]
   },
   {
@@ -3599,7 +4327,10 @@ const linksData = [
       "기사"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "영어",
@@ -3619,11 +4350,14 @@ const linksData = [
     "summary": "우크라이나 정치인 알렉세이 아레스토비치의 행적과 사상을 비판적으로 다룬 러시아 매체의 글이다. 글은 우크라이나 정치가 신비주의와 오컬트 성향에 물들었다고 주장하며, 그 대표 인물로 아레스토비치를 든다. 그가 운영한 사고 훈련 학교 '아페이론'의 사업 구조, 과거 극우 단체와의 관계, 여러 전기적 의문 등을 문제 삼는다. 다만 글은 러시아 쪽 시각에 치우쳐 있어 인물 평가와 주장은 독자가 따로 검증할 필요가 있다.",
     "tags": [
       "기사",
-      "아레스토비치",
-      "베르댜예프"
+      "아레스토비치"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "occult"
+    ]
   },
   {
     "category": "영어",
@@ -3654,8 +4388,7 @@ const linksData = [
     "summary": "이 글은 포브스의 Kiri Blakeley가 2011년 7월 15일에 쓴 블로그 기사로, 러시아 메슈콥스크의 미용실을 둘러싼 \"성노예 사건\" 소문이 인터넷에서 퍼지는 과정을 짚고 그 사실성을 의심하는 내용입니다. 기사에 따르면 이 이야기는 2009년 4월 러시아 매체 Life.ru에 처음 올라왔고, 2011년 7월 영국 Daily Mail이 다시 보도하면서 확산되었습니다. 글쓴이는 Life.ru가 선정적인 매체라는 점과 원본 기사의 경찰 신고 내용을 확인할 수 없다는 점을 들어 이야기의 진위를 의심합니다. 특히 이번 보도에서 두 사람에게 성(姓)이 새로 붙었지만 2009년 기사에서는 찾을 수 없었고, Daily Mail은 출처에 대한 문의에 답하지 않았다고 지적합니다. 글은 이야기가 사실인지보다 여성의 힘을 말하는 상징처럼 소비되는 현상과, 바이럴 정보와 언론 스캔들을 경계해야 한다는 교훈으로 마무리됩니다.",
     "tags": [
       "기사",
-      "블레이클리",
-      "옐리자로프"
+      "블레이클리"
     ],
     "summary_ai": true,
     "tags_ai": true
@@ -3663,18 +4396,19 @@ const linksData = [
   {
     "category": "러시아어",
     "title": "«Мы вечная тупость друг друга». Михаил Елизаров поддерживал «Русскую весну». Но теперь молчит и в новом романе «Юдоль» описывает погружение общества в ад, где никто никого не слышит — Новая газета Европа",
-    "url": "https://novayagazeta-eu.cdn.ampproject.org/v/s/novayagazeta.eu/amp/articles/2025/08/10/my-vechnaia-tupost-drug-druga?amp_gsa=1&_js_v=a9&usqp=mq331AQIUAKwASCAAgM%3D#amp_tf=From%20%251%24s&aoh=17666875958185&referrer=https%3A%2F%2Fwww.google.com&ampshare=https%3A%2F%2Fnovayagazeta.eu%2Farticles%2F2025%2F08%2F10%2Fmy-vechnaia-tupost-drug-druga",
+    "url": "https://novayagazeta.eu/amp/articles/2025/08/10/my-vechnaia-tupost-drug-druga",
     "date": "2025-08-10",
     "summary": "미하일 옐리자로프의 신작 장편 『유달』(Юдоль)에 대한 신문 서평이다. 작가는 2010년대 말부터 러시아의 주요 산문 작가로 꼽혀 왔으며, 2014년에는 돈바스 의용군을 지지했지만 2022년 2월 이후에는 전쟁에 대해 공개적으로 침묵하고 Z 진영과도 거리를 두고 있다. 서평자는 이 작품을 여러 겹으로 짜인 책이라고 평가하며, 마법사들의 모임 장면이 늘어진다는 점을 한계로 짚는다. 소설의 핵심은 사람들이 현실을 어떻게 인식하는지, 그리고 신과 그의 피조물의 관계를 묻는 데 있다. 작품 속 세계는 신도, 의미도, 곁에 있어 줄 사람도 사라진 공허한 세계로 그려진다.",
     "tags": [
       "기사",
-      "옐리자로프",
-      "두긴",
-      "푸틴",
-      "젤렌스키"
+      "옐리자로프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -3685,6 +4419,9 @@ const linksData = [
     "tags": [
       "기사",
       "예고르 레토프"
+    ],
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -3701,7 +4438,11 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -3715,7 +4456,11 @@ const linksData = [
       "카스타네다"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post",
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -3729,7 +4474,11 @@ const linksData = [
       "펠레빈"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post",
+      "net"
+    ]
   },
   {
     "category": "영어",
@@ -3745,7 +4494,10 @@ const linksData = [
       "커티스 야빈"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "영어",
@@ -3755,11 +4507,13 @@ const linksData = [
     "summary": "밀라디 메이커(Milady Maker) NFT 프로젝트를 둘러싼 2022년 5월의 비방 글에 대한 반박문이다. 샬럿 팡(Charlotte Fang)과 팀이 과거 'Miya' 프로젝트와 관련해 받은 극우 성향, 혐오, 그루밍, 자살 조장 등의 의혹이 근거 없고 악의적이었다는 입장을 밝힌다. Miya는 공격적 풍자와 퍼포먼스 아트로 이해되었고 공동 집필된 작품이었으며, 커뮤니티에서는 공공연한 비밀이었다고 주장한다. 그룹챗 'Hot Pot'에 대한 그루밍 의혹도 피해자가 한 명도 특정되지 않았고, 거론된 여성들은 모두 성인이며 오히려 의혹을 부인했다고 설명한다. 글쓴이는 의혹을 제기한 측이 경쟁 프로젝트와 금전적 이해관계가 있었다고 지적하며, 의혹이 대부분 철회되었다고 덧붙인다.",
     "tags": [
       "기사",
-      "샬럿 팡",
-      "푸틴"
+      "샬럿 팡"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "영어",
@@ -3768,11 +4522,14 @@ const linksData = [
     "date": "2022-04-20",
     "summary": "이 글은 샬럿 팡(Charlotte Fang)이 2022년 4월에 쓴 글로, 익명 넷아트 집단 레밀리아(Remilia)의 신조를 선언문 형식으로 밝힙니다. 레밀리아는 가명으로 활동하는 급진적 넷아트 창작자들의 모임이자 그룹챗 자체가 스튜디오인 일종의 사이버 야쿠자 같은 조직으로 소개되며, 2021년 1월에 공식 출범해 새로운 넷아트의 물결을 알리고 새로운 인터넷을 만드는 것을 목표로 삼습니다. 이들이 내세우는 믿음은 탈저작성, '포스팅이 곧 새로운 예술'이라는 생각, 풍요의 마인드셋, 화이트필(낙관과 사랑을 택하는 태도), 네트워크 영성의 다섯 가지입니다. 예술은 개인이 아니라 네트워크 또는 신에게서 나오므로 저작권과 출처 표기는 작품의 자유로운 확산을 막는 짐이며, 표절도 하나의 실천이라고 주장합니다. 특히 현실 미술계의 희소성과 경쟁 문화를 거부하고, 아름다움과 덕, 진실을 추구하며 선한 카르마를 쌓는 삶을 강조합니다.",
     "tags": [
-      "기사",
+      "게시물",
       "샬럿 팡"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -3793,6 +4550,10 @@ const linksData = [
     "tags": [
       "게시물",
       "노보드보르스카야"
+    ],
+    "topics": [
+      "polnow",
+      "queer"
     ]
   },
   {
@@ -3808,7 +4569,11 @@ const linksData = [
       "솝차크"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -3822,7 +4587,10 @@ const linksData = [
       "노보드보르스카야"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -3847,7 +4615,10 @@ const linksData = [
       "네우모예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -3862,7 +4633,10 @@ const linksData = [
       "예고르 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -3877,7 +4651,11 @@ const linksData = [
       "이고리 슐린스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -3891,11 +4669,15 @@ const linksData = [
       "쿠료힌",
       "세르게이 레토프",
       "리프니츠키",
-      "사프리킨"
+      "사프리킨",
+      "트로이츠키"
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -3906,11 +4688,14 @@ const linksData = [
     "summary": "예카테린부르크에 있는 '옐친 센터(Ельцин-центр)'를 다룬 Neolurk 위키 문서입니다. 옐친 전 대통령을 기리는 공식 교육 센터로, 2008년 건설이 시작되어 2015년 개관했으며 자유주의 성향의 도시 이미지를 상징하는 장소로 소개됩니다. 이 센터를 두고 민족주의자는 옐친을 러시아 해체자로 보고 외세 통제의 상징으로 여기며, 자유주의자는 민주주의의 표지로 봅니다. 센터는 대통령 행정실이 직접 관리하고 기부금으로 운영되며, 2022년 우크라이나 침공을 비판하는 글이 사이트에 올라왔다가 삭제되었고 2023년에는 외국 대리인 지정을 위한 검사가 있었다고 전합니다. 문서는 전시가 1990년대를 지나치게 미화한다는 비판도 함께 다룹니다.",
     "tags": [
       "사이트",
-      "옐친",
-      "리모노프"
+      "옐친"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "net"
+    ]
   },
   {
     "category": "한국어",
@@ -3932,6 +4717,9 @@ const linksData = [
     "tags": [
       "사이트",
       "추바이스"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -3945,7 +4733,10 @@ const linksData = [
       "사이트"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -3955,11 +4746,14 @@ const linksData = [
     "archive_date": "2026-09-03",
     "summary": "이 페이지는 러시아어 위키 '네오루르크'(Neolurk)에 있는 '에르츠(ЕРЖ)' 항목으로, 인터넷 밈인 '에르(ЕРЖ)'라는 유대인 비하 용어를 설명합니다. 이 용어는 2000년대 초 라이브저널에서 활동한 사용자 미츠골(Mithgol)이 만들어 퍼뜨렸고, 이후 여러 사이트로 확산되었습니다. 본문은 이 용어를 '유대인 인종'이라는 왜곡된 틀로 다루면서, 유대인의 기원과 역사, 민족 정체성에 관한 여러 주장을 우스꽝스럽고 조롱하는 어조로 늘어놓습니다. 다만 이 글 자체가 혐오 표현을 담고 있어 실제 역사나 학술 내용으로 읽기는 어렵고, 해당 용어가 러시아에서 증오 선동 조항과 관련해 문제가 되었다는 맥락도 함께 언급합니다.",
     "tags": [
-      "기사",
+      "사이트",
       "미츠골"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "영어",
@@ -3980,11 +4774,15 @@ const linksData = [
     "archive_date": "2026-04-13",
     "summary": "네오루르크(Неолурк)에 실린 'ЧСВ(чувство собственной важности, 자기 중요감)' 항목으로, 루르크모어 문체의 속어 위키 문서입니다. 이 말이 카를로스 카스타네다의 책에서 나와 인터넷 밈이 되었고, 본질적으로는 교만이자 과대한 자기 과시라고 설명합니다. 인터넷과 위키 프로젝트가 퍼지면서 가짜 약력이나 자기 홍보로 자신을 부풀리는 사람이 늘었다고 보며, 부잣집 자식, 여성, 유명인(미하일코프, 트럼프, 티마티 등)의 사례를 들어 풍자적으로 늘어놓습니다. 증상과 진단 항목에서는 나르시시즘, 과시적 행동, 자기 역할과 재능의 과장을 주요 특징으로 꼽고, 말기 증상을 ФГМ이라 부릅니다. 성경과 마르쿠스 아우렐리우스 풍의 인용문을 군데군데 끼워 넣어 교만을 경계하는 훈계조도 곁들이고, 마지막에는 이 말을 단순한 유명세나 공개적 활동과 혼동하지 말라고 구분합니다.",
     "tags": [
-      "기사",
+      "사이트",
       "카스타네다"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -3994,12 +4792,16 @@ const linksData = [
     "archive_date": "2026-06-04",
     "summary": "러시아를 세계 권력이 새로운 봉건주의를 시험하는 실험장으로 보는 음모론을 정리한 위키 항목이다. 코로나19 시기 서방에서 민주주의와 자유가 축소되는 모습이 러시아 후기 푸틴 체제와 닮았다는 관찰에서 출발해, 러시아가 서방과 실제로는 한편이라는 주장으로 이어진다. 본문에는 CIA와 MI-6가 프리고진 제거를 승인했다는 식의 근거 없는 주장과, 중국과 러시아를 두고 역사를 되풀이하는 식의 비유가 담겨 있다. 항목 전체가 검증되지 않은 추측과 조롱조의 어조로 쓰여 있어 사실로 읽기는 어렵다.",
     "tags": [
-      "기사",
+      "사이트",
       "푸틴",
       "프리고진"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -4013,7 +4815,10 @@ const linksData = [
       "스탈린"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -4023,10 +4828,14 @@ const linksData = [
     "archive_date": "2025-12-05",
     "summary": "크렘린 주변의 샤먼, 마녀, 점성술사에 관한 음모론을 모은 Neolurk 위키 항목입니다. 러시아 최고위층이 각종 초능력자나 점술가의 예언에 따라 정책을 정한다는 주장을 다루며, 니콜라이 2세나 스탈린처럼 미신을 믿었던 과거 지도자들의 사례를 근거로 들어 그럴듯하다는 식으로 설명합니다. 항목은 2019년 한 마녀 단체가 푸틴 대통령의 지지를 위해 의식을 열었다는 일과, 안가르스크에서 샤먼들이 낙타 다섯 마리를 태웠다는 일을 예로 듭니다. 또 옐친 시절 게오르기 로고진 장군이 점성술로 일정과 수술 날짜를 정했다는 이야기도 소개합니다. 다만 이 내용은 위키 특성상 풍자와 과장이 섞여 있으므로 사실로 받아들이기보다 음모론 모음으로 보는 편이 적절합니다.",
     "tags": [
-      "기사"
+      "사이트"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -4040,7 +4849,10 @@ const linksData = [
       "카스타네다"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -4053,7 +4865,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -4062,10 +4877,16 @@ const linksData = [
     "date": "",
     "summary": "이 글은 러시아 래퍼 옥시미론(Oxxxymiron)과 슬라바 KPSS를 등장인물로 한 팬픽션으로, 10개 파트, 약 13,000단어 분량입니다. 줄거리는 옛 라이벌이었던 두 사람이 우연히 다시 만나는 데서 시작합니다. 술과 약물이 오가는 바에서 시작된 만남이 두 사람의 관계를 뒤흔들고, 이야기는 그 감정의 변화를 따라갑니다. 소개글에는 \"슬라바가 바에 갔다가 미론의 입맞춤에 빠져든다\"는 내용이 적혀 있습니다.",
     "tags": [
-      "기사"
+      "게시물",
+      "옥시미론",
+      "슬라바 KPSS"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -4079,7 +4900,10 @@ const linksData = [
       "슬라바 KPSS",
       "막심 수하노프"
     ],
-    "dead": true
+    "dead": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4089,11 +4913,13 @@ const linksData = [
     "summary": "이 페이지는 빅토르 펠레빈의 장편 『KGBT+』(КГБТ+)를 온라인으로 읽을 수 있게 한 전자도서관 페이지다. 본문 소개에 따르면 책은 '바보 같은 소설'이라 할 만한 풍자적 자기계발서 형식으로, 가상의 아티스트 '브이빅치크(KGBT+)'가 쓴 성공 지침을 다룬다. 이어서 실린 '띠 집' 대목은 주인공이 일본 사원 가문에서 자라 선불교 수행을 거쳐 회의적 시선을 키워 가는 과정을 회상하는 내용이다. 주인공은 '무(無)' 공안을 두고 전통과 형식주의를 비판하며, 그 과정에서 자신이 인형 제작에 재능이 있었다는 이야기도 전한다.",
     "tags": [
       "책·논문",
-      "펠레빈",
-      "두긴"
+      "펠레빈"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4106,7 +4932,10 @@ const linksData = [
       "펠레빈"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4119,7 +4948,10 @@ const linksData = [
       "펠레빈"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "그외",
@@ -4143,7 +4975,10 @@ const linksData = [
       "소로스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -4157,7 +4992,11 @@ const linksData = [
       "골로빈"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "queer",
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -4171,7 +5010,10 @@ const linksData = [
       "카를 슈미트"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -4184,7 +5026,10 @@ const linksData = [
       "골로빈"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -4198,7 +5043,10 @@ const linksData = [
       "세르게이 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -4209,6 +5057,9 @@ const linksData = [
     "tags": [
       "게시물",
       "리모노프"
+    ],
+    "topics": [
+      "limonov"
     ]
   },
   {
@@ -4218,10 +5069,13 @@ const linksData = [
     "date": "2024-05-22",
     "summary": "이 글은 러시아 펑크 밴드 Pyjama Party가 '얀타르니 코프로필'이라는 이름으로 바꾸고 마지막 공연을 준비하던 시기를 회고한 개인 블로그 글입니다. 2009년 무렵 멤버들이 학업과 생활 변화로 흩어지면서 밴드가 위기를 맞았고, 해체를 앞두고 소비에트 펑크의 선구자 안드레이 파노프 추모 공연을 기획했다는 경위가 적혀 있습니다. 공연 이름은 원로 펑크 밴드 '추도-유도'의 디마 쿠로퍄트니코프가 새 이름을 요구하면서 정해졌다고 합니다. 글은 공연 준비와 당일 무대의 분위기, 다른 출연 밴드들의 모습을 생생하게 묘사하며 끝맺습니다.",
     "tags": [
-      "기사"
+      "게시물"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4230,11 +5084,14 @@ const linksData = [
     "date": "2024-05-20",
     "summary": "2009년 무렵, 학창 시절 밴드 Pyjama Party로 처음 진짜 스튜디오에서 녹음했던 일을 회상하는 글이다. 모스크바대 저널리즘학부 부설 라디오의 '젊은 재능' 프로그램에 초대받아, 연습실 Wild Sound에서 5곡을 녹음해 갔고 이 EP에 「이 우스운 사람들」이라는 이름을 붙였다. 연습실의 한 고참에게 조롱당하고 베이스가 고장 나 허둥대는 소동 끝에 녹음을 마쳤으며, 수록곡 「나는 글을 읽을 줄 모른다」의 가사도 소개한다. 인터뷰 방송은 호평을 받았지만, 응원하러 온 전 보컬 타마라와 친구가 술에 취해 대학 건물 바닥에 토하는 바람에 학교 측이 방송을 취소하고 녹음까지 지워 버린다. 이렇게 방송이 무산되면서 저자가 말하는 '러시아 언더그라운드의 부활'도 또 한 번 미뤄졌다는 유머러스한 결말로 끝난다.",
     "tags": [
-      "기사",
-      "수르코프"
+      "게시물"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4246,6 +5103,9 @@ const linksData = [
       "책·논문",
       "얀카 댜길레바",
       "바실라초프"
+    ],
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -4258,11 +5118,14 @@ const linksData = [
       "책·논문",
       "두긴",
       "푸틴",
-      "옐친",
-      "나발니"
+      "옐친"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -4286,7 +5149,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -4301,7 +5167,11 @@ const linksData = [
       "체르티셰프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4314,7 +5184,10 @@ const linksData = [
       "프로하노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4327,16 +5200,22 @@ const linksData = [
       "소로킨"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
     "title": "Острый Угол | Collections | Patreon",
     "url": "https://www.patreon.com/cw/Ugol/collections",
     "date": "2023-04-07",
-    "summary": "",
+    "summary": "러시아 정치인을 조사해 영상으로 만드는 유튜버 «Острый Угол»의 패트리온 페이지입니다.",
     "tags": [
       "사이트"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -4347,11 +5226,14 @@ const linksData = [
     "archive_date": "2026-11-22",
     "summary": "러시아 위키백과의 「바우처 민영화」 항목은 1992~1994년 러시아에서 국영 기업을 주민에게 나눠 준 바우처(민영화 수표)로 넘긴 과정을 다룹니다. 이 제도는 1991년 입법과 대통령령을 바탕으로 도입되었고, 바우처는 개인에게 액면가 1만 루블로 발행되었으나 실제 가치는 기업과 지역에 따라 크게 달랐습니다. 문서는 이 과정이 타협의 산물이었고, 바우처 대부분이 헐값에 매입되어 적은 수의 집단에 부가 집중되었으며, 붉은 공장장으로 불리던 기존 경영진에게 유리했다고 설명합니다. 또한 폴란드 등 동유럽 사례와 영국 대처 정부 시기의 민영화와 비교하며, 비판자들은 이 제도를 불공정하다고 보는 반면 추진자인 추바이스는 당시 법치가 없어 선택지가 '마피아식 공산주의'와 '마피아식 자본주의' 사이뿐이었다고 주장했다고 전합니다.",
     "tags": [
-      "기사",
+      "사이트",
       "추바이스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -4364,7 +5246,10 @@ const linksData = [
       "소로킨"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "영어",
@@ -4377,10 +5262,13 @@ const linksData = [
       "기사",
       "푸틴",
       "세친",
-      "메드베데프"
+      "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -4394,7 +5282,10 @@ const linksData = [
       "넴초프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -4414,12 +5305,16 @@ const linksData = [
     "archive_date": "2023-05-11",
     "summary": "이 페이지는 프릴레핀의 라이브저널 블로그에서 '수르코프' 태그가 붙은 게시물 모음이다. 본문에 실린 글은 수르코프가 정치 일정에 다시 등장한 일을 다룬다. 글쓴이는 그 복귀 자체는 긍정적으로 보지만, 그가 통합러시아당을 견인하는 역할을 맡는 것은 설득력이 없다고 평가한다. 통합러시아당이 실제 지지율 27%가 아니라 60%를 목표로 삼고 있다는 점을 비판한다. 글쓴이는 이 60% 목표가 오히려 러시아에서 마이단이 자랄 수 있는 토대가 된다고 경고하며, 소련 공산당과 우크라이나 지역당에 빗대어 그 결과를 예측한다.",
     "tags": [
-      "기사",
+      "게시물",
       "수르코프",
       "프릴레핀"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4432,7 +5327,10 @@ const linksData = [
       "프릴레핀"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4451,12 +5349,15 @@ const linksData = [
     "date": "2024-12-06",
     "summary": "이 페이지는 러시아 매체 RT(러시아 투데이)가 사업가 안드레이 마투스와 가진 인터뷰 영상 소개글입니다. 마투스는 레오니트 네브즐린이 정치적 목적을 가장해 반대 세력을 공격하고, 그 목표가 결국 미하일 호도르콥스키를 야당의 유일한 지도자로 세우는 데 있었다고 주장합니다. 또한 네브즐린이 언론인 보리스 코르체프니코프, 동양학자 예브게니 사타놉스키, 사회운동가 비탈리 보로딘 등 세 명을 공격할 계획이었다고 말합니다. 다만 이는 마투스 한 사람의 주장이며, 해당 글에는 그 주장을 뒷받침하는 자료는 나와 있지 않습니다.",
     "tags": [
-      "기사",
+      "영상·음악",
       "네브즐린",
       "호도르콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -4471,7 +5372,10 @@ const linksData = [
       "나발니"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -4485,16 +5389,24 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
     "title": "Опросы на Царьград | Телеканал Царьград",
     "url": "https://tsargrad.tv/polls/147",
     "date": "",
-    "summary": "",
+    "summary": "친정부 성향 방송 차르그라드가 2020년 '올해의 러시아 혐오자(루소포브)'를 뽑는 투표를 올린 페이지입니다.",
     "tags": [
       "사이트"
+    ],
+    "topics": [
+      "polnow",
+      "world"
     ]
   },
   {
@@ -4511,7 +5423,11 @@ const linksData = [
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -4526,7 +5442,11 @@ const linksData = [
       "카스파로프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -4541,7 +5461,11 @@ const linksData = [
       "피추긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -4557,7 +5481,11 @@ const linksData = [
       "코스티나"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -4571,7 +5499,10 @@ const linksData = [
       "레프 수하노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "영어",
@@ -4584,7 +5515,11 @@ const linksData = [
       "사이트"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -4600,7 +5535,10 @@ const linksData = [
       "체메조프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -4613,7 +5551,10 @@ const linksData = [
       "프로하노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4624,6 +5565,9 @@ const linksData = [
     "tags": [
       "사이트",
       "프로하노프"
+    ],
+    "topics": [
+      "art_post"
     ]
   },
   {
@@ -4638,7 +5582,11 @@ const linksData = [
       "세레브렌니코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4654,7 +5602,10 @@ const linksData = [
       "유마셰프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -4666,6 +5617,9 @@ const linksData = [
       "기사",
       "수르코프",
       "호도르콥스키"
+    ],
+    "topics": [
+      "surkov"
     ]
   },
   {
@@ -4678,11 +5632,15 @@ const linksData = [
       "기사",
       "수르코프",
       "리모노프",
-      "이바넨코",
-      "옐리자로프"
+      "이바넨코"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "limonov",
+      "art_post"
+    ]
   },
   {
     "category": "영어",
@@ -4693,10 +5651,14 @@ const linksData = [
     "tags": [
       "기사",
       "넴초프",
-      "수르코프"
+      "수르코프",
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -4710,7 +5672,11 @@ const linksData = [
       "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -4726,7 +5692,11 @@ const linksData = [
       "쿠드린"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -4739,7 +5709,10 @@ const linksData = [
       "솔로비요프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -4752,7 +5725,11 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -4766,7 +5743,11 @@ const linksData = [
       "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_pre"
+    ]
   },
   {
     "category": "영어",
@@ -4777,11 +5758,14 @@ const linksData = [
     "tags": [
       "기사",
       "고골",
-      "셰브첸코",
-      "나보코프"
+      "셰브첸코"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world",
+      "art_pre"
+    ]
   },
   {
     "category": "영어",
@@ -4794,7 +5778,10 @@ const linksData = [
       "기사"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "영어",
@@ -4807,7 +5794,10 @@ const linksData = [
       "애덤 커티스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -4817,11 +5807,13 @@ const linksData = [
     "summary": "이 글은 러시아 록 그룹 Shortparis의 역사를 정리한 기사로, 노보쿠즈네츠크에서 출발해 상트페테르부르크 언더그라운드 신에서 자리 잡기까지의 과정을 다룹니다. 초기에는 영어·프랑스어 가사의 얼터너티브, 인디록을 거쳐, 2015년 무렵 러시아어 가사로 전환하며 개인적 성찰을 담기 시작했다고 설명합니다. 퍼포먼스와 아방가르드적 실험, 개입주의적 행보도 주요하게 다뤄지며, 2018년 곡 「страшно」(무서워)의 뮤직비디오로 대중적 인지도가 크게 높아진 경위를 짚습니다. 글은 이 곡이 정치적 시위에서 쓰이는 현상을 두고 밴드 측이 특정 정치 입장이 아닌 시대의 감정을 담은 사회적 클립이라고 해명하는 대목도 소개합니다.",
     "tags": [
       "기사",
-      "코먀긴",
-      "셰프추크"
+      "코먀긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_post"
+    ]
   },
   {
     "category": "영어",
@@ -4835,7 +5827,11 @@ const linksData = [
       "바르카쇼프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -4846,6 +5842,9 @@ const linksData = [
     "tags": [
       "기사",
       "예고르 레토프"
+    ],
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -4859,7 +5858,10 @@ const linksData = [
       "예고르 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -4874,7 +5876,11 @@ const linksData = [
       "라티니나"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -4888,7 +5894,11 @@ const linksData = [
       "크롤리"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -4902,7 +5912,11 @@ const linksData = [
       "야신"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "net"
+    ]
   },
   {
     "category": "러시아어",
@@ -4915,7 +5929,10 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -4927,11 +5944,14 @@ const linksData = [
       "기사",
       "수르코프",
       "푸틴",
-      "라브로프",
-      "트럼프"
+      "라브로프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -4948,7 +5968,10 @@ const linksData = [
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -4963,7 +5986,11 @@ const linksData = [
       "예고르 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -4973,11 +6000,14 @@ const linksData = [
     "archive_date": "2025-04-04",
     "summary": "이 글은 러시아 학술지 『RSUH 학보』(2022년 3호)에 실린 논문으로, 예고르 레토프(Егор Летов)의 노래 「사회 '기억'(Общество «Память»)」을 다룹니다. 논문은 이 노래가 극우 민족주의 단체 '기억' 전선의 반유대주의를 직접 드러낸 선언문이라는 대중적 수용과, 저자가 의도한 역할시(ролевая лирика) 곧 아이러니한 텍스트라는 해석을 대비합니다. 저자는 고어투 어휘, 역설적 상투구(형용모순), 성·격 불일치 같은 텍스트 구조를 분석하여 노래 전체가 아이러니한 부조리로 읽힌다고 주장합니다. 또한 이 노래를 둘러싼 라디오 방송 금지 사례와 레토프 본인의 발언을 함께 살펴보며, 작가의 의도가 텍스트 안에서 어느 정도 읽히는지를 묻고 있습니다.",
     "tags": [
-      "기사",
+      "책·논문",
       "예고르 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -4988,10 +6018,15 @@ const linksData = [
     "tags": [
       "기사",
       "예고르 레토프",
-      "트로이츠키"
+      "트로이츠키",
+      "바실라초프",
+      "얀카 댜길레바"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5005,7 +6040,10 @@ const linksData = [
       "솝차크"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -5018,7 +6056,11 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -5029,11 +6071,15 @@ const linksData = [
     "summary": "세르게이 레토프가 형 이고리 레토프(그라잔스카야 오보론아 프런트맨)의 어린 시절을 회상한 2015년 대담의 첫 부분입니다. 세미팔라틴스크에서 태어난 그는 어머니가 임신 중 대기 핵실험의 영향을 받았을 것이라며, 자신과 형이 잦은 질병에 시달렸던 일을 떠올립니다. 이고리는 어린 시절 병치레가 많아 학교 수업을 거의 받지 못했고, 옴스크 시절 집안에서 특별 대우를 받으며 자랐다고 합니다. 이후 형이 음악을 시작하고 세르게이와 함께 모스크바에서 연주를 준비하던 과정도 함께 소개됩니다.",
     "tags": [
       "기사",
-      "세르게이 레토프"
+      "세르게이 레토프",
+      "예고르 레토프"
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5044,10 +6090,14 @@ const linksData = [
     "tags": [
       "기사",
       "예고르 레토프",
-      "쿠료힌"
+      "쿠료힌",
+      "세르게이 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5061,16 +6111,25 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "art_post"
+    ]
   },
   {
-    "category": "영어",
-    "title": "https://www.reuters.com/article/world/--idUSMSE98301W/",
+    "category": "러시아어",
+    "title": "Путин признал заслуги геев в своем окружении и радужный флаг",
     "url": "https://www.reuters.com/article/world/--idUSMSE98301W/",
     "date": "",
-    "summary": "",
+    "summary": "로이터 러시아어 기사로, 제목은 '푸틴이 측근 가운데 동성애자들의 공로와 무지개 깃발을 인정했다'는 뜻입니다. 요약은 제목만 보고 적었습니다.",
     "tags": [
-      "기사"
+      "기사",
+      "푸틴"
+    ],
+    "topics": [
+      "polnow",
+      "queer"
     ]
   },
   {
@@ -5080,11 +6139,14 @@ const linksData = [
     "date": "2024-01-10",
     "summary": "복단대학교 국제문제연구원 부원장 펑위쥔 교수가 2024년 1월 발표한 글로, 2022년 2월 이후 계속되고 있는 러시아-우크라이나 전쟁이 러시아의 경제, 국내 정치, 국제 관계에 미친 영향을 정리한다. 서방의 제재로 러시아는 유럽 시장과의 연결이 크게 줄었고, 석유 수출은 아시아 시장과 우회 수출로 일부 회복되었다. 그럼에도 러시아 내부의 정치적 긴장과 장기 성장 전망은 낙관하기 어렵다는 분석이 제시된다. 국제적으로 러시아는 유엔과 유럽에서 고립되는 한편, 글로벌 사우스 국가들과의 관계를 넓히며 외교적 돌파구를 찾고 있다. 글은 이 과정에서 중러 관계가 무역 증가와 고위급 교류를 통해 유지되고 있다고 설명한다.",
     "tags": [
-      "기사",
-      "펑위쥔"
+      "기사"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -5097,7 +6159,10 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5110,7 +6175,10 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5123,7 +6191,10 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5140,7 +6211,10 @@ const linksData = [
     ],
     "dead": true,
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5157,7 +6231,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5171,10 +6248,14 @@ const linksData = [
       "호도르콥스키",
       "수르코프",
       "볼로신",
-      "푸틴"
+      "푸틴",
+      "파벨 호도르콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5190,7 +6271,10 @@ const linksData = [
       "파벨 호도르콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5199,7 +6283,11 @@ const linksData = [
     "date": "2026-07-18",
     "summary": "",
     "tags": [
-      "게시물"
+      "게시물",
+      "쿠료힌"
+    ],
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -5212,11 +6300,14 @@ const linksData = [
       "기사",
       "두긴",
       "골로빈",
-      "옐친",
       "마믈레예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -5230,7 +6321,11 @@ const linksData = [
       "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5244,7 +6339,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -5257,7 +6355,10 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "영어",
@@ -5271,7 +6372,11 @@ const linksData = [
       "프릴레핀"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -5283,11 +6388,13 @@ const linksData = [
       "기사",
       "구신스키",
       "사프리킨",
-      "푸틴",
-      "말킨나"
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -5298,6 +6405,9 @@ const linksData = [
     "tags": [
       "게시물",
       "두긴"
+    ],
+    "topics": [
+      "dugin"
     ]
   },
   {
@@ -5314,7 +6424,10 @@ const linksData = [
       "베레좁스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -5330,7 +6443,11 @@ const linksData = [
       "오레시킨"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5345,7 +6462,10 @@ const linksData = [
       "젤렌스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5358,7 +6478,10 @@ const linksData = [
       "볼로신"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -5372,7 +6495,10 @@ const linksData = [
       "라티니나"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -5382,13 +6508,14 @@ const linksData = [
     "summary": "이 글은 The Insider가 우크라이나 해커들이 공개한 블라디슬라프 수르코프의 해킹 서신을 분석한 두 번째 편이다. 2013년 말부터 크림 병합이 이미 준비되고 있었다는 정황을 서신 내용으로 짚고, 케르치 다리 비용 계산과 우크라이나 언론 장악을 위한 매체·기고자 명단 등을 소개한다. 또한 수르코프와 오간 언론인, 올리가르히, 문화계 인사들의 서신과, 수르코프 주변 인물들이 연루된 것으로 알려진 고급 성매매 관련 도청 기록을 다룬다. 다만 이 기록의 진위와 수르코프의 연루 여부는 본문에서도 확정되지 않은 채 정황 중심으로 서술된다.",
     "tags": [
       "기사",
-      "수르코프",
-      "푸틴",
-      "예고르 레토프",
-      "리모노프"
+      "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -5398,11 +6525,14 @@ const linksData = [
     "summary": "이 글은 우크라이나 전쟁(SVO)을 지지하는 극우 성향의 '러시아 민족주의 록·랩 페스티벌'을 취재한 기사다. 2024년 7월 상트페테르부르크에서 열린 '루스키 프로리프 2.0'을 다루며, 이를 연 사람들은 알렉산드르 두긴이 이끄는 유라시아청년연합 소속이다. 행사는 1994년 나치즘과 공산주의를 결합한 극우 민족볼셰비키당과 연결된 록 운동 '루스키 프로리프'를 되살리려는 시도로 소개된다. 무대에서는 랩, 슬램 시, 선동적인 노래가 이어졌고 나치를 연상시키는 구호와 가사가 나왔다. 기사는 참가자들이 전쟁 지원을 위한 기부금을 모았다는 점을 함께 전한다. 또한 이 행사가 국가의 공식 홍보를 받는 애국 콘서트들과는 다른, 주류 밖의 극우 문화라는 점을 보여 준다.",
     "tags": [
       "기사",
-      "두긴",
-      "예고르 레토프"
+      "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "war",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -5415,7 +6545,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -5429,7 +6562,10 @@ const linksData = [
       "콥테프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -5442,7 +6578,10 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5454,11 +6593,13 @@ const linksData = [
       "기사",
       "네브즐린",
       "호도르콥스키",
-      "푸틴",
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -5474,7 +6615,10 @@ const linksData = [
       "라디오노바"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -5487,10 +6631,14 @@ const linksData = [
       "푸틴",
       "코르자코프",
       "솝차크",
-      "나발니"
+      "나발니",
+      "옐친"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -5506,7 +6654,10 @@ const linksData = [
       "졸로토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -5522,7 +6673,10 @@ const linksData = [
       "하스불라토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -5536,7 +6690,10 @@ const linksData = [
       "옐친"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -5551,7 +6708,11 @@ const linksData = [
       "메드베드추크"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "war"
+    ]
   },
   {
     "category": "러시아어",
@@ -5562,6 +6723,10 @@ const linksData = [
     "tags": [
       "기사",
       "수르코프"
+    ],
+    "topics": [
+      "surkov",
+      "net"
     ]
   },
   {
@@ -5577,7 +6742,11 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -5586,12 +6755,16 @@ const linksData = [
     "date": "",
     "summary": "이 글은 두긴이 쓴 글로, 오컬티스트 알리스터 크롤리를 전통주의(트래디셔널리즘)의 시각에서 평가한 논문입니다. 글쓴이는 르네 게농과 율리우스 에볼라 등 전통주의자들이 크롤리를 어떻게 바라보았는지 정리하면서, 그를 단순한 사탄주의자로 치부하기 어려운 복합적인 인물로 봅니다. 핵심 논지는 기독교 전통의 창조론적 관점과 크롤리의 현현주의(manifestationism), 즉 인간과 신의 본질적 동일성을 주장하는 입장이 대립한다는 것입니다. 글쓴이는 크롤리가 개신교 가정에서 자라 그 신앙을 정면으로 뒤집은 결과로 자신의 교의를 세웠다고 분석합니다.",
     "tags": [
-      "게시물",
+      "책·논문",
       "두긴",
       "크롤리"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -5600,25 +6773,32 @@ const linksData = [
     "date": "",
     "summary": "이 페이지는 러시아 철학자 알렉산드르 두긴(Дугин)의 글 목록을 모아 둔 1998년 웹아카이브 페이지로, 그가 운영하던 출판사 '아르크토게야(Арктогея)'의 자료실에 해당합니다. 목록에는 '신민족볼셰비즘', '유라시아주의', '지정학', '전통주의', '크로와 반(反)서구 담론' 등 그의 주요 주제를 다룬 논문과 에세이, 인터뷰, 원탁회의 기록의 제목이 나열되어 있습니다. 또한 르네 게농, 율리우스 에볼라, 구스타프 마이링크 같은 전통주의 사상가와 여러 동시대 인물을 다룬 글의 제목도 포함되어 있습니다. 다만 본문은 글의 내용이 아니라 목록과 출판사 연락처, 이동 안내로 이루어져 있어, 개별 글의 논지를 이 페이지만으로 파악하기는 어렵습니다.",
     "tags": [
-      "기사",
+      "사이트",
       "두긴",
       "마이링크",
       "게농",
       "에볼라"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
-    "title": "Erotischer Videochat & Kostenlose Live Sex Chat – ©VibraGame™",
+    "title": "https://www.gayru.info/news/rainbow/2018/11/18-39348.htm",
     "url": "https://www.gayru.info/news/rainbow/2018/11/18-39348.htm",
     "date": "2018-11-18",
-    "summary": "",
+    "summary": "예전에 러시아 게이 문화를 다루던 유명한 사이트였으나, 지금은 스팸 사이트로 바뀌었습니다. 원래 내용은 사본 보기에서 찾아보세요.",
     "tags": [
       "기사"
     ],
-    "dead": "keep"
+    "dead": "keep",
+    "topics": [
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -5632,7 +6812,11 @@ const linksData = [
       "테를레츠키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "art_post"
+    ]
   },
   {
     "category": "영어",
@@ -5648,16 +6832,23 @@ const linksData = [
       "네브즐린"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
     "title": "Фото - Google Drive",
     "url": "https://drive.google.com/drive/folders/1Y1E3K2dlSQUpITGrW7pz8xOUDjCMREWr",
     "date": "",
-    "summary": "",
+    "summary": "'푸틴의 궁전'으로 불린 저택의 내부 사진과 구조도를 모아 둔 구글 드라이브 폴더입니다.",
     "tags": [
-      "사이트"
+      "사이트",
+      "푸틴"
+    ],
+    "topics": [
+      "polnow"
     ]
   },
   {
@@ -5669,10 +6860,13 @@ const linksData = [
     "tags": [
       "기사",
       "푸틴",
-      "수르코프"
+      "나발니"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -5689,9 +6883,13 @@ const linksData = [
     "title": "одежда егора",
     "url": "https://vk.com/topic-181642_39006366",
     "date": "",
-    "summary": "",
+    "summary": "예고르 레토프가 입었던 옷에 관해 이야기하는 VK 페이지입니다.",
     "tags": [
-      "게시물"
+      "게시물",
+      "예고르 레토프"
+    ],
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -5705,7 +6903,10 @@ const linksData = [
       "호도르콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -5715,12 +6916,16 @@ const linksData = [
     "archive_date": "2025-02-23",
     "summary": "1995년 가을 에두아르트 리모노프 측 기자 이 블로그 글쓴이가 음악가 세르게이 쿠료힌과 나눈 인터뷰 원문입니다. 쿠료힌은 1995년 5월 민족볼셰비키당(NBP)에 대한 공감을 밝혔고, 그 이유를 정치적 선택이 감정이 아니라 사유에서 나왔다고 설명합니다. 그는 당이 국가 문제와 민족 문제를 함께 다루는 사상을 갖고 있다고 보며, 나치즘과 민족주의를 구별해야 한다고 말합니다. 파시즘의 사상사적 측면을 객관적으로 연구해야 한다는 주장도 담겨 있습니다. 인터뷰의 원래 기사는 신문 「스메나」에 크게 줄여 실렸고, 이 글은 전체 원문을 17년 뒤 다시 공개한 것입니다.",
     "tags": [
-      "기사",
+      "게시물",
       "리모노프",
       "쿠료힌"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5735,7 +6940,10 @@ const linksData = [
       "오웰"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5746,12 +6954,14 @@ const linksData = [
     "tags": [
       "기사",
       "리모노프",
-      "두긴",
-      "옐친",
-      "루츠코이"
+      "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90",
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5762,6 +6972,9 @@ const linksData = [
     "tags": [
       "게시물",
       "쿠료힌"
+    ],
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -5779,7 +6992,10 @@ const linksData = [
       "솝차크"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -5789,12 +7005,14 @@ const linksData = [
     "summary": "미국 극우 진영이 조지 소로스를 악의 중심으로 몰아가는 이유와 '유대인 음모론'이 어떻게 얽히는지를 BBC 러시아어판이 추적한 기사입니다. 2018년 소로스 자택으로 폭발물 소포가 배달된 사건과 이를 둘러싼 음모론 확산을 다룹니다. 이어 1992년 영국 파운드 매도 사건, 2017년 샬러츠빌 충돌, 2018년 이민 행렬 음모론과 피츠버그 유대교 회당 총격 사건까지 음모론이 현실의 폭력으로 이어진 사례를 짚습니다. 기사는 소로스를 공격하는 정치 지도자와 극우 매체들의 주장에 근거가 부족하다는 점도 함께 전합니다.",
     "tags": [
       "기사",
-      "소로스",
-      "트럼프",
-      "나발니"
+      "소로스"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world",
+      "occult"
+    ]
   },
   {
     "category": "영어",
@@ -5809,7 +7027,11 @@ const linksData = [
       "번바움"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world",
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -5825,7 +7047,11 @@ const linksData = [
       "마믈레예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -5841,7 +7067,11 @@ const linksData = [
       "프리고프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5852,10 +7082,13 @@ const linksData = [
     "tags": [
       "책·논문",
       "마믈레예프",
-      "프로하노프"
+      "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5870,7 +7103,10 @@ const linksData = [
       "호도르콥스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -5885,7 +7121,10 @@ const linksData = [
       "크반트리시빌리"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -5899,7 +7138,10 @@ const linksData = [
       "레베데프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5913,7 +7155,10 @@ const linksData = [
       "쿠시니르"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5927,7 +7172,11 @@ const linksData = [
       "크롤리"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre",
+      "occult"
+    ]
   },
   {
     "category": "러시아어",
@@ -5941,7 +7190,10 @@ const linksData = [
       "쿠르토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5956,7 +7208,10 @@ const linksData = [
       "쿠료힌"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5969,11 +7224,14 @@ const linksData = [
       "기사",
       "쿠료힌",
       "두긴",
-      "리모노프",
-      "노보드보르스카야"
+      "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -5988,7 +7246,10 @@ const linksData = [
       "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -6000,10 +7261,15 @@ const linksData = [
     "tags": [
       "책·논문",
       "리모노프",
-      "예고르 레토프"
+      "예고르 레토프",
+      "바르카쇼프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -6017,7 +7283,11 @@ const linksData = [
       "예고르 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -6027,6 +7297,9 @@ const linksData = [
     "summary": "작성자: Д. О. СТУПНИКОВ\n날짜: 2021",
     "tags": [
       "책·논문"
+    ],
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -6039,6 +7312,9 @@ const linksData = [
       "게시물",
       "얀카 댜길레바",
       "레오니트 표도로프"
+    ],
+    "topics": [
+      "art_pre"
     ]
   },
   {
@@ -6049,12 +7325,15 @@ const linksData = [
     "archive_date": "2026-04-22",
     "summary": "작성자: С.С. и Д.Роттен\n날짜: 1992\n\n이 페이지는 1992년 옴스크의 자가출판 잡지 「ОРЗ」에 실린, 록 음악가 쿠르트(안드레이 바신)와의 인터뷰 발췌입니다. 쿠르트는 예고르 레토프와 1984년부터 알고 지낸 사이로, 그의 음반 「Гражданская оборона」 작업에 참여해 노래를 부른 적이 있다고 말합니다. 두 사람은 1986년 KGB의 압박을 받은 뒤 결별했으며, 당시 받은 심문과 강요된 진술서, 레토프와 관련된 약물 이야기도 함께 다룹니다. 인터뷰는 당시 소련 체제 아래 젊은 음악가들이 겪은 감시와 탄압을 생생하게 보여 줍니다.",
     "tags": [
-      "기사",
+      "게시물",
       "쿠르트",
       "예고르 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -6068,7 +7347,11 @@ const linksData = [
       "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -6082,7 +7365,10 @@ const linksData = [
       "칸토르"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -6092,11 +7378,14 @@ const linksData = [
     "summary": "작성자: Михаил Трофименков\n날짜: 25/05/2016\n\n레닌그라드 출신 작가 에두아르트 리모노프의 「민족볼셰비키당」 기관지 『리몬카(Лимонка)』를 다룬 글로, 잡지 『세안스』에 2016년 5월 25일 실린 것으로 알려져 있습니다. 글쓴이는 『리몬카』의 급진적 어조와 자유주의 언론 및 보수 신문의 문체를 비교하며, 이 신문이 사회 비판에서 맡은 역할을 짚습니다. 또한 이 집단이 반자본주의와 무정부주의적 문화관을 내세우면서도 국가 건설을 목표로 삼는 모순을 지적하고, 그 사상을 파시즘 개념과 연결해 분석합니다.",
     "tags": [
       "기사",
-      "리모노프",
-      "프로하노프"
+      "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "art_post"
+    ]
   },
   {
     "category": "러시아어",
@@ -6110,7 +7399,10 @@ const linksData = [
       "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov"
+    ]
   },
   {
     "category": "러시아어",
@@ -6126,7 +7418,10 @@ const linksData = [
       "피시만"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -6135,12 +7430,16 @@ const linksData = [
     "date": "2012-01-05",
     "summary": "작성자: Александр Дугин\n날짜: 5th Январь 2012\n\n이 글은 정치학자 알렉산드르 두긴이 2012년 1월 블로그에 올린 글로, 블라디슬라프 수르코프의 퇴진 소식을 계기로 그가 러시아 정치에서 맡아 온 역할을 평가하고 있습니다. 글은 2000년대 러시아 정치에서 수르코프가 이념, 정당 구도, 언론 환경, 시민사회와 문화 영역을 사실상 혼자 설계하고 관리했다고 주장합니다. 그가 만든 핵심 틀은 법적 민주주의 형식 아래 권위주의 통치를 유지하는 '주권 민주주의'였고, 이를 통해 반대 세력은 주변화되고 체제에 맞는 발언만 허용되었다고 설명합니다. 또한 글쓴이는 수르코프의 퇴진으로 이 체제가 끝나는 전환점이 왔다고 보며, 그 이후 러시아 정치의 향방은 아직 불투명하다고 적고 있습니다.",
     "tags": [
-      "기사",
+      "게시물",
       "수르코프",
       "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -6156,7 +7455,10 @@ const linksData = [
       "드미트리예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -6171,7 +7473,11 @@ const linksData = [
       "카디로프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -6185,7 +7491,10 @@ const linksData = [
       "예고르 레토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -6199,7 +7508,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -6214,7 +7526,12 @@ const linksData = [
       "쿠료힌"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "dugin",
+      "art_pre",
+      "occult"
+    ]
   },
   {
     "category": "영어",
@@ -6228,7 +7545,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "pol90"
+    ]
   },
   {
     "category": "러시아어",
@@ -6243,7 +7563,10 @@ const linksData = [
       "트레구보바"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -6259,7 +7582,10 @@ const linksData = [
       "구신스키"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   },
   {
     "category": "러시아어",
@@ -6275,7 +7601,11 @@ const linksData = [
       "두지"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -6287,6 +7617,10 @@ const linksData = [
       "기사",
       "셰프추크",
       "푸틴"
+    ],
+    "topics": [
+      "polnow",
+      "art_pre"
     ]
   },
   {
@@ -6297,13 +7631,14 @@ const linksData = [
     "summary": "날짜: 08.07.2002\n\n이 글은 2002년 7월 러시아 음모론·폭로 사이트 Compromat.ru에 실린 기사로, 에두아르트 리모노프의 민족볼셰비키당(NBP)을 동성애와 정보기관 조종이라는 틀로 비판합니다. 글쓴이는 NBP가 동성애자 집단이 정치 단체의 외피를 쓴 것이며, 국가보안위원회(KGB 후신) 등 정보기관의 통제 아래 움직인다고 주장합니다. 기사는 당내 인물들의 사생활과 관계, 여성 시인 알리나 비투흐놉스카야와의 일화, 1997년 당사무실 폭발과 1996년 리모노프 피습 사건을 들며 당을 음모와 테러에 연결합니다. 다만 이 글은 개인의 성적 지향과 사생활을 근거로 삼은 선동적 폭로문이라, 제시된 주장들은 사실로 확인되지 않은 추측과 비난으로 보는 것이 적절합니다.",
     "tags": [
       "기사",
-      "리모노프",
-      "두긴",
-      "예고르 레토프",
-      "세르게이 레토프"
+      "리모노프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "queer"
+    ]
   },
   {
     "category": "러시아어",
@@ -6316,7 +7651,10 @@ const linksData = [
       "마믈레예프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -6329,7 +7667,10 @@ const linksData = [
       "쿠르토프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "world"
+    ]
   },
   {
     "category": "러시아어",
@@ -6343,7 +7684,10 @@ const linksData = [
       "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov"
+    ]
   },
   {
     "category": "러시아어",
@@ -6358,7 +7702,11 @@ const linksData = [
       "수르코프"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "surkov",
+      "art_pre"
+    ]
   },
   {
     "category": "러시아어",
@@ -6372,7 +7720,11 @@ const linksData = [
       "두긴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "limonov",
+      "dugin"
+    ]
   },
   {
     "category": "러시아어",
@@ -6384,10 +7736,12 @@ const linksData = [
       "기사",
       "나루소바",
       "솝차크",
-      "푸틴",
-      "데닌"
+      "푸틴"
     ],
     "summary_ai": true,
-    "tags_ai": true
+    "tags_ai": true,
+    "topics": [
+      "polnow"
+    ]
   }
 ];
