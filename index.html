@@ -47,6 +47,7 @@
   .topic-link { font-size: 12px; color: #666666; text-decoration: underline; text-underline-offset: 2px; }
   .topic-link::before { content: "·"; display: inline-block; margin-right: 8px; color: #999999; text-decoration: none; }
   .topic-link:hover { color: #111111; }
+  .topic-link .mid { margin: 0 -0.1em; }   /* 주제 이름 속 가운뎃점(·) 양옆 간격 줄이기 */
 
   /* 소개 탭 */
   .about { display: flex; flex-direction: column; gap: 32px; font-size: 15px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
@@ -128,7 +129,7 @@
   .row:last-child { border-bottom: none; }
   .row-main { display: flex; align-items: flex-start; gap: 16px; }
   .info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; line-height: 1.4; }
   .cat, .date { font-size: 12px; color: #666666; }
   .date::before { content: "·"; margin-right: 8px; color: #999999; }
   .title { font-size: 17px; font-weight: 500; line-height: 1.5; color: #111111; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
@@ -145,11 +146,11 @@
   .tag { font: inherit; font-size: 12px; line-height: 1; min-height: 30px; padding: 6px 10px; border: 1px solid #cfcfcf; border-radius: 4px; background: #ffffff; color: #333333; cursor: pointer; }
   .tag:hover { border-color: #111111; }
   /* 형식 태그: 종류마다 연한 색 */
-  .tag.fmt-article { background: #eaf1fb; border-color: #c9daf2; color: #1f3d6b; }
-  .tag.fmt-site    { background: #e9f6ed; border-color: #c6e5d0; color: #1f5332; }
-  .tag.fmt-post    { background: #fdf4e2; border-color: #f0dcae; color: #6a4a10; }
-  .tag.fmt-book    { background: #f1edfb; border-color: #d9cff2; color: #46317a; }
-  .tag.fmt-media   { background: #fcecf1; border-color: #f2cad7; color: #7a2b45; }
+  .tag.fmt-article { background: #eef2f7; border-color: #d3dce7; color: #34465e; }
+  .tag.fmt-site    { background: #eef4f0; border-color: #d3e2d8; color: #35503e; }
+  .tag.fmt-post    { background: #f8f4ea; border-color: #e7dcc4; color: #5e4c2a; }
+  .tag.fmt-book    { background: #f2f0f7; border-color: #dcd7e8; color: #4a405f; }
+  .tag.fmt-media   { background: #f7eff2; border-color: #e7d4db; color: #634250; }
   .tag.fmt:hover   { border-color: currentColor; }
   .tag[aria-pressed="true"] { border-color: #111111; background: #111111; color: #ffffff; }
   .tag .count { opacity: 0.6; margin-left: 3px; }
@@ -526,7 +527,11 @@
     }
     var topics = (Array.isArray(l.topics) ? l.topics : []).filter(function (id) { return topicById[id]; });
     topics.forEach(function (id) {
-      var a = el('a', 'topic-link', topicById[id].short || topicById[id].name);
+      var a = el('a', 'topic-link');
+      (topicById[id].short || topicById[id].name).split('·').forEach(function (part, k) {
+        if (k) a.appendChild(el('span', 'mid', '·'));
+        a.appendChild(document.createTextNode(part));
+      });
       a.href = '#topic=' + encodeURIComponent(id);
       a.title = '주제: ' + topicById[id].name;
       meta.appendChild(a);
