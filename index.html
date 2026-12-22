@@ -28,6 +28,13 @@
   .site-nav a:hover { color: #111111; }
   /* 지금 보고 있는 탭: 헤더 선 위로 굵은 막대가 올라오게 */
   .site-nav a[aria-current="page"] { color: #111111; font-weight: 700; border-bottom: 5px solid #111111; }
+  /* 메뉴 옆 언어 버튼 (KO · EN · RU) */
+  .head-right { display: flex; align-items: center; gap: 14px; }
+  .lang-switch { display: flex; align-items: center; }
+  .lang-switch button { min-width: 32px; height: 32px; padding: 0 6px; font: inherit; font-size: 12px; line-height: 1; color: #6b6b6b; background: none; border: none; border-radius: 4px; cursor: pointer; }
+  .lang-switch button + button { margin-left: 2px; }
+  .lang-switch button:hover { color: #111111; }
+  .lang-switch button[aria-pressed="true"] { color: #111111; font-weight: 700; background: #eeeeee; }
   .view { display: flex; flex-direction: column; gap: 28px; }
   .total { margin: 0; font-size: 13px; color: #666666; }
 
@@ -50,6 +57,7 @@
 
   /* 소개 탭 */
   .about { display: flex; flex-direction: column; gap: 32px; font-size: 15px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+  .about-lang { display: flex; flex-direction: column; gap: inherit; }
   .about h2 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
   .about p { margin: 0; }
   .about ul { margin: 0; padding-left: 20px; }
@@ -133,6 +141,8 @@
   .date::before { content: "·"; margin-right: 5px; color: #999999; }   /* 카테고리·날짜·주제 사이 구분점 */
   .title { font-size: 17px; font-weight: 500; line-height: 1.5; color: #111111; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
   .title:hover { text-decoration: underline; }
+  /* 제목 번역 한 줄: 제목 언어와 고른 언어가 다를 때만 */
+  .title-tr { margin-top: -2px; font-size: 13px; line-height: 1.5; color: #6b6b6b; word-break: keep-all; overflow-wrap: anywhere; }
   .url { font-size: 13px; line-height: 1.6; color: #1d4ed8; text-decoration: none; word-break: break-all; }
   .url:hover { color: #1e3a8a; text-decoration: underline; }
   .url-line { font-size: 13px; line-height: 1.6; word-break: break-all; }
@@ -167,6 +177,7 @@
     font-size: 14px; line-height: 1.7; color: #222222; white-space: pre-line;
   }
   .summary.empty { color: #555555; }
+  .sum-note { margin: 0 0 8px; font-size: 12px; color: #666666; }
   .empty-msg { margin: 24px 0 0; font-size: 14px; color: #555555; }
 
   input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
@@ -177,6 +188,9 @@
     .view { gap: 20px; }
     h1 { font-size: 24px; }
     .brand { padding-bottom: 10px; }
+    .head-right { width: 100%; justify-content: space-between; gap: 8px; }
+    .site-nav { gap: 0; }
+    .site-nav a { padding: 0 8px; white-space: nowrap; }
     .controls { gap: 10px; }
     .tabs { gap: 6px; }
     .btn { height: 38px; padding: 0 11px; font-size: 13px; }
@@ -184,6 +198,7 @@
     .row-main { gap: 12px; }
     .info { gap: 4px; }
     .title { font-size: 15px; line-height: 1.4; }
+    .title-tr { font-size: 12px; line-height: 1.45; }
     .url, .url-line { font-size: 12px; line-height: 1.45; }
     .tags { gap: 5px; }
     .tag { min-height: 26px; padding: 5px 8px; font-size: 11.5px; }
@@ -204,27 +219,34 @@
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1><a href="#links" class="home-link" id="home-link">링크 아카이브</a></h1>
+      <h1><a href="#links" class="home-link" id="home-link" data-i18n="siteTitle">링크 아카이브</a></h1>
       <p class="total" id="total"></p>
     </div>
-    <nav class="site-nav" aria-label="메뉴">
-      <a href="#links" id="nav-links">링크</a>
-      <a href="#topics" id="nav-topics" hidden>주제</a>
-      <a href="#about" id="nav-about">소개</a>
-    </nav>
+    <div class="head-right">
+      <nav class="site-nav" aria-label="메뉴" data-i18n-aria="navLabel">
+        <a href="#links" id="nav-links" data-i18n="navLinks">링크</a>
+        <a href="#topics" id="nav-topics" data-i18n="navTopics" hidden>주제</a>
+        <a href="#about" id="nav-about" data-i18n="navAbout">소개</a>
+      </nav>
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="언어 / Language / Язык">
+        <button type="button" data-lang="ko" title="한국어" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ru" title="Русский" aria-pressed="false">RU</button>
+      </div>
+    </div>
   </header>
 
   <!-- ===== 링크 탭 ===== -->
   <section class="view" id="view-links">
   <div class="controls">
-    <input id="q" type="search" placeholder="제목·주소·태그 검색" aria-label="제목·주소·태그 검색" autocomplete="off">
-    <div class="tabs" id="tabs" role="group" aria-label="카테고리">
+    <input id="q" type="search" placeholder="제목·주소·태그 검색" aria-label="제목·주소·태그 검색" data-i18n-ph="search" data-i18n-aria="search" autocomplete="off">
+    <div class="tabs" id="tabs" role="group" aria-label="카테고리" data-i18n-aria="catLabel">
       <!-- 카테고리 버튼은 스크립트가 이 앞에 채워 넣음 -->
-      <button type="button" class="btn tag-toggle" id="tag-toggle" aria-expanded="false" aria-controls="tag-panel">태그 목록</button>
+      <button type="button" class="btn tag-toggle" id="tag-toggle" aria-expanded="false" aria-controls="tag-panel" data-i18n="tagList">태그 목록</button>
     </div>
     <div class="tag-panel" id="tag-panel" hidden></div>
-    <p class="tag-filter" id="topic-filter" hidden><span>주제: <strong id="topic-filter-name"></strong></span><button type="button" class="btn" id="topic-clear">주제 해제</button></p>
-    <p class="tag-filter" id="tag-filter" hidden><span>태그: <strong id="tag-filter-name"></strong></span><button type="button" class="btn" id="tag-clear">태그 해제</button></p>
+    <p class="tag-filter" id="topic-filter" hidden><span><span data-i18n="topicIs">주제: </span><strong id="topic-filter-name"></strong></span><button type="button" class="btn" id="topic-clear" data-i18n="topicClear">주제 해제</button></p>
+    <p class="tag-filter" id="tag-filter" hidden><span><span data-i18n="tagIs">태그: </span><strong id="tag-filter-name"></strong></span><button type="button" class="btn" id="tag-clear" data-i18n="tagClear">태그 해제</button></p>
   </div>
 
   <main>
@@ -232,22 +254,24 @@
       <p class="result" id="result"></p>
       <div class="list-actions">
         <button type="button" class="btn small" id="expand-all">요약 모두 펼치기</button>
-        <button type="button" class="btn small" id="shuffle">순서 섞기 🔀</button>
+        <button type="button" class="btn small" id="shuffle" data-i18n="shuffle">순서 섞기 🔀</button>
       </div>
     </div>
     <ul class="list" id="list"></ul>
-    <p class="empty-msg" id="empty" hidden>검색 결과가 없습니다.</p>
+    <p class="empty-msg" id="empty" data-i18n="empty" hidden>검색 결과가 없습니다.</p>
   </main>
   </section>
 
   <!-- ===== 주제 탭: 카드는 topics.js를 읽어 스크립트가 채움 ===== -->
   <section class="view" id="view-topics" hidden>
-    <p class="topics-intro">내용이 이어지는 링크들을 주제별로 묶었습니다. 주제를 누르면 그 주제의 링크만 볼 수 있습니다.</p>
+    <p class="topics-intro" data-i18n="topicsIntro">내용이 이어지는 링크들을 주제별로 묶었습니다. 주제를 누르면 그 주제의 링크만 볼 수 있습니다.</p>
     <div class="topic-grid" id="topic-grid"></div>
   </section>
 
   <!-- ===== 소개 탭: [ ] 안의 내용을 직접 바꿔 적으세요 ===== -->
   <section class="view about" id="view-about" hidden>
+    <!-- 한국어 원문. 고치면 아래 영어(data-about="en")·러시아어(data-about="ru") 번역본도 함께 고쳐 주세요 -->
+    <div class="about-lang" data-about="ko" lang="ko">
     <div>
       <h2>사이트의 목적</h2>
       <p>해당 사이트는 소유자의 관심사 및 연구를 위한 정보의 수집/공유/배포 목적으로 제작되었습니다. 
@@ -287,11 +311,97 @@
         <li>저장된 사본이 없는 페이지도 있습니다. (ㅠㅠ) 그런 페이지를 갖고 계신다면 아래 연락처로 제보해 주세요.</li>
       </ul>
     </div>
+    </div>
+    <!-- 영어 번역본 -->
+    <div class="about-lang" data-about="en" lang="en" hidden>
     <div>
-      <h2>연락처</h2>
+      <h2>Purpose of This Site</h2>
+      <p>This site was created to collect, share and distribute information for its owner's interests and research.
+        The owner does not praise, encourage or support any form of extremism that the links may contain.</p>
+    </div>
+    <div>
+      <h2>Description</h2>
+      <p>Here you will find articles on the owner's fannish obsessions, which is to say mostly Russophile material. There are also things like conspiracy theories...
+        The links are the result of the owner's many years of diligent digging through the internet, but the tags were added by AI and are still imperfect.
+        I plan to correct them myself before long.</p>
+    </div>
+    <div>
+      <h2>How to Use</h2>
+      <h3>Finding links</h3>
+      <ul>
+        <li>Links are divided by the language of the site into Russian / English / Korean / Other. Choose one with the buttons at the top; the number beside each is its link count.</li>
+        <li>In the search box you can type a title, an address, a tag or a topic name.</li>
+        <li>The "Topics" tab groups links whose content is connected. Click a topic to see only its links. You can also click the topic name next to the date of each link.</li>
+        <li>"Tag list" shows format tags (Article / Website / Post / Book·Paper / Video·Music) and people tags. People are listed from most to least frequent, and the most frequent ones are in bold. People who appear three times or fewer are shown when you click "More tags".</li>
+        <li>There are many people, so try typing part of a name or its initial consonants in Korean in the "Find a person" box (e.g. ㅅㄹㅋ → 수르코프, Surkov), or use the ㄱ–ㅎ buttons below it to narrow the list by first letter.</li>
+        <li>Click a tag to see only the links that have it. You can also click the tags under each link. To undo this, click "Clear tag" or click the same tag again. Language, search and tag can be combined.</li>
+      </ul>
+      <h3>Viewing links</h3>
+      <ul>
+        <li>The date above a title is the day the original was published. Links with an unknown publication date have no date.</li>
+        <li>Only the first part of a long address is shown. Click "(...)" at the end to see the full address.</li>
+        <li>"Summary" opens the summary of that link. "Expand all summaries" above the list opens the summaries of all visible links at once; click it again to close them all.</li>
+        <li>Most summaries were written by AI after reading the original. They may contain mistakes, so please check anything important against the original.</li>
+        <li>Links appear in random order on every visit. "Shuffle 🔀" mixes them again. Try it when you don't know what to read.</li>
+        <li>Clicking the "Link Archive" title at the top clears the search, language and tag selections and returns to the first screen.</li>
+      </ul>
+      <h3>Pages that have disappeared</h3>
+      <ul>
+        <li>Links with a gray strikethrough and an "Unavailable" label are links whose original page is gone.</li>
+        <li>"View copy ↗" lets you choose a saved copy from the Internet Archive (web.archive.org), archive.today or Ghostarchive. If a summary was written from a copy rather than the original page, that copy appears at the top as "Copy used for the summary".</li>
+        <li>If the link itself is already an archived copy, you can look for copies saved in other archives.</li>
+        <li>Some pages have no saved copy. (ㅠㅠ) If you have such a page, please send it to the contact below.</li>
+      </ul>
+    </div>
+    </div>
+    <!-- 러시아어 번역본 -->
+    <div class="about-lang" data-about="ru" lang="ru" hidden>
+    <div>
+      <h2>Цель сайта</h2>
+      <p>Этот сайт создан для сбора, обмена и распространения информации в рамках интересов и исследований его владельца.
+        Владелец не восхваляет, не поощряет и не поддерживает никакой экстремизм, который может содержаться в материалах по ссылкам.</p>
+    </div>
+    <div>
+      <h2>Описание</h2>
+      <p>Здесь собраны статьи о том, чем увлечён хозяин сайта, то есть в основном материалы русофильского толка. Есть и всякое вроде теорий заговора...
+        Ссылки — результат многолетних усердных раскопок владельца в интернете, а вот теги расставил ИИ, поэтому они пока несовершенны.
+        В ближайшее время планирую исправить их вручную.</p>
+    </div>
+    <div>
+      <h2>Как пользоваться</h2>
+      <h3>Поиск</h3>
+      <ul>
+        <li>Ссылки разделены по языку сайта: русский / английский / корейский / другие. Язык выбирается кнопками вверху, число рядом — количество ссылок.</li>
+        <li>В строке поиска можно ввести название, адрес, тег или название темы.</li>
+        <li>На вкладке «Темы» собраны группы ссылок, связанных по содержанию. Нажмите на тему, чтобы увидеть только её ссылки. Можно нажать и на название темы рядом с датой ссылки.</li>
+        <li>Кнопка «Список тегов» открывает теги формата (Статья / Сайт / Пост / Книга·научная работа / Видео·музыка) и теги персон. Персоны идут по частоте упоминания, самые частые выделены жирным. Те, кто встречается не более трёх раз, видны по кнопке «Ещё теги».</li>
+        <li>Персон много, поэтому попробуйте ввести в поле «Найти персону» часть имени или начальные согласные по-корейски (например, ㅅㄹㅋ → 수르코프, Сурков) либо сузить список по первой букве кнопками ㄱ–ㅎ под ним.</li>
+        <li>Нажмите на тег, чтобы увидеть только ссылки с ним. Можно нажимать и на теги под каждой ссылкой. Чтобы снять выбор, нажмите «Сбросить тег» или тот же тег ещё раз. Язык, поиск и тег можно сочетать.</li>
+      </ul>
+      <h3>Просмотр ссылок</h3>
+      <ul>
+        <li>Дата над названием — день публикации оригинала. Если дата публикации неизвестна, она не указана.</li>
+        <li>У длинных адресов видно только начало. Нажмите «(...)» в конце, чтобы увидеть адрес целиком.</li>
+        <li>Кнопка «Аннотация» открывает аннотацию ссылки. «Развернуть все аннотации» над списком открывает аннотации всех видимых ссылок сразу, повторное нажатие закрывает их.</li>
+        <li>Большинство аннотаций написал ИИ, прочитав оригинал. В них могут быть ошибки, поэтому важное проверяйте по оригиналу.</li>
+        <li>При каждом посещении ссылки идут в случайном порядке. Кнопка «Перемешать 🔀» перемешает их снова. Попробуйте, если не знаете, что почитать.</li>
+        <li>Нажатие на название «Архив ссылок» вверху сбрасывает поиск, язык и тег и возвращает на первый экран.</li>
+      </ul>
+      <h3>Исчезнувшие страницы</h3>
+      <ul>
+        <li>Серое зачёркивание и пометка «Недоступно» означают, что исходная страница исчезла.</li>
+        <li>Кнопка «Копии ↗» позволяет выбрать сохранённую копию в Архиве Интернета (web.archive.org), archive.today или Ghostarchive. Если аннотация написана не по исходной странице, а по копии, эта копия стоит первой: «Копия, по которой написана аннотация».</li>
+        <li>Если сама ссылка уже ведёт на архивную копию, можно поискать копии в других архивах.</li>
+        <li>У некоторых страниц нет сохранённых копий. (ㅠㅠ) Если у вас есть такая страница, пришлите её, пожалуйста, по контакту ниже.</li>
+      </ul>
+    </div>
+    </div>
+    <!-- 연락처: 세 언어가 함께 씀 -->
+    <div>
+      <h2 data-i18n="contact">연락처</h2>
       <ul>
         <!-- 예: <li>이메일: <a href="mailto:주소@도메인">주소@도메인</a></li> -->
-        <li>이메일: <a href="mailto:han.nicholas97@gmail.com">han.nicholas97@gmail.com</a></li>
+        <li><span data-i18n="email">이메일</span>: <a href="mailto:han.nicholas97@gmail.com">han.nicholas97@gmail.com</a></li>
         <!-- 다른 연락처가 있으면 아래처럼 한 줄씩 추가하세요 -->
         <!-- <li>X(트위터): <a href="https://x.com/아이디" target="_blank" rel="noopener">@아이디</a></li> -->
       </ul>
@@ -305,6 +415,140 @@
 <script src="topics.js"></script>
 <script>
 (function () {
+  // ══════════ 화면 문구 사전 (KO / EN / RU) ══════════
+  // 문구를 고치려면 여기만 고치면 됩니다. {n} 같은 자리에는 숫자·이름이 들어갑니다.
+  // (주제 이름·설명은 topics.js, 소개 탭 글은 위쪽 HTML의 data-about="ko/en/ru" 부분에 있습니다.)
+  var I18N = {
+    ko: {
+      siteTitle: '링크 아카이브', total: '총 {n}개 링크',
+      loadError: 'data_merged.js를 불러오지 못했습니다. 이 HTML과 같은 폴더에 있는지 확인하세요.',
+      navLabel: '메뉴', navLinks: '링크', navTopics: '주제', navAbout: '소개',
+      search: '제목·주소·태그 검색', catLabel: '카테고리', tagList: '태그 목록',
+      topicIs: '주제: ', topicClear: '주제 해제', tagIs: '태그: ', tagClear: '태그 해제',
+      expandAll: '요약 모두 펼치기', collapseAll: '요약 모두 접기', shuffle: '순서 섞기 🔀',
+      shown: '{n}개 표시', empty: '검색 결과가 없습니다.',
+      topicsIntro: '내용이 이어지는 링크들을 주제별로 묶었습니다. 주제를 누르면 그 주제의 링크만 볼 수 있습니다.',
+      topicCount: '{n}개', topicPeople: '자주 나오는 인물: ',
+      dead: '접속 불가', urlFold: '(접기)', urlOpenLabel: '주소 전체 보기', urlFoldLabel: '주소 접기',
+      summary: '요약', noSummary: '요약이 없습니다.', summaryNote: '',
+      copy: '사본 보기 ↗', copyTitle: '인터넷 아카이브 등에 저장된 사본 고르기',
+      copyIsCopy: '이 링크는 이미 아카이브 사본입니다. 다른 곳에 저장된 사본:',
+      copyUsed: '요약에 쓴 사본', copyUsedSub: '인터넷 아카이브 · {d} 저장',
+      copyLatest: '인터넷 아카이브 · 최신 사본', copyByDate: '인터넷 아카이브 · 날짜별 목록',
+      copyNone: '저장된 사본이 없으면 해당 사이트에서 "없음"으로 나옵니다.',
+      formats: '형식 ({n})', people: '인물 ({n})', moreTags: '태그 더보기 ({n})', lessTags: '태그 접기',
+      noPerson: '찾는 인물이 없습니다.', findPerson: '인물 찾기 (이름 일부 또는 초성, 예: ㅅㄹㅋ)',
+      findPersonLabel: '인물 태그 찾기', initialsLabel: '첫 글자로 찾기',
+      contact: '연락처', email: '이메일',
+      names: {}   // 카테고리·형식 태그: 한국어는 데이터에 적힌 이름 그대로
+    },
+    en: {
+      siteTitle: 'Link Archive', total: '{n} links in total',
+      loadError: 'Could not load data_merged.js. Check that it is in the same folder as this HTML file.',
+      navLabel: 'Menu', navLinks: 'Links', navTopics: 'Topics', navAbout: 'About',
+      search: 'Search titles, addresses, tags', catLabel: 'Category', tagList: 'Tag list',
+      topicIs: 'Topic: ', topicClear: 'Clear topic', tagIs: 'Tag: ', tagClear: 'Clear tag',
+      expandAll: 'Expand all summaries', collapseAll: 'Collapse all summaries', shuffle: 'Shuffle 🔀',
+      shown: '{n} shown', empty: 'No results found.',
+      topicsIntro: 'Links with related content are grouped by topic. Click a topic to see only its links.',
+      topicCount: '{n} links', topicPeople: 'Frequent names: ',
+      dead: 'Unavailable', urlFold: '(less)', urlOpenLabel: 'Show full address', urlFoldLabel: 'Shorten address',
+      summary: 'Summary', noSummary: 'No summary.', summaryNote: 'Summaries are available in Korean only.',
+      copy: 'View copy ↗', copyTitle: 'Choose a copy saved in the Internet Archive or elsewhere',
+      copyIsCopy: 'This link is already an archived copy. Copies saved elsewhere:',
+      copyUsed: 'Copy used for the summary', copyUsedSub: 'Internet Archive · saved {d}',
+      copyLatest: 'Internet Archive · latest copy', copyByDate: 'Internet Archive · list by date',
+      copyNone: 'If no copy was saved, the archive site will say so.',
+      formats: 'Format ({n})', people: 'People ({n})', moreTags: 'More tags ({n})', lessTags: 'Fewer tags',
+      noPerson: 'No matching person.', findPerson: 'Find a person (e.g. 수르코프, ㅅㄹㅋ)',
+      findPersonLabel: 'Find a person tag', initialsLabel: 'Filter by first letter',
+      contact: 'Contact', email: 'Email',
+      names: {
+        '전체': 'All', '러시아어': 'Russian', '영어': 'English', '한국어': 'Korean', '그외': 'Other', '미분류': 'Uncategorized',
+        '기사': 'Article', '사이트': 'Website', '게시물': 'Post', '책·논문': 'Book·Paper', '영상·음악': 'Video·Music'
+      }
+    },
+    ru: {
+      siteTitle: 'Архив ссылок', total: 'Всего ссылок: {n}',
+      loadError: 'Не удалось загрузить data_merged.js. Проверьте, что файл лежит в одной папке с этой HTML-страницей.',
+      navLabel: 'Меню', navLinks: 'Ссылки', navTopics: 'Темы', navAbout: 'О сайте',
+      search: 'Поиск по названиям, адресам, тегам', catLabel: 'Категория', tagList: 'Список тегов',
+      topicIs: 'Тема: ', topicClear: 'Сбросить тему', tagIs: 'Тег: ', tagClear: 'Сбросить тег',
+      expandAll: 'Развернуть все аннотации', collapseAll: 'Свернуть все аннотации', shuffle: 'Перемешать 🔀',
+      shown: 'Показано: {n}', empty: 'Ничего не найдено.',
+      topicsIntro: 'Ссылки, связанные по содержанию, собраны по темам. Нажмите на тему, чтобы увидеть только её ссылки.',
+      topicCount: 'ссылок: {n}', topicPeople: 'Часто упоминаются: ',
+      dead: 'Недоступно', urlFold: '(свернуть)', urlOpenLabel: 'Показать адрес целиком', urlFoldLabel: 'Свернуть адрес',
+      summary: 'Аннотация', noSummary: 'Аннотации нет.', summaryNote: 'Аннотации доступны только на корейском.',
+      copy: 'Копии ↗', copyTitle: 'Выбрать копию, сохранённую в Архиве Интернета или в другом месте',
+      copyIsCopy: 'Эта ссылка уже ведёт на архивную копию. Копии в других местах:',
+      copyUsed: 'Копия, по которой написана аннотация', copyUsedSub: 'Архив Интернета · сохранено {d}',
+      copyLatest: 'Архив Интернета · последняя копия', copyByDate: 'Архив Интернета · список по датам',
+      copyNone: 'Если сохранённой копии нет, сайт архива сообщит об этом.',
+      formats: 'Формат ({n})', people: 'Персоны ({n})', moreTags: 'Ещё теги ({n})', lessTags: 'Свернуть теги',
+      noPerson: 'Никого не найдено.', findPerson: 'Найти персону (수르코프, ㅅㄹㅋ)',
+      findPersonLabel: 'Найти тег персоны', initialsLabel: 'Поиск по первой букве',
+      contact: 'Контакты', email: 'Эл. почта',
+      names: {
+        '전체': 'Все', '러시아어': 'Русский', '영어': 'Английский', '한국어': 'Корейский', '그외': 'Другие', '미분류': 'Без категории',
+        '기사': 'Статья', '사이트': 'Сайт', '게시물': 'Пост', '책·논문': 'Книга·научная работа', '영상·음악': 'Видео·музыка'
+      }
+    }
+  };
+
+  // ── 언어 정하기: 아래 순서대로 찾고, 없으면 한국어 ──
+  // 'saved' = 전에 버튼으로 고른 언어, 'url' = 주소의 ?lang=en
+  // 주소의 ?lang= 을 저장된 언어보다 먼저 따르게 하려면 ['url', 'saved']로 바꾸세요.
+  var LANG_ORDER = ['saved', 'url'];
+  var LANG_KEY = 'link-archive-lang';
+  function langFrom(where) {
+    var v = null;
+    try {
+      v = where === 'saved' ? window.localStorage.getItem(LANG_KEY)
+                            : new URLSearchParams(location.search).get('lang');
+    } catch (e) { /* 저장소를 못 쓰는 환경이면 없는 것으로 봄 */ }
+    v = String(v || '').toLowerCase();
+    return I18N.hasOwnProperty(v) ? v : null;
+  }
+  var lang = LANG_ORDER.map(langFrom).filter(Boolean)[0] || 'ko';
+
+  function T(key, vars) {
+    var s = I18N[lang][key];
+    if (s == null) s = I18N.ko[key];
+    return vars ? s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k]; }) : s;
+  }
+  function nameOf(k) { return I18N[lang].names[k] || k; }                       // 카테고리·형식 태그 이름 (인물 태그는 그대로)
+  function topicText(t, field) { return (lang !== 'ko' && t[field + '_' + lang]) || t[field] || ''; }
+
+  // 언어가 바뀔 때마다 다시 실행할 일들. onLang(fn)은 지금 한 번 실행하고 목록에 넣어 둠
+  var langHooks = [];
+  function onLang(fn) { langHooks.push(fn); fn(); }
+  function setLang(next) {
+    if (!I18N.hasOwnProperty(next)) return;
+    lang = next;
+    try { window.localStorage.setItem(LANG_KEY, next); } catch (e) { /* 저장이 안 되면 이번 화면에서만 바뀜 */ }
+    try {   // 주소에 ?lang= 이 이미 있으면 고른 언어로 맞춰 둠 (#주소는 그대로)
+      var u = new URL(location.href);
+      if (u.searchParams.has('lang')) { u.searchParams.set('lang', next); history.replaceState(history.state, '', u.toString()); }
+    } catch (e) { /* 주소를 못 바꿔도 화면은 바뀜 */ }
+    langHooks.forEach(function (fn) { fn(); });
+  }
+  // HTML에 data-i18n(글자), data-i18n-ph(입력 안내), data-i18n-aria(aria-label)로 적어 둔 곳 채우기
+  onLang(function () {
+    document.documentElement.lang = lang;
+    document.title = T('siteTitle');
+    document.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = T(e.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (e) { e.placeholder = T(e.getAttribute('data-i18n-ph')); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (e) { e.setAttribute('aria-label', T(e.getAttribute('data-i18n-aria'))); });
+    document.querySelectorAll('[data-about]').forEach(function (e) { e.hidden = e.getAttribute('data-about') !== lang; });
+    document.querySelectorAll('#lang-switch button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+  });
+  document.querySelectorAll('#lang-switch button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+
   var links = (typeof linksData !== 'undefined' && Array.isArray(linksData)) ? linksData : [];
   var ALL = '전체';
   // true: 모든 링크에 '아카이브' 버튼 / false: 접속 불가(dead) 링크에만
@@ -371,9 +615,9 @@
   var menuSeq = 0;
   function copyMenu(l, orig, linkIsCopy) {
     var wrap = el('div', 'copy-wrap');
-    var btn = el('button', 'btn archive-btn', '사본 보기 ↗');
+    var btn = el('button', 'btn archive-btn');
     btn.type = 'button';
-    btn.title = '인터넷 아카이브 등에 저장된 사본 고르기';
+    onLang(function () { btn.textContent = T('copy'); btn.title = T('copyTitle'); });
     var menu = el('div', 'copy-menu');
     menu.id = 'copy-menu-' + (++menuSeq);
     menu.hidden = true;
@@ -388,23 +632,28 @@
       a.addEventListener('click', function () { closeMenu(false); });
       menu.appendChild(a);
     }
-    if (linkIsCopy) menu.appendChild(el('p', 'note', '이 링크는 이미 아카이브 사본입니다. 다른 곳에 저장된 사본:'));
-    if (l.archive_date && !linkIsCopy) {
-      item('요약에 쓴 사본', '인터넷 아카이브 · ' + ymd(l.archive_date) + ' 저장',
-           'https://web.archive.org/web/' + String(l.archive_date).replace(/-/g, '') + '/' + orig, 'used');
-      menu.appendChild(el('hr'));
+    // 메뉴 내용은 열 때마다 지금 언어로 만듦
+    function fill() {
+      menu.textContent = '';
+      if (linkIsCopy) menu.appendChild(el('p', 'note', T('copyIsCopy')));
+      if (l.archive_date && !linkIsCopy) {
+        item(T('copyUsed'), T('copyUsedSub', { d: ymd(l.archive_date) }),
+             'https://web.archive.org/web/' + String(l.archive_date).replace(/-/g, '') + '/' + orig, 'used');
+        menu.appendChild(el('hr'));
+      }
+      item(T('copyLatest'), 'web.archive.org', 'https://web.archive.org/web/' + orig);
+      item(T('copyByDate'), 'web.archive.org', 'https://web.archive.org/web/*/' + orig);
+      item('archive.today', 'archive.ph', 'https://archive.ph/newest/' + orig);
+      item('Ghostarchive', 'ghostarchive.org', 'https://ghostarchive.org/search?term=' + encodeURIComponent(orig));
+      menu.appendChild(el('p', 'note', T('copyNone')));
     }
-    item('인터넷 아카이브 · 최신 사본', 'web.archive.org', 'https://web.archive.org/web/' + orig);
-    item('인터넷 아카이브 · 날짜별 목록', 'web.archive.org', 'https://web.archive.org/web/*/' + orig);
-    item('archive.today', 'archive.ph', 'https://archive.ph/newest/' + orig);
-    item('Ghostarchive', 'ghostarchive.org', 'https://ghostarchive.org/search?term=' + encodeURIComponent(orig));
-    menu.appendChild(el('p', 'note', '저장된 사본이 없으면 해당 사이트에서 "없음"으로 나옵니다.'));
 
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var wasOpen = openMenu && openMenu.menu === menu;
       closeMenu(false);
       if (wasOpen) return;
+      fill();
       menu.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
       openMenu = { wrap: wrap, menu: menu, btn: btn };
@@ -424,8 +673,11 @@
   var FORMAT_TAGS = ['기사', '책·논문', '게시물', '영상·음악', '사이트'];
   var tagButtons = {};   // 태그 이름 → 그 태그를 가리키는 모든 버튼
   var FORMAT_CLASS = { '기사': 'fmt-article', '사이트': 'fmt-site', '게시물': 'fmt-post', '책·논문': 'fmt-book', '영상·음악': 'fmt-media' };
-  function tagButton(tag, label) {
-    var b = el('button', FORMAT_CLASS[tag] ? 'tag fmt ' + FORMAT_CLASS[tag] : 'tag', label);
+  function tagButton(tag) {
+    var b = el('button', FORMAT_CLASS[tag] ? 'tag fmt ' + FORMAT_CLASS[tag] : 'tag');
+    var label = document.createTextNode('#' + tag);
+    b.appendChild(label);
+    if (FORMAT_CLASS[tag]) onLang(function () { label.nodeValue = '#' + nameOf(tag); });
     b.type = 'button';
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', function (e) { setTag(tag, e.currentTarget.closest('.row') !== null); });
@@ -474,11 +726,11 @@
   showView();
 
   if (!links.length) {
-    $('total').textContent = 'data_merged.js를 불러오지 못했습니다. 이 HTML과 같은 폴더에 있는지 확인하세요.';
+    onLang(function () { $('total').textContent = T('loadError'); });
     return;
   }
 
-  $('total').textContent = '총 ' + links.length + '개 링크';
+  onLang(function () { $('total').textContent = T('total', { n: links.length }); });
 
   // 카테고리: 데이터에 나오는 순서대로, 개수 포함
   var counts = {};
@@ -501,7 +753,9 @@
   var tabs = [ALL].concat(order).map(function (c) {
     var b = el('button', 'btn');
     b.type = 'button';
-    b.appendChild(document.createTextNode(c + ' '));
+    var label = document.createTextNode('');
+    b.appendChild(label);
+    onLang(function () { label.nodeValue = nameOf(c) + ' '; });
     b.appendChild(el('span', 'count', String(c === ALL ? links.length : counts[c])));
     b.addEventListener('click', function () { state.cat = c; render(); });
     $('tabs').insertBefore(b, $('tag-toggle'));
@@ -517,7 +771,9 @@
     var info = el('div', 'info');
 
     var meta = el('div', 'meta');
-    meta.appendChild(el('span', 'cat', l.category || '미분류'));
+    var cat = el('span', 'cat');
+    onLang(function () { cat.textContent = nameOf(l.category || '미분류'); });
+    meta.appendChild(cat);
     var shownDate = formatDate(l.date);
     if (shownDate) {
       var dt = el('time', 'date', shownDate);
@@ -526,17 +782,35 @@
     }
     var topics = (Array.isArray(l.topics) ? l.topics : []).filter(function (id) { return topicById[id]; });
     topics.forEach(function (id) {
-      var a = el('a', 'topic-link', topicById[id].short || topicById[id].name);
+      var a = el('a', 'topic-link');
       a.href = '#topic=' + encodeURIComponent(id);
-      a.title = '주제: ' + topicById[id].name;
+      onLang(function () {
+        a.textContent = topicText(topicById[id], 'short') || topicText(topicById[id], 'name');
+        a.title = T('topicIs') + topicText(topicById[id], 'name');
+      });
       meta.appendChild(a);
     });
-    if (isDead) meta.appendChild(el('span', 'dead-label', '접속 불가'));
+    if (isDead) {
+      var deadLabel = el('span', 'dead-label');
+      onLang(function () { deadLabel.textContent = T('dead'); });
+      meta.appendChild(deadLabel);
+    }
     info.appendChild(meta);
 
     var t = el('a', 'title', l.title || l.url);
     t.href = l.url; t.target = '_blank'; t.rel = 'noopener noreferrer';
+    if (l.title_lang) t.lang = l.title_lang;
     info.appendChild(t);
+
+    // 제목 번역: 제목 언어와 고른 언어가 다르고 번역이 있을 때만 보임
+    function titleTr() { return (l.title_lang !== lang && l.title_tr && l.title_tr[lang]) || ''; }
+    var trLine = el('div', 'title-tr');
+    onLang(function () {
+      trLine.textContent = titleTr();
+      trLine.lang = lang;
+      trLine.hidden = !trLine.textContent;
+    });
+    info.appendChild(trLine);
 
     var u = el('a', 'url', l.url);
     u.href = l.url; u.target = '_blank'; u.rel = 'noopener noreferrer';
@@ -548,13 +822,16 @@
       var more = el('button', 'url-more', '(...)');
       more.type = 'button';
       more.setAttribute('aria-expanded', 'false');
-      more.setAttribute('aria-label', '주소 전체 보기');
-      more.addEventListener('click', function () {
-        var open = more.getAttribute('aria-expanded') !== 'true';
+      var syncMore = function () {
+        var open = more.getAttribute('aria-expanded') === 'true';
         u.textContent = open ? full : short;
-        more.textContent = open ? '(접기)' : '(...)';
-        more.setAttribute('aria-expanded', open ? 'true' : 'false');
-        more.setAttribute('aria-label', open ? '주소 접기' : '주소 전체 보기');
+        more.textContent = open ? T('urlFold') : '(...)';
+        more.setAttribute('aria-label', open ? T('urlFoldLabel') : T('urlOpenLabel'));
+      };
+      onLang(syncMore);
+      more.addEventListener('click', function () {
+        more.setAttribute('aria-expanded', more.getAttribute('aria-expanded') !== 'true' ? 'true' : 'false');
+        syncMore();
       });
       line.appendChild(u);
       line.appendChild(more);
@@ -565,17 +842,28 @@
 
     if (tags.length) {
       var tw = el('div', 'tags');
-      tags.forEach(function (tag) { tw.appendChild(tagButton(tag, '#' + tag)); });
+      tags.forEach(function (tag) { tw.appendChild(tagButton(tag)); });
       info.appendChild(tw);
     }
 
-    var btn = el('button', 'btn summary-btn', '요약');
+    var btn = el('button', 'btn summary-btn');
     btn.type = 'button';
+    onLang(function () { btn.textContent = T('summary'); });
     btn.setAttribute('aria-expanded', 'false');
 
     var hasSummary = !!(l.summary && String(l.summary).trim());
-    var sum = el('div', 'summary' + (hasSummary ? '' : ' empty'), hasSummary ? l.summary : '요약이 없습니다.');
+    var sum = el('div', 'summary' + (hasSummary ? '' : ' empty'));
     sum.hidden = true;
+    if (hasSummary) {   // EN·RU에서는 맨 위에 "요약은 한국어로만 있음" 한 줄
+      var sumNote = el('p', 'sum-note');
+      onLang(function () { sumNote.textContent = T('summaryNote'); sumNote.hidden = !T('summaryNote'); });
+      sum.appendChild(sumNote);
+      var sumText = el('span', null, l.summary);
+      sumText.lang = 'ko';
+      sum.appendChild(sumText);
+    } else {
+      onLang(function () { sum.textContent = T('noSummary'); });
+    }
 
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') !== 'true';
@@ -598,16 +886,22 @@
     li.appendChild(sum);
     $('list').appendChild(li);
 
-    return {
+    var row = {
       li: li,
       btn: btn,
       sum: sum,
       cat: l.category || '미분류',
       tags: tags,
       topics: topics,
-      text: [l.title, l.url, tags.join(' '),
-             topics.map(function (id) { return topicById[id].name; }).join(' ')].join(' ').toLowerCase()
+      text: ''
     };
+    // 검색 대상: 원래 제목·주소·태그·주제 이름 + 지금 언어의 번역 제목·형식 태그·주제 이름
+    var baseText = [l.title, l.url, tags.join(' '), topics.map(function (id) { return topicById[id].name; }).join(' ')].join(' ');
+    onLang(function () {
+      var extra = lang === 'ko' ? [] : tags.map(nameOf).concat(topics.map(function (id) { return topicText(topicById[id], 'name'); }));
+      row.text = [baseText, titleTr()].concat(extra).join(' ').toLowerCase();
+    });
+    return row;
   });
 
   // 초성 계산 (ㄲ→ㄱ처럼 된소리는 예사소리로 묶음)
@@ -646,7 +940,7 @@
   function makeCloud(list, topSet) {
     var cloud = el('div', 'tag-cloud');
     list.forEach(function (t) {
-      var b = tagButton(t, '#' + t);
+      var b = tagButton(t);
       b.dataset.tag = t;
       if (topSet && topSet[t]) b.classList.add('top');
       b.appendChild(el('span', 'count', String(tagCount[t])));
@@ -661,7 +955,9 @@
     .sort(function (a, b) { return (tagCount[b] - tagCount[a]) || a.localeCompare(b, 'ko'); });
   if (formats.length) {
     var fBox = el('div', 'tag-group');
-    fBox.appendChild(el('h3', null, '형식 (' + formats.length + ')'));
+    var fHead = el('h3');
+    onLang(function () { fHead.textContent = T('formats', { n: formats.length }); });
+    fBox.appendChild(fHead);
     fBox.appendChild(makeCloud(formats));
     $('tag-panel').appendChild(fBox);
   }
@@ -671,7 +967,9 @@
     var main = people.filter(function (t) { return tagCount[t] > MORE_MAX; });
     var rest = people.filter(function (t) { return tagCount[t] <= MORE_MAX; });
     var pBox = el('div', 'tag-group');
-    pBox.appendChild(el('h3', null, '인물 (' + people.length + ')'));
+    var pHead = el('h3');
+    onLang(function () { pHead.textContent = T('people', { n: people.length }); });
+    pBox.appendChild(pHead);
     var finder = buildFinder();
     pBox.appendChild(finder);
     if (main.length) pBox.appendChild(makeCloud(main, top));
@@ -681,21 +979,26 @@
       restCloud.id = 'tag-rest';
       restCloud.hidden = true;
       restCloud.style.marginTop = '6px';
-      more = el('button', 'btn tag-more', '태그 더보기 (' + rest.length + ')');
+      more = el('button', 'btn tag-more');
       more.type = 'button';
       more.setAttribute('aria-expanded', 'false');
       more.setAttribute('aria-controls', 'tag-rest');
       more.style.marginTop = '10px';
+      var syncMoreTags = function () {
+        more.textContent = more.getAttribute('aria-expanded') === 'true' ? T('lessTags') : T('moreTags', { n: rest.length });
+      };
+      onLang(syncMoreTags);
       more.addEventListener('click', function () {
         var open = restCloud.hidden;
         restCloud.hidden = !open;
         more.setAttribute('aria-expanded', open ? 'true' : 'false');
-        more.textContent = open ? '태그 접기' : '태그 더보기 (' + rest.length + ')';
+        syncMoreTags();
       });
       pBox.appendChild(restCloud);
       pBox.appendChild(more);
     }
-    var noMatch = el('p', 'tag-nomatch', '찾는 인물이 없습니다.');
+    var noMatch = el('p', 'tag-nomatch');
+    onLang(function () { noMatch.textContent = T('noPerson'); });
     noMatch.hidden = true;
     pBox.appendChild(noMatch);
     $('tag-panel').appendChild(pBox);
@@ -707,14 +1010,16 @@
       var box = el('div', 'tag-finder');
       var q = el('input', 'tag-q');
       q.type = 'search';
-      q.placeholder = '인물 찾기 (이름 일부 또는 초성, 예: ㅅㄹㅋ)';
-      q.setAttribute('aria-label', '인물 태그 찾기');
       q.autocomplete = 'off';
       q.addEventListener('input', function () { finderState.q = q.value; applyFinder(); });
       box.appendChild(q);
       var bar = el('div', 'initials');
       bar.setAttribute('role', 'group');
-      bar.setAttribute('aria-label', '첫 글자로 찾기');
+      onLang(function () {
+        q.placeholder = T('findPerson');
+        q.setAttribute('aria-label', T('findPersonLabel'));
+        bar.setAttribute('aria-label', T('initialsLabel'));
+      });
       var present = {};
       people.forEach(function (t) { var i = initialOf(t); if (i) present[i] = true; });
       INITIALS.forEach(function (i) {
@@ -776,10 +1081,10 @@
       tagButtons[t].forEach(function (b) { b.setAttribute('aria-pressed', t === state.tag ? 'true' : 'false'); });
     });
     $('topic-filter').hidden = !state.topic;
-    $('topic-filter-name').textContent = state.topic ? topicById[state.topic].name : '';
+    $('topic-filter-name').textContent = state.topic ? topicText(topicById[state.topic], 'name') : '';
     $('tag-filter').hidden = !state.tag;
-    $('tag-filter-name').textContent = state.tag ? '#' + state.tag : '';
-    $('result').textContent = shown + '개 표시';
+    $('tag-filter-name').textContent = state.tag ? '#' + nameOf(state.tag) : '';
+    $('result').textContent = T('shown', { n: shown });
     $('empty').hidden = shown !== 0;
     syncExpandAll();
   }
@@ -794,7 +1099,7 @@
   function syncExpandAll() {
     var vis = visibleRows();
     var allOpen = vis.length > 0 && vis.every(function (r) { return r.btn.getAttribute('aria-expanded') === 'true'; });
-    $('expand-all').textContent = allOpen ? '요약 모두 접기' : '요약 모두 펼치기';
+    $('expand-all').textContent = allOpen ? T('collapseAll') : T('expandAll');
     $('expand-all').setAttribute('aria-pressed', allOpen ? 'true' : 'false');
   }
   $('expand-all').addEventListener('click', function () {
@@ -856,13 +1161,21 @@
     var card = el('a', 'topic-card');
     card.href = '#topic=' + encodeURIComponent(t.id);
     var hd = el('div', 'tc-head');
-    hd.appendChild(el('span', 'tc-name', t.name));
-    hd.appendChild(el('span', 'tc-count', topicCount[t.id] + '개'));
+    var nm = el('span', 'tc-name'), cnt = el('span', 'tc-count'), desc = el('p', 'tc-desc');
+    hd.appendChild(nm);
+    hd.appendChild(cnt);
     card.appendChild(hd);
-    if (t.description) card.appendChild(el('p', 'tc-desc', t.description));
+    if (t.description) card.appendChild(desc);
     var pc = topicPeople[t.id] || {};
     var top = Object.keys(pc).sort(function (a, b) { return pc[b] - pc[a] || a.localeCompare(b, 'ko'); }).slice(0, 4);
-    if (top.length) card.appendChild(el('p', 'tc-people', '자주 나오는 인물: ' + top.join(', ')));
+    var ppl = el('p', 'tc-people');
+    if (top.length) card.appendChild(ppl);
+    onLang(function () {
+      nm.textContent = topicText(t, 'name');
+      cnt.textContent = T('topicCount', { n: topicCount[t.id] });
+      desc.textContent = topicText(t, 'description');
+      ppl.textContent = T('topicPeople') + top.join(', ');
+    });
     $('topic-grid').appendChild(card);
   });
 
@@ -882,7 +1195,8 @@
   });
   showView();
 
-  render();
+  // 언어를 바꾸면 열려 있던 사본 메뉴를 닫고, 바뀐 검색 대상으로 다시 거름
+  onLang(function () { closeMenu(false); render(); });
 })();
 </script>
 </body>
